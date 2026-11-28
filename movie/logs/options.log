@@ -1,0 +1,17 @@
+Stopped at $E5E7: 3500006 T-states
+Stopped at $E5E7: 1050006 T-states
+{
+  "output": "snapshots/movie_options.z80",
+  "steps": [
+    {
+      "input": "0:1",
+      "pc": 58855,
+      "tstates": 3500006
+    },
+    {
+      "input": "NONE:0.3",
+      "pc": 58855,
+      "tstates": 1050006
+    }
+  ]
+}

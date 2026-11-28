@@ -1,0 +1,195 @@
+{
+  "glyphs": [
+    {
+      "code": 3,
+      "character": " ",
+      "address_hex": "9E00",
+      "rows_hex": "fc fc fc fc fc fc",
+      "file": "glyph_03_SPACE.png"
+    },
+    {
+      "code": 4,
+      "character": "A",
+      "address_hex": "9E06",
+      "rows_hex": "dc ac 74 04 74 74",
+      "file": "glyph_04_A.png"
+    },
+    {
+      "code": 5,
+      "character": "B",
+      "address_hex": "9E0C",
+      "rows_hex": "0c 74 0c 74 74 0c",
+      "file": "glyph_05_B.png"
+    },
+    {
+      "code": 6,
+      "character": "C",
+      "address_hex": "9E12",
+      "rows_hex": "8c 74 7c 7c 74 8c",
+      "file": "glyph_06_C.png"
+    },
+    {
+      "code": 7,
+      "character": "D",
+      "address_hex": "9E18",
+      "rows_hex": "1c 6c 74 74 6c 1c",
+      "file": "glyph_07_D.png"
+    },
+    {
+      "code": 8,
+      "character": "E",
+      "address_hex": "9E1E",
+      "rows_hex": "04 7c 0c 7c 7c 04",
+      "file": "glyph_08_E.png"
+    },
+    {
+      "code": 9,
+      "character": "F",
+      "address_hex": "9E24",
+      "rows_hex": "04 7c 0c 7c 7c 7c",
+      "file": "glyph_09_F.png"
+    },
+    {
+      "code": 10,
+      "character": "G",
+      "address_hex": "9E2A",
+      "rows_hex": "8c 74 7c 44 74 8c",
+      "file": "glyph_0A_G.png"
+    },
+    {
+      "code": 11,
+      "character": "H",
+      "address_hex": "9E30",
+      "rows_hex": "74 74 04 74 74 74",
+      "file": "glyph_0B_H.png"
+    },
+    {
+      "code": 12,
+      "character": "I",
+      "address_hex": "9E36",
+      "rows_hex": "8c dc dc dc dc 8c",
+      "file": "glyph_0C_I.png"
+    },
+    {
+      "code": 13,
+      "character": "J",
+      "address_hex": "9E3C",
+      "rows_hex": "f4 f4 f4 f4 74 8c",
+      "file": "glyph_0D_J.png"
+    },
+    {
+      "code": 14,
+      "character": "K",
+      "address_hex": "9E42",
+      "rows_hex": "6c 5c 3c 5c 6c 74",
+      "file": "glyph_0E_K.png"
+    },
+    {
+      "code": 15,
+      "character": "L",
+      "address_hex": "9E48",
+      "rows_hex": "7c 7c 7c 7c 7c 04",
+      "file": "glyph_0F_L.png"
+    },
+    {
+      "code": 16,
+      "character": "M",
+      "address_hex": "9E4E",
+      "rows_hex": "74 24 54 74 74 74",
+      "file": "glyph_10_M.png"
+    },
+    {
+      "code": 17,
+      "character": "N",
+      "address_hex": "9E54",
+      "rows_hex": "74 34 54 54 64 74",
+      "file": "glyph_11_N.png"
+    },
+    {
+      "code": 18,
+      "character": "O",
+      "address_hex": "9E5A",
+      "rows_hex": "8c 74 74 74 74 8c",
+      "file": "glyph_12_O.png"
+    },
+    {
+      "code": 19,
+      "character": "P",
+      "address_hex": "9E60",
+      "rows_hex": "0c 74 74 0c 7c 7c",
+      "file": "glyph_13_P.png"
+    },
+    {
+      "code": 20,
+      "character": "Q",
+      "address_hex": "9E66",
+      "rows_hex": "8c 74 74 54 64 8c",
+      "file": "glyph_14_Q.png"
+    },
+    {
+      "code": 21,
+      "character": "R",
+      "address_hex": "9E6C",
+      "rows_hex": "0c 74 74 0c 6c 74",
+      "file": "glyph_15_R.png"
+    },
+    {
+      "code": 22,
+      "character": "S",
+      "address_hex": "9E72",
+      "rows_hex": "8c 7c 8c f4 74 8c",
+      "file": "glyph_16_S.png"
+    },
+    {
+      "code": 23,
+      "character": "T",
+      "address_hex": "9E78",
+      "rows_hex": "04 dc dc dc dc dc",
+      "file": "glyph_17_T.png"
+    },
+    {
+      "code": 24,
+      "character": "U",
+      "address_hex": "9E7E",
+      "rows_hex": "74 74 74 74 74 8c",
+      "file": "glyph_18_U.png"
+    },
+    {
+      "code": 25,
+      "character": "V",
+      "address_hex": "9E84",
+      "rows_hex": "74 74 74 74 ac dc",
+      "file": "glyph_19_V.png"
+    },
+    {
+      "code": 26,
+      "character": "W",
+      "address_hex": "9E8A",
+      "rows_hex": "74 74 54 54 24 74",
+      "file": "glyph_1A_W.png"
+    },
+    {
+      "code": 27,
+      "character": "X",
+      "address_hex": "9E90",
+      "rows_hex": "74 ac dc dc ac 74",
+      "file": "glyph_1B_X.png"
+    },
+    {
+      "code": 28,
+      "character": "Y",
+      "address_hex": "9E96",
+      "rows_hex": "74 74 ac dc dc dc",
+      "file": "glyph_1C_Y.png"
+    },
+    {
+      "code": 29,
+      "character": "Z",
+      "address_hex": "9E9C",
+      "rows_hex": "04 ec dc bc 7c 04",
+      "file": "glyph_1D_Z.png"
+    }
+  ],
+  "row_stride": 6,
+  "note": "Renderer at 7210 appends a seventh blank row. Control codes and other glyphs are not exported."
+}

@@ -1,0 +1,308 @@
+[
+  {
+    "address": "E36E",
+    "operation": "LD BC,$0000",
+    "original": "010000",
+    "replay": "010100"
+  },
+  {
+    "address": "E49C",
+    "operation": "LD SP,$0000",
+    "original": "310000",
+    "replay": "31f493"
+  },
+  {
+    "address": "E4A0",
+    "operation": "LD HL,$0000",
+    "original": "210000",
+    "replay": "210082"
+  },
+  {
+    "address": "E54E",
+    "operation": "LD C,$77",
+    "original": "0e77",
+    "replay": "0ed0"
+  },
+  {
+    "address": "E5D9",
+    "operation": "LD HL,$0320",
+    "original": "212003",
+    "replay": "212007"
+  },
+  {
+    "address": "ED4D",
+    "operation": "CALL $EF13",
+    "original": "cd13ef",
+    "replay": "c913ef"
+  },
+  {
+    "address": "F048",
+    "operation": "ADD A,$00",
+    "original": "c600",
+    "replay": "c610"
+  },
+  {
+    "address": "F057",
+    "operation": "ADD A,$50",
+    "original": "c650",
+    "replay": "c630"
+  },
+  {
+    "address": "F124",
+    "operation": "CP $00",
+    "original": "fe00",
+    "replay": "fee7"
+  },
+  {
+    "address": "F129",
+    "operation": "CP $00",
+    "original": "fe00",
+    "replay": "fea3"
+  },
+  {
+    "address": "F130",
+    "operation": "LD A,$00",
+    "original": "3e00",
+    "replay": "3ed0"
+  },
+  {
+    "address": "F138",
+    "operation": "LD A,$00",
+    "original": "3e00",
+    "replay": "3e79"
+  },
+  {
+    "address": "F14A",
+    "operation": "LD SP,$0000",
+    "original": "310000",
+    "replay": "31fc93"
+  },
+  {
+    "address": "F1AE",
+    "operation": "LD SP,$0000",
+    "original": "310000",
+    "replay": "31fc93"
+  },
+  {
+    "address": "F1B4",
+    "operation": "LD BC,$040F",
+    "original": "010f04",
+    "replay": "010004"
+  },
+  {
+    "address": "F247",
+    "operation": "LD A,$00",
+    "original": "3e00",
+    "replay": "3e02"
+  },
+  {
+    "address": "F261",
+    "operation": "LD HL,$0000",
+    "original": "210000",
+    "replay": "213500"
+  },
+  {
+    "address": "F264",
+    "operation": "LD B,$00",
+    "original": "0600",
+    "replay": "0628"
+  },
+  {
+    "address": "F4F3",
+    "operation": "LD A,$00",
+    "original": "3e00",
+    "replay": "3e79"
+  },
+  {
+    "address": "F509",
+    "operation": "LD H,$00",
+    "original": "2600",
+    "replay": "2601"
+  },
+  {
+    "address": "F510",
+    "operation": "LD HL,$0000",
+    "original": "210000",
+    "replay": "21e3a9"
+  },
+  {
+    "address": "F517",
+    "operation": "LD BC,$0000",
+    "original": "010000",
+    "replay": "012879"
+  },
+  {
+    "address": "F51B",
+    "operation": "LD C,$00",
+    "original": "0e00",
+    "replay": "0e02"
+  },
+  {
+    "address": "F51E",
+    "operation": "LD A,$00",
+    "original": "3e00",
+    "replay": "3e01"
+  },
+  {
+    "address": "F523",
+    "operation": "LD SP,$0000",
+    "original": "310000",
+    "replay": "31fa93"
+  },
+  {
+    "address": "F555",
+    "operation": "LD B,$00",
+    "original": "0600",
+    "replay": "0602"
+  },
+  {
+    "address": "F55B",
+    "operation": "LD A,$00",
+    "original": "3e00",
+    "replay": "3e01"
+  },
+  {
+    "address": "F5A8",
+    "operation": "NOP",
+    "original": "00",
+    "replay": "0f"
+  },
+  {
+    "address": "F5A9",
+    "operation": "NOP",
+    "original": "00",
+    "replay": "0f"
+  },
+  {
+    "address": "F5AB",
+    "operation": "OR $02",
+    "original": "f602",
+    "replay": "f6c0"
+  },
+  {
+    "address": "F5B0",
+    "operation": "OR $01",
+    "original": "f601",
+    "replay": "f63f"
+  },
+  {
+    "address": "F5B7",
+    "operation": "NOP",
+    "original": "00",
+    "replay": "0f"
+  },
+  {
+    "address": "F5B8",
+    "operation": "NOP",
+    "original": "00",
+    "replay": "0f"
+  },
+  {
+    "address": "F5BA",
+    "operation": "AND $01",
+    "original": "e601",
+    "replay": "e63f"
+  },
+  {
+    "address": "F5BF",
+    "operation": "AND $02",
+    "original": "e602",
+    "replay": "e6c0"
+  },
+  {
+    "address": "F5D7",
+    "operation": "LD HL,$0000",
+    "original": "210000",
+    "replay": "210200"
+  },
+  {
+    "address": "F5E3",
+    "operation": "JP $0000",
+    "original": "c30000",
+    "replay": "c309f5"
+  },
+  {
+    "address": "F5EC",
+    "operation": "NOP",
+    "original": "00",
+    "replay": "0f"
+  },
+  {
+    "address": "F5ED",
+    "operation": "NOP",
+    "original": "00",
+    "replay": "0f"
+  },
+  {
+    "address": "F5EF",
+    "operation": "OR $02",
+    "original": "f602",
+    "replay": "f6c0"
+  },
+  {
+    "address": "F5F4",
+    "operation": "OR $01",
+    "original": "f601",
+    "replay": "f63f"
+  },
+  {
+    "address": "F5FE",
+    "operation": "NOP",
+    "original": "00",
+    "replay": "0f"
+  },
+  {
+    "address": "F5FF",
+    "operation": "NOP",
+    "original": "00",
+    "replay": "0f"
+  },
+  {
+    "address": "F601",
+    "operation": "AND $01",
+    "original": "e601",
+    "replay": "e63f"
+  },
+  {
+    "address": "F606",
+    "operation": "AND $02",
+    "original": "e602",
+    "replay": "e6c0"
+  },
+  {
+    "address": "F629",
+    "operation": "LD HL,$0000",
+    "original": "210000",
+    "replay": "210184"
+  },
+  {
+    "address": "F652",
+    "operation": "CP $00",
+    "original": "fe00",
+    "replay": "fe11"
+  },
+  {
+    "address": "F70C",
+    "operation": "LD HL,$9500",
+    "original": "210095",
+    "replay": "217d95"
+  },
+  {
+    "address": "F712",
+    "operation": "LD B,$00",
+    "original": "0600",
+    "replay": "062a"
+  },
+  {
+    "address": "F715",
+    "operation": "LD A,$00",
+    "original": "3e00",
+    "replay": "3e03"
+  },
+  {
+    "address": "FCDB",
+    "operation": "LD HL,$0000",
+    "original": "210000",
+    "replay": "216000"
+  }
+]

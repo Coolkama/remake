@@ -1,0 +1,1287 @@
+{
+  "routine": "F07B-F087",
+  "base": 53248,
+  "note": "Raw addressable lookup window; validity, runtime updates and sprite layout are not fully decoded.",
+  "entries": [
+    {
+      "index": 0,
+      "pointer": 40186,
+      "pointer_hex": "9CFA"
+    },
+    {
+      "index": 1,
+      "pointer": 42144,
+      "pointer_hex": "A4A0"
+    },
+    {
+      "index": 2,
+      "pointer": 43388,
+      "pointer_hex": "A97C"
+    },
+    {
+      "index": 3,
+      "pointer": 43400,
+      "pointer_hex": "A988"
+    },
+    {
+      "index": 4,
+      "pointer": 43412,
+      "pointer_hex": "A994"
+    },
+    {
+      "index": 5,
+      "pointer": 43424,
+      "pointer_hex": "A9A0"
+    },
+    {
+      "index": 6,
+      "pointer": 43436,
+      "pointer_hex": "A9AC"
+    },
+    {
+      "index": 7,
+      "pointer": 43448,
+      "pointer_hex": "A9B8"
+    },
+    {
+      "index": 8,
+      "pointer": 43460,
+      "pointer_hex": "A9C4"
+    },
+    {
+      "index": 9,
+      "pointer": 43472,
+      "pointer_hex": "A9D0"
+    },
+    {
+      "index": 10,
+      "pointer": 49096,
+      "pointer_hex": "BFC8"
+    },
+    {
+      "index": 11,
+      "pointer": 49108,
+      "pointer_hex": "BFD4"
+    },
+    {
+      "index": 12,
+      "pointer": 44044,
+      "pointer_hex": "AC0C"
+    },
+    {
+      "index": 13,
+      "pointer": 44286,
+      "pointer_hex": "ACFE"
+    },
+    {
+      "index": 14,
+      "pointer": 48741,
+      "pointer_hex": "BE65"
+    },
+    {
+      "index": 15,
+      "pointer": 48890,
+      "pointer_hex": "BEFA"
+    },
+    {
+      "index": 16,
+      "pointer": 48890,
+      "pointer_hex": "BEFA"
+    },
+    {
+      "index": 17,
+      "pointer": 48765,
+      "pointer_hex": "BE7D"
+    },
+    {
+      "index": 18,
+      "pointer": 48688,
+      "pointer_hex": "BE30"
+    },
+    {
+      "index": 19,
+      "pointer": 48941,
+      "pointer_hex": "BF2D"
+    },
+    {
+      "index": 20,
+      "pointer": 48842,
+      "pointer_hex": "BECA"
+    },
+    {
+      "index": 21,
+      "pointer": 48854,
+      "pointer_hex": "BED6"
+    },
+    {
+      "index": 22,
+      "pointer": 44932,
+      "pointer_hex": "AF84"
+    },
+    {
+      "index": 23,
+      "pointer": 48765,
+      "pointer_hex": "BE7D"
+    },
+    {
+      "index": 24,
+      "pointer": 48878,
+      "pointer_hex": "BEEE"
+    },
+    {
+      "index": 25,
+      "pointer": 48958,
+      "pointer_hex": "BF3E"
+    },
+    {
+      "index": 26,
+      "pointer": 47574,
+      "pointer_hex": "B9D6"
+    },
+    {
+      "index": 27,
+      "pointer": 48992,
+      "pointer_hex": "BF60"
+    },
+    {
+      "index": 28,
+      "pointer": 49019,
+      "pointer_hex": "BF7B"
+    },
+    {
+      "index": 29,
+      "pointer": 49031,
+      "pointer_hex": "BF87"
+    },
+    {
+      "index": 30,
+      "pointer": 49043,
+      "pointer_hex": "BF93"
+    },
+    {
+      "index": 31,
+      "pointer": 49120,
+      "pointer_hex": "BFE0"
+    },
+    {
+      "index": 32,
+      "pointer": 54210,
+      "pointer_hex": "D3C2"
+    },
+    {
+      "index": 33,
+      "pointer": 53230,
+      "pointer_hex": "CFEE"
+    },
+    {
+      "index": 34,
+      "pointer": 55186,
+      "pointer_hex": "D792"
+    },
+    {
+      "index": 35,
+      "pointer": 55203,
+      "pointer_hex": "D7A3"
+    },
+    {
+      "index": 36,
+      "pointer": 55220,
+      "pointer_hex": "D7B4"
+    },
+    {
+      "index": 37,
+      "pointer": 31076,
+      "pointer_hex": "7964"
+    },
+    {
+      "index": 38,
+      "pointer": 31093,
+      "pointer_hex": "7975"
+    },
+    {
+      "index": 39,
+      "pointer": 31110,
+      "pointer_hex": "7986"
+    },
+    {
+      "index": 40,
+      "pointer": 38879,
+      "pointer_hex": "97DF"
+    },
+    {
+      "index": 41,
+      "pointer": 48302,
+      "pointer_hex": "BCAE"
+    },
+    {
+      "index": 42,
+      "pointer": 48464,
+      "pointer_hex": "BD50"
+    },
+    {
+      "index": 43,
+      "pointer": 35098,
+      "pointer_hex": "891A"
+    },
+    {
+      "index": 44,
+      "pointer": 54726,
+      "pointer_hex": "D5C6"
+    },
+    {
+      "index": 45,
+      "pointer": 53532,
+      "pointer_hex": "D11C"
+    },
+    {
+      "index": 46,
+      "pointer": 31127,
+      "pointer_hex": "7997"
+    },
+    {
+      "index": 47,
+      "pointer": 53532,
+      "pointer_hex": "D11C"
+    },
+    {
+      "index": 48,
+      "pointer": 48866,
+      "pointer_hex": "BEE2"
+    },
+    {
+      "index": 49,
+      "pointer": 53407,
+      "pointer_hex": "D09F"
+    },
+    {
+      "index": 50,
+      "pointer": 35081,
+      "pointer_hex": "8909"
+    },
+    {
+      "index": 51,
+      "pointer": 35081,
+      "pointer_hex": "8909"
+    },
+    {
+      "index": 52,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 53,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 54,
+      "pointer": 31144,
+      "pointer_hex": "79A8"
+    },
+    {
+      "index": 55,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 56,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 57,
+      "pointer": 35081,
+      "pointer_hex": "8909"
+    },
+    {
+      "index": 58,
+      "pointer": 31161,
+      "pointer_hex": "79B9"
+    },
+    {
+      "index": 59,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 60,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 61,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 62,
+      "pointer": 49132,
+      "pointer_hex": "BFEC"
+    },
+    {
+      "index": 63,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 64,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 65,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 66,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 67,
+      "pointer": 56467,
+      "pointer_hex": "DC93"
+    },
+    {
+      "index": 68,
+      "pointer": 41127,
+      "pointer_hex": "A0A7"
+    },
+    {
+      "index": 69,
+      "pointer": 41281,
+      "pointer_hex": "A141"
+    },
+    {
+      "index": 70,
+      "pointer": 41439,
+      "pointer_hex": "A1DF"
+    },
+    {
+      "index": 71,
+      "pointer": 41597,
+      "pointer_hex": "A27D"
+    },
+    {
+      "index": 72,
+      "pointer": 41755,
+      "pointer_hex": "A31B"
+    },
+    {
+      "index": 73,
+      "pointer": 56467,
+      "pointer_hex": "DC93"
+    },
+    {
+      "index": 74,
+      "pointer": 56625,
+      "pointer_hex": "DD31"
+    },
+    {
+      "index": 75,
+      "pointer": 56783,
+      "pointer_hex": "DDCF"
+    },
+    {
+      "index": 76,
+      "pointer": 56941,
+      "pointer_hex": "DE6D"
+    },
+    {
+      "index": 77,
+      "pointer": 56467,
+      "pointer_hex": "DC93"
+    },
+    {
+      "index": 78,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 79,
+      "pointer": 8448,
+      "pointer_hex": "2100"
+    },
+    {
+      "index": 80,
+      "pointer": 1832,
+      "pointer_hex": "0728"
+    },
+    {
+      "index": 81,
+      "pointer": 54430,
+      "pointer_hex": "D49E"
+    },
+    {
+      "index": 82,
+      "pointer": 42848,
+      "pointer_hex": "A760"
+    },
+    {
+      "index": 83,
+      "pointer": 28178,
+      "pointer_hex": "6E12"
+    },
+    {
+      "index": 84,
+      "pointer": 38871,
+      "pointer_hex": "97D7"
+    },
+    {
+      "index": 85,
+      "pointer": 3984,
+      "pointer_hex": "0F90"
+    },
+    {
+      "index": 86,
+      "pointer": 54480,
+      "pointer_hex": "D4D0"
+    },
+    {
+      "index": 87,
+      "pointer": 42898,
+      "pointer_hex": "A792"
+    },
+    {
+      "index": 88,
+      "pointer": 42762,
+      "pointer_hex": "A70A"
+    },
+    {
+      "index": 89,
+      "pointer": 43484,
+      "pointer_hex": "A9DC"
+    },
+    {
+      "index": 90,
+      "pointer": 43496,
+      "pointer_hex": "A9E8"
+    },
+    {
+      "index": 91,
+      "pointer": 43508,
+      "pointer_hex": "A9F4"
+    },
+    {
+      "index": 92,
+      "pointer": 43520,
+      "pointer_hex": "AA00"
+    },
+    {
+      "index": 93,
+      "pointer": 43532,
+      "pointer_hex": "AA0C"
+    },
+    {
+      "index": 94,
+      "pointer": 43544,
+      "pointer_hex": "AA18"
+    },
+    {
+      "index": 95,
+      "pointer": 43556,
+      "pointer_hex": "AA24"
+    },
+    {
+      "index": 96,
+      "pointer": 43568,
+      "pointer_hex": "AA30"
+    },
+    {
+      "index": 97,
+      "pointer": 56941,
+      "pointer_hex": "DE6D"
+    },
+    {
+      "index": 98,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 99,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 100,
+      "pointer": 48676,
+      "pointer_hex": "BE24"
+    },
+    {
+      "index": 101,
+      "pointer": 48688,
+      "pointer_hex": "BE30"
+    },
+    {
+      "index": 102,
+      "pointer": 48705,
+      "pointer_hex": "BE41"
+    },
+    {
+      "index": 103,
+      "pointer": 48717,
+      "pointer_hex": "BE4D"
+    },
+    {
+      "index": 104,
+      "pointer": 48729,
+      "pointer_hex": "BE59"
+    },
+    {
+      "index": 105,
+      "pointer": 48777,
+      "pointer_hex": "BE89"
+    },
+    {
+      "index": 106,
+      "pointer": 48794,
+      "pointer_hex": "BE9A"
+    },
+    {
+      "index": 107,
+      "pointer": 48806,
+      "pointer_hex": "BEA6"
+    },
+    {
+      "index": 108,
+      "pointer": 48818,
+      "pointer_hex": "BEB2"
+    },
+    {
+      "index": 109,
+      "pointer": 44528,
+      "pointer_hex": "ADF0"
+    },
+    {
+      "index": 110,
+      "pointer": 48830,
+      "pointer_hex": "BEBE"
+    },
+    {
+      "index": 111,
+      "pointer": 48907,
+      "pointer_hex": "BF0B"
+    },
+    {
+      "index": 112,
+      "pointer": 48924,
+      "pointer_hex": "BF1C"
+    },
+    {
+      "index": 113,
+      "pointer": 44770,
+      "pointer_hex": "AEE2"
+    },
+    {
+      "index": 114,
+      "pointer": 49055,
+      "pointer_hex": "BF9F"
+    },
+    {
+      "index": 115,
+      "pointer": 49067,
+      "pointer_hex": "BFAB"
+    },
+    {
+      "index": 116,
+      "pointer": 49084,
+      "pointer_hex": "BFBC"
+    },
+    {
+      "index": 117,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 118,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 119,
+      "pointer": 54424,
+      "pointer_hex": "D498"
+    },
+    {
+      "index": 120,
+      "pointer": 38896,
+      "pointer_hex": "97F0"
+    },
+    {
+      "index": 121,
+      "pointer": 38913,
+      "pointer_hex": "9801"
+    },
+    {
+      "index": 122,
+      "pointer": 38930,
+      "pointer_hex": "9812"
+    },
+    {
+      "index": 123,
+      "pointer": 38947,
+      "pointer_hex": "9823"
+    },
+    {
+      "index": 124,
+      "pointer": 38964,
+      "pointer_hex": "9834"
+    },
+    {
+      "index": 125,
+      "pointer": 50740,
+      "pointer_hex": "C634"
+    },
+    {
+      "index": 126,
+      "pointer": 35047,
+      "pointer_hex": "88E7"
+    },
+    {
+      "index": 127,
+      "pointer": 35064,
+      "pointer_hex": "88F8"
+    },
+    {
+      "index": 128,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 129,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 130,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 131,
+      "pointer": 31178,
+      "pointer_hex": "79CA"
+    },
+    {
+      "index": 132,
+      "pointer": 31178,
+      "pointer_hex": "79CA"
+    },
+    {
+      "index": 133,
+      "pointer": 48753,
+      "pointer_hex": "BE71"
+    },
+    {
+      "index": 134,
+      "pointer": 53407,
+      "pointer_hex": "D09F"
+    },
+    {
+      "index": 135,
+      "pointer": 31059,
+      "pointer_hex": "7953"
+    },
+    {
+      "index": 136,
+      "pointer": 31178,
+      "pointer_hex": "79CA"
+    },
+    {
+      "index": 137,
+      "pointer": 31195,
+      "pointer_hex": "79DB"
+    },
+    {
+      "index": 138,
+      "pointer": 55524,
+      "pointer_hex": "D8E4"
+    },
+    {
+      "index": 139,
+      "pointer": 31212,
+      "pointer_hex": "79EC"
+    },
+    {
+      "index": 140,
+      "pointer": 31229,
+      "pointer_hex": "79FD"
+    },
+    {
+      "index": 141,
+      "pointer": 31076,
+      "pointer_hex": "7964"
+    },
+    {
+      "index": 142,
+      "pointer": 10273,
+      "pointer_hex": "2821"
+    },
+    {
+      "index": 143,
+      "pointer": 51206,
+      "pointer_hex": "C806"
+    },
+    {
+      "index": 144,
+      "pointer": 12243,
+      "pointer_hex": "2FD3"
+    },
+    {
+      "index": 145,
+      "pointer": 5082,
+      "pointer_hex": "13DA"
+    },
+    {
+      "index": 146,
+      "pointer": 55237,
+      "pointer_hex": "D7C5"
+    },
+    {
+      "index": 147,
+      "pointer": 37051,
+      "pointer_hex": "90BB"
+    },
+    {
+      "index": 148,
+      "pointer": 64015,
+      "pointer_hex": "FA0F"
+    },
+    {
+      "index": 149,
+      "pointer": 10451,
+      "pointer_hex": "28D3"
+    },
+    {
+      "index": 150,
+      "pointer": 165,
+      "pointer_hex": "00A5"
+    },
+    {
+      "index": 151,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 152,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 153,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 154,
+      "pointer": 56941,
+      "pointer_hex": "DE6D"
+    },
+    {
+      "index": 155,
+      "pointer": 56941,
+      "pointer_hex": "DE6D"
+    },
+    {
+      "index": 156,
+      "pointer": 57021,
+      "pointer_hex": "DEBD"
+    },
+    {
+      "index": 157,
+      "pointer": 57179,
+      "pointer_hex": "DF5B"
+    },
+    {
+      "index": 158,
+      "pointer": 31776,
+      "pointer_hex": "7C20"
+    },
+    {
+      "index": 159,
+      "pointer": 53150,
+      "pointer_hex": "CF9E"
+    },
+    {
+      "index": 160,
+      "pointer": 31934,
+      "pointer_hex": "7CBE"
+    },
+    {
+      "index": 161,
+      "pointer": 32092,
+      "pointer_hex": "7D5C"
+    },
+    {
+      "index": 162,
+      "pointer": 32250,
+      "pointer_hex": "7DFA"
+    },
+    {
+      "index": 163,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 164,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 165,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 166,
+      "pointer": 56441,
+      "pointer_hex": "DC79"
+    },
+    {
+      "index": 167,
+      "pointer": 39581,
+      "pointer_hex": "9A9D"
+    },
+    {
+      "index": 168,
+      "pointer": 45466,
+      "pointer_hex": "B19A"
+    },
+    {
+      "index": 169,
+      "pointer": 49312,
+      "pointer_hex": "C0A0"
+    },
+    {
+      "index": 170,
+      "pointer": 55971,
+      "pointer_hex": "DAA3"
+    },
+    {
+      "index": 171,
+      "pointer": 56093,
+      "pointer_hex": "DB1D"
+    },
+    {
+      "index": 172,
+      "pointer": 56231,
+      "pointer_hex": "DBA7"
+    },
+    {
+      "index": 173,
+      "pointer": 47562,
+      "pointer_hex": "B9CA"
+    },
+    {
+      "index": 174,
+      "pointer": 40822,
+      "pointer_hex": "9F76"
+    },
+    {
+      "index": 175,
+      "pointer": 50860,
+      "pointer_hex": "C6AC"
+    },
+    {
+      "index": 176,
+      "pointer": 51292,
+      "pointer_hex": "C85C"
+    },
+    {
+      "index": 177,
+      "pointer": 51382,
+      "pointer_hex": "C8B6"
+    },
+    {
+      "index": 178,
+      "pointer": 51468,
+      "pointer_hex": "C90C"
+    },
+    {
+      "index": 179,
+      "pointer": 51514,
+      "pointer_hex": "C93A"
+    },
+    {
+      "index": 180,
+      "pointer": 51836,
+      "pointer_hex": "CA7C"
+    },
+    {
+      "index": 181,
+      "pointer": 52000,
+      "pointer_hex": "CB20"
+    },
+    {
+      "index": 182,
+      "pointer": 48975,
+      "pointer_hex": "BF4F"
+    },
+    {
+      "index": 183,
+      "pointer": 52148,
+      "pointer_hex": "CBB4"
+    },
+    {
+      "index": 184,
+      "pointer": 52195,
+      "pointer_hex": "CBE3"
+    },
+    {
+      "index": 185,
+      "pointer": 52222,
+      "pointer_hex": "CBFE"
+    },
+    {
+      "index": 186,
+      "pointer": 52610,
+      "pointer_hex": "CD82"
+    },
+    {
+      "index": 187,
+      "pointer": 52642,
+      "pointer_hex": "CDA2"
+    },
+    {
+      "index": 188,
+      "pointer": 52669,
+      "pointer_hex": "CDBD"
+    },
+    {
+      "index": 189,
+      "pointer": 52698,
+      "pointer_hex": "CDDA"
+    },
+    {
+      "index": 190,
+      "pointer": 52764,
+      "pointer_hex": "CE1C"
+    },
+    {
+      "index": 191,
+      "pointer": 52958,
+      "pointer_hex": "CEDE"
+    },
+    {
+      "index": 192,
+      "pointer": 34869,
+      "pointer_hex": "8835"
+    },
+    {
+      "index": 193,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 194,
+      "pointer": 35299,
+      "pointer_hex": "89E3"
+    },
+    {
+      "index": 195,
+      "pointer": 35409,
+      "pointer_hex": "8A51"
+    },
+    {
+      "index": 196,
+      "pointer": 35561,
+      "pointer_hex": "8AE9"
+    },
+    {
+      "index": 197,
+      "pointer": 35859,
+      "pointer_hex": "8C13"
+    },
+    {
+      "index": 198,
+      "pointer": 36005,
+      "pointer_hex": "8CA5"
+    },
+    {
+      "index": 199,
+      "pointer": 36075,
+      "pointer_hex": "8CEB"
+    },
+    {
+      "index": 200,
+      "pointer": 36113,
+      "pointer_hex": "8D11"
+    },
+    {
+      "index": 201,
+      "pointer": 36151,
+      "pointer_hex": "8D37"
+    },
+    {
+      "index": 202,
+      "pointer": 36253,
+      "pointer_hex": "8D9D"
+    },
+    {
+      "index": 203,
+      "pointer": 36359,
+      "pointer_hex": "8E07"
+    },
+    {
+      "index": 204,
+      "pointer": 36438,
+      "pointer_hex": "8E56"
+    },
+    {
+      "index": 205,
+      "pointer": 36517,
+      "pointer_hex": "8EA5"
+    },
+    {
+      "index": 206,
+      "pointer": 36659,
+      "pointer_hex": "8F33"
+    },
+    {
+      "index": 207,
+      "pointer": 40186,
+      "pointer_hex": "9CFA"
+    },
+    {
+      "index": 208,
+      "pointer": 37089,
+      "pointer_hex": "90E1"
+    },
+    {
+      "index": 209,
+      "pointer": 37175,
+      "pointer_hex": "9137"
+    },
+    {
+      "index": 210,
+      "pointer": 37253,
+      "pointer_hex": "9185"
+    },
+    {
+      "index": 211,
+      "pointer": 37411,
+      "pointer_hex": "9223"
+    },
+    {
+      "index": 212,
+      "pointer": 37493,
+      "pointer_hex": "9275"
+    },
+    {
+      "index": 213,
+      "pointer": 34748,
+      "pointer_hex": "87BC"
+    },
+    {
+      "index": 214,
+      "pointer": 52528,
+      "pointer_hex": "CD30"
+    },
+    {
+      "index": 215,
+      "pointer": 37979,
+      "pointer_hex": "945B"
+    },
+    {
+      "index": 216,
+      "pointer": 50758,
+      "pointer_hex": "C646"
+    },
+    {
+      "index": 217,
+      "pointer": 38455,
+      "pointer_hex": "9637"
+    },
+    {
+      "index": 218,
+      "pointer": 38605,
+      "pointer_hex": "96CD"
+    },
+    {
+      "index": 219,
+      "pointer": 38879,
+      "pointer_hex": "97DF"
+    },
+    {
+      "index": 220,
+      "pointer": 38985,
+      "pointer_hex": "9849"
+    },
+    {
+      "index": 221,
+      "pointer": 39067,
+      "pointer_hex": "989B"
+    },
+    {
+      "index": 222,
+      "pointer": 39249,
+      "pointer_hex": "9951"
+    },
+    {
+      "index": 223,
+      "pointer": 39335,
+      "pointer_hex": "99A7"
+    },
+    {
+      "index": 224,
+      "pointer": 39477,
+      "pointer_hex": "9A35"
+    },
+    {
+      "index": 225,
+      "pointer": 39581,
+      "pointer_hex": "9A9D"
+    },
+    {
+      "index": 226,
+      "pointer": 39683,
+      "pointer_hex": "9B03"
+    },
+    {
+      "index": 227,
+      "pointer": 40029,
+      "pointer_hex": "9C5D"
+    },
+    {
+      "index": 228,
+      "pointer": 40041,
+      "pointer_hex": "9C69"
+    },
+    {
+      "index": 229,
+      "pointer": 41984,
+      "pointer_hex": "A400"
+    },
+    {
+      "index": 230,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 231,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 232,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    },
+    {
+      "index": 233,
+      "pointer": 43580,
+      "pointer_hex": "AA3C"
+    },
+    {
+      "index": 234,
+      "pointer": 43696,
+      "pointer_hex": "AAB0"
+    },
+    {
+      "index": 235,
+      "pointer": 43812,
+      "pointer_hex": "AB24"
+    },
+    {
+      "index": 236,
+      "pointer": 43928,
+      "pointer_hex": "AB98"
+    },
+    {
+      "index": 237,
+      "pointer": 40706,
+      "pointer_hex": "9F02"
+    },
+    {
+      "index": 238,
+      "pointer": 40053,
+      "pointer_hex": "9C75"
+    },
+    {
+      "index": 239,
+      "pointer": 38113,
+      "pointer_hex": "94E1"
+    },
+    {
+      "index": 240,
+      "pointer": 45376,
+      "pointer_hex": "B140"
+    },
+    {
+      "index": 241,
+      "pointer": 46185,
+      "pointer_hex": "B469"
+    },
+    {
+      "index": 242,
+      "pointer": 49144,
+      "pointer_hex": "BFF8"
+    },
+    {
+      "index": 243,
+      "pointer": 38120,
+      "pointer_hex": "94E8"
+    },
+    {
+      "index": 244,
+      "pointer": 45771,
+      "pointer_hex": "B2CB"
+    },
+    {
+      "index": 245,
+      "pointer": 45466,
+      "pointer_hex": "B19A"
+    },
+    {
+      "index": 246,
+      "pointer": 42114,
+      "pointer_hex": "A482"
+    },
+    {
+      "index": 247,
+      "pointer": 49222,
+      "pointer_hex": "C046"
+    },
+    {
+      "index": 248,
+      "pointer": 49312,
+      "pointer_hex": "C0A0"
+    },
+    {
+      "index": 249,
+      "pointer": 49564,
+      "pointer_hex": "C19C"
+    },
+    {
+      "index": 250,
+      "pointer": 49822,
+      "pointer_hex": "C29E"
+    },
+    {
+      "index": 251,
+      "pointer": 50168,
+      "pointer_hex": "C3F8"
+    },
+    {
+      "index": 252,
+      "pointer": 50338,
+      "pointer_hex": "C4A2"
+    },
+    {
+      "index": 253,
+      "pointer": 50710,
+      "pointer_hex": "C616"
+    },
+    {
+      "index": 254,
+      "pointer": 50740,
+      "pointer_hex": "C634"
+    },
+    {
+      "index": 255,
+      "pointer": 0,
+      "pointer_hex": "0000"
+    }
+  ]
+}

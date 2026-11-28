@@ -1,0 +1,9 @@
+Program: MOVIE     
+Fast loading data block: 23755,102
+Bytes: MOVIE-SCR$
+Fast loading data block: 16384,6912
+Bytes: MOVIE-CODE
+Fast loading data block: 24031,41505
+Tape finished
+Simulation stopped (PC in RAM): PC=47533
+Writing snapshots/movie_tap_loaded.z80

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+
+# One-off local experiments; named reference checkpoints are deliberately tracked.
+movie/snapshots/custom.z80

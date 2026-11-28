@@ -1,0 +1,29 @@
+{
+  "tool": "scripts/rebuild_reference.py",
+  "snapshots": [
+    {
+      "snapshot": "movie_original_entry.z80",
+      "bytes": 46948,
+      "sha256": "c728a67a946a56b555f0e43685cfcabbf4dc934cfb5939e615c872b116ae67ba",
+      "independent_rebuild_byte_exact": true
+    },
+    {
+      "snapshot": "movie_new_game_ready.z80",
+      "bytes": 45785,
+      "sha256": "5d784f29aa34584edc066a69ca4ad7ee6e13778ff61a8a34b662908208406156",
+      "independent_rebuild_byte_exact": true
+    },
+    {
+      "snapshot": "movie_move_test.z80",
+      "bytes": 45877,
+      "sha256": "6355f41af20201b2bab82829a922a9363812025d3e63c5f409d85777208d93b4",
+      "independent_rebuild_byte_exact": true
+    },
+    {
+      "snapshot": "movie_replay_end.z80",
+      "bytes": 41848,
+      "sha256": "f650a09ee1fb0e447498d79130306bb6d7ce50ba307b2d6a2783745160de998e",
+      "independent_rebuild_byte_exact": true
+    }
+  ]
+}

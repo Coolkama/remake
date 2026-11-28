@@ -1,0 +1,26 @@
+{
+  "rng_seeds_verified": 256,
+  "keyboard_checks": [
+    {
+      "key": "CS",
+      "control_mask": 2
+    },
+    {
+      "key": "Z",
+      "control_mask": 1
+    },
+    {
+      "key": "Q",
+      "control_mask": 8
+    },
+    {
+      "key": "ENTER",
+      "control_mask": 4
+    },
+    {
+      "key": "0",
+      "control_mask": 16
+    }
+  ],
+  "reference_snapshots_modified": false
+}

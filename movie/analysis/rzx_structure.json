@@ -1,0 +1,22 @@
+[
+  {
+    "offset": 10,
+    "type": "0x10",
+    "length": 29
+  },
+  {
+    "offset": 39,
+    "type": "0x30",
+    "length": 29949,
+    "flags": 2,
+    "format": "Z80\u0000",
+    "uncompressed_length": 41629
+  },
+  {
+    "offset": 29988,
+    "type": "0x80",
+    "length": 127252,
+    "frames": 55354,
+    "flags": 2
+  }
+]

@@ -1,0 +1,65 @@
+Stopped at $72C1: 3500009 T-states
+Stopped at $E5E5: 3500006 T-states
+Stopped at $E5E7: 700000 T-states
+Stopped at $E5E7: 3500003 T-states
+Stopped at $E5EA: 700003 T-states
+Stopped at $E5E7: 3500003 T-states
+Stopped at $F537: 700001 T-states
+Stopped at $E5E7: 3500001 T-states
+Stopped at $E5E7: 700003 T-states
+Stopped at $F685: 10500005 T-states
+{
+  "output": "/workspace/scratch/edfdf3eee60e/remake/movie/snapshots/movie_native_start.z80",
+  "steps": [
+    {
+      "input": "0:1",
+      "pc": 29377,
+      "tstates": 3500009
+    },
+    {
+      "input": "NONE:1",
+      "pc": 58853,
+      "tstates": 3500006
+    },
+    {
+      "input": "ENTER:0.2",
+      "pc": 58855,
+      "tstates": 700000
+    },
+    {
+      "input": "NONE:1",
+      "pc": 58855,
+      "tstates": 3500003
+    },
+    {
+      "input": "ENTER:0.2",
+      "pc": 58858,
+      "tstates": 700003
+    },
+    {
+      "input": "NONE:1",
+      "pc": 58855,
+      "tstates": 3500003
+    },
+    {
+      "input": "ENTER:0.2",
+      "pc": 62775,
+      "tstates": 700001
+    },
+    {
+      "input": "NONE:1",
+      "pc": 58855,
+      "tstates": 3500001
+    },
+    {
+      "input": "ENTER:0.2",
+      "pc": 58855,
+      "tstates": 700003
+    },
+    {
+      "input": "NONE:3",
+      "pc": 63109,
+      "tstates": 10500005
+    }
+  ]
+}

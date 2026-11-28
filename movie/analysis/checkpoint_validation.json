@@ -1,0 +1,13 @@
+{
+  "source_and_snapshot_hashes_checked": 29,
+  "disassembly_bytes_checked": 42240,
+  "disassembly_byte_exact": true,
+  "entry_image_differing_bytes": 1,
+  "new_game_pc": "E59B",
+  "new_game_room": "96",
+  "movement_input": "Q:0.4 then NONE:0.4",
+  "position_x_before": 72,
+  "position_x_after": 70,
+  "position_y_before": 154,
+  "position_y_after": 154
+}

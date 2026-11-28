@@ -1,0 +1,11 @@
+Stopped at $F3D0: 28000000 T-states
+{
+  "output": "/workspace/scratch/edfdf3eee60e/remake/movie/snapshots/movie_playable.z80",
+  "steps": [
+    {
+      "input": "NONE:8",
+      "pc": 62416,
+      "tstates": 28000000
+    }
+  ]
+}

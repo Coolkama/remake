@@ -1,0 +1,75 @@
+WARNING: Address $6F9D replaced with 28573 in unsubbed LD operation:
+  28613 6FC5   LD ($6F9D),A
+WARNING: Address $6D45 replaced with 27973 in unsubbed LD operation:
+  28657 6FF1   LD ($6D45),A
+WARNING: Address $6F9D replaced with 28573 in unsubbed LD operation:
+  28661 6FF5   LD ($6F9D),A
+WARNING: Address $6D45 replaced with 27973 in unsubbed LD operation:
+  28730 703A   LD ($6D45),A
+WARNING: Address $EF14 replaced with 61204 in unsubbed LD operation:
+  28892 70DC   LD ($EF14),A
+WARNING: Address $EF14 replaced with 61204 in unsubbed LD operation:
+  28930 7102   LD ($EF14),A
+WARNING: Address $ED4D replaced with 60749 in unsubbed LD operation:
+  30919 78C7   LD HL,$ED4D
+WARNING: Address $792B replaced with 31019 in unsubbed LD operation:
+  30946 78E2   LD HL,$792B
+WARNING: Address $E096 replaced with 57494 in unsubbed LD operation:
+  57468 E07C   LD ($E096),A
+WARNING: Address $E13A replaced with 57658 in unsubbed LD operation:
+  57559 E0D7   LD HL,$E13A
+WARNING: Address $E359 replaced with 58201 in unsubbed LD operation:
+  58134 E316   LD ($E359),A
+WARNING: Address $E920 replaced with 59680 in unsubbed LD operation:
+  59635 E8F3   LD HL,$E920
+WARNING: Address $EA92 replaced with 60050 in unsubbed LD operation:
+  60028 EA7C   LD DE,$EA92
+WARNING: Address $ED4D replaced with 60749 in unsubbed LD operation:
+  60110 EACE   LD ($ED4D),A
+WARNING: Address $EB94 replaced with 60308 in unsubbed LD operation:
+  60263 EB67   LD HL,$EB94
+WARNING: Address $EC55 replaced with 60501 in unsubbed LD operation:
+  60266 EB6A   LD DE,$EC55
+WARNING: Address $EBED replaced with 60397 in unsubbed LD operation:
+  60332 EBAC   LD HL,$EBED
+WARNING: Address $EBB7 replaced with 60343 in unsubbed LD operation:
+  60338 EBB2   LD DE,$EBB7
+WARNING: Address $EBDB replaced with 60379 in unsubbed LD operation:
+  60343 EBB7   LD HL,$EBDB
+WARNING: Address $EBC2 replaced with 60354 in unsubbed LD operation:
+  60349 EBBD   LD DE,$EBC2
+WARNING: Address $E418 replaced with 58392 in unsubbed LD operation:
+  60354 EBC2   LD A,($E418)
+WARNING: Address $EB5E replaced with 60254 in unsubbed LD operation:
+  60360 EBC8   LD DE,$EB5E
+WARNING: Address $ED4D replaced with 60749 in unsubbed LD operation:
+  60508 EC5C   LD ($ED4D),A
+WARNING: Address $F820 replaced with 63520 in unsubbed LD operation:
+  61121 EEC1   LD DE,$F820
+WARNING: Address $EFFE replaced with 61438 in unsubbed LD operation:
+  61207 EF17   LD BC,$EFFE
+WARNING: Address $EF10 replaced with 61200 in unsubbed LD operation:
+  61325 EF8D   LD DE,$EF10
+WARNING: Address $F71A replaced with 63258 in unsubbed LD operation:
+  61793 F161   LD ($F71A),A
+WARNING: Address $F271 replaced with 62065 in unsubbed LD operation:
+  62040 F258   LD HL,$F271
+WARNING: Address $F523 replaced with 62755 in unsubbed LD operation:
+  62326 F376   LD DE,$F523
+WARNING: Address $F5A8 replaced with 62888 in unsubbed LD operation:
+  62537 F449   LD ($F5A8),HL
+WARNING: Address $F5B7 replaced with 62903 in unsubbed LD operation:
+  62540 F44C   LD ($F5B7),HL
+WARNING: Address $F5EC replaced with 62956 in unsubbed LD operation:
+  62549 F455   LD ($F5EC),HL
+WARNING: Address $F5FE replaced with 62974 in unsubbed LD operation:
+  62552 F458   LD ($F5FE),HL
+WARNING: Address $F509 replaced with 62729 in unsubbed LD operation:
+  62658 F4C2   LD DE,$F509
+WARNING: Address $E418 replaced with 58392 in unsubbed LD operation:
+  64003 FA03   LD HL,$E418
+WARNING: Address $E418 replaced with 58392 in unsubbed LD operation:
+  64022 FA16   LD HL,$E418
+WARNING: Address $F076 replaced with 61558 in unsubbed LD operation:
+  64607 FC5F   LD HL,$F076
+Wrote movie_reverse_engineering/disassembly/movie_auto.bin: start=23296, end=65536, size=42240

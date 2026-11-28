@@ -1,0 +1,17 @@
+Stopped at $E5E7: 3500005 T-states
+Stopped at $E5E7: 7000002 T-states
+{
+  "output": "snapshots/movie_new_game.z80",
+  "steps": [
+    {
+      "input": "ENTER:1",
+      "pc": 58855,
+      "tstates": 3500005
+    },
+    {
+      "input": "NONE:2",
+      "pc": 58855,
+      "tstates": 7000002
+    }
+  ]
+}

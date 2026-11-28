@@ -1,0 +1,11 @@
+Stopped at $E59B
+{
+  "output": "/workspace/scratch/edfdf3eee60e/remake/movie/snapshots/movie_new_game_ready.z80",
+  "steps": [
+    {
+      "input": "NONE:60",
+      "pc": 58779,
+      "tstates": 5474007
+    }
+  ]
+}

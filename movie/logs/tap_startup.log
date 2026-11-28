@@ -1,0 +1,7 @@
+Stopped at $E5E7: 35000007 T-states
+Z80 execution time: 35000007 T-states (10.000s)
+Instructions executed: 3333547
+Simulation time: 0.099s (x100.83)
+Wrote analysis/tap_startup.map
+Wrote snapshots/movie_tap_ready.z80
+Wrote screens/tap_ready.png

@@ -1,0 +1,282 @@
+{
+  "routine": "E650-E690",
+  "rule": "Candidate room is current room plus +16, -16, +1 or -1 modulo 256. Matching triples replace that candidate. This table does not establish which doors can be used.",
+  "records": [
+    {
+      "address_hex": "A01C",
+      "from_room": 32,
+      "proposed_room": 31,
+      "actual_room": 205
+    },
+    {
+      "address_hex": "A01F",
+      "from_room": 205,
+      "proposed_room": 206,
+      "actual_room": 32
+    },
+    {
+      "address_hex": "A022",
+      "from_room": 156,
+      "proposed_room": 155,
+      "actual_room": 82
+    },
+    {
+      "address_hex": "A025",
+      "from_room": 82,
+      "proposed_room": 83,
+      "actual_room": 156
+    },
+    {
+      "address_hex": "A028",
+      "from_room": 156,
+      "proposed_room": 157,
+      "actual_room": 245
+    },
+    {
+      "address_hex": "A02B",
+      "from_room": 245,
+      "proposed_room": 244,
+      "actual_room": 156
+    },
+    {
+      "address_hex": "A02E",
+      "from_room": 140,
+      "proposed_room": 141,
+      "actual_room": 229
+    },
+    {
+      "address_hex": "A031",
+      "from_room": 229,
+      "proposed_room": 228,
+      "actual_room": 140
+    },
+    {
+      "address_hex": "A034",
+      "from_room": 247,
+      "proposed_room": 231,
+      "actual_room": 39
+    },
+    {
+      "address_hex": "A037",
+      "from_room": 39,
+      "proposed_room": 55,
+      "actual_room": 247
+    },
+    {
+      "address_hex": "A03A",
+      "from_room": 249,
+      "proposed_room": 233,
+      "actual_room": 41
+    },
+    {
+      "address_hex": "A03D",
+      "from_room": 41,
+      "proposed_room": 57,
+      "actual_room": 249
+    },
+    {
+      "address_hex": "A040",
+      "from_room": 249,
+      "proposed_room": 250,
+      "actual_room": 58
+    },
+    {
+      "address_hex": "A043",
+      "from_room": 58,
+      "proposed_room": 57,
+      "actual_room": 249
+    },
+    {
+      "address_hex": "A046",
+      "from_room": 24,
+      "proposed_room": 8,
+      "actual_room": 19
+    },
+    {
+      "address_hex": "A049",
+      "from_room": 19,
+      "proposed_room": 35,
+      "actual_room": 24
+    },
+    {
+      "address_hex": "A04C",
+      "from_room": 58,
+      "proposed_room": 59,
+      "actual_room": 240
+    },
+    {
+      "address_hex": "A04F",
+      "from_room": 240,
+      "proposed_room": 239,
+      "actual_room": 58
+    },
+    {
+      "address_hex": "A052",
+      "from_room": 194,
+      "proposed_room": 178,
+      "actual_room": 149
+    },
+    {
+      "address_hex": "A055",
+      "from_room": 149,
+      "proposed_room": 165,
+      "actual_room": 194
+    },
+    {
+      "address_hex": "A058",
+      "from_room": 133,
+      "proposed_room": 132,
+      "actual_room": 21
+    },
+    {
+      "address_hex": "A05B",
+      "from_room": 21,
+      "proposed_room": 22,
+      "actual_room": 133
+    },
+    {
+      "address_hex": "A05E",
+      "from_room": 10,
+      "proposed_room": 250,
+      "actual_room": 255
+    },
+    {
+      "address_hex": "A061",
+      "from_room": 255,
+      "proposed_room": 15,
+      "actual_room": 10
+    },
+    {
+      "address_hex": "A064",
+      "from_room": 159,
+      "proposed_room": 158,
+      "actual_room": 120
+    },
+    {
+      "address_hex": "A067",
+      "from_room": 120,
+      "proposed_room": 121,
+      "actual_room": 159
+    },
+    {
+      "address_hex": "A06A",
+      "from_room": 239,
+      "proposed_room": 240,
+      "actual_room": 167
+    },
+    {
+      "address_hex": "A06D",
+      "from_room": 167,
+      "proposed_room": 166,
+      "actual_room": 239
+    },
+    {
+      "address_hex": "A070",
+      "from_room": 175,
+      "proposed_room": 176,
+      "actual_room": 53
+    },
+    {
+      "address_hex": "A073",
+      "from_room": 53,
+      "proposed_room": 52,
+      "actual_room": 175
+    },
+    {
+      "address_hex": "A076",
+      "from_room": 168,
+      "proposed_room": 152,
+      "actual_room": 108
+    },
+    {
+      "address_hex": "A079",
+      "from_room": 108,
+      "proposed_room": 124,
+      "actual_room": 168
+    },
+    {
+      "address_hex": "A07C",
+      "from_room": 108,
+      "proposed_room": 107,
+      "actual_room": 143
+    },
+    {
+      "address_hex": "A07F",
+      "from_room": 143,
+      "proposed_room": 144,
+      "actual_room": 108
+    },
+    {
+      "address_hex": "A082",
+      "from_room": 194,
+      "proposed_room": 195,
+      "actual_room": 170
+    },
+    {
+      "address_hex": "A085",
+      "from_room": 170,
+      "proposed_room": 169,
+      "actual_room": 194
+    },
+    {
+      "address_hex": "A088",
+      "from_room": 111,
+      "proposed_room": 112,
+      "actual_room": 16
+    },
+    {
+      "address_hex": "A08B",
+      "from_room": 16,
+      "proposed_room": 15,
+      "actual_room": 111
+    },
+    {
+      "address_hex": "A08E",
+      "from_room": 243,
+      "proposed_room": 3,
+      "actual_room": 14
+    },
+    {
+      "address_hex": "A091",
+      "from_room": 14,
+      "proposed_room": 254,
+      "actual_room": 243
+    },
+    {
+      "address_hex": "A094",
+      "from_room": 244,
+      "proposed_room": 4,
+      "actual_room": 15
+    },
+    {
+      "address_hex": "A097",
+      "from_room": 15,
+      "proposed_room": 255,
+      "actual_room": 244
+    },
+    {
+      "address_hex": "A09A",
+      "from_room": 63,
+      "proposed_room": 79,
+      "actual_room": 251
+    },
+    {
+      "address_hex": "A09D",
+      "from_room": 251,
+      "proposed_room": 235,
+      "actual_room": 63
+    },
+    {
+      "address_hex": "A0A0",
+      "from_room": 170,
+      "proposed_room": 171,
+      "actual_room": 206
+    },
+    {
+      "address_hex": "A0A3",
+      "from_room": 206,
+      "proposed_room": 205,
+      "actual_room": 170
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "range": "5B00-FFFF",
+  "reference_pc": "E000",
+  "differences": [
+    {
+      "address_hex": "FCDC",
+      "tzx": 0,
+      "tap": 96
+    }
+  ],
+  "note": "FCDC is a mutable beeper read-pointer operand; cause of its differing initial value is not established."
+}

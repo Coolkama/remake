@@ -1,0 +1,17 @@
+Stopped at $EEDE: 1400003 T-states
+Stopped at $7904: 1400001 T-states
+{
+  "output": "/workspace/scratch/edfdf3eee60e/remake/movie/snapshots/movie_move_test.z80",
+  "steps": [
+    {
+      "input": "Q:0.4",
+      "pc": 61150,
+      "tstates": 1400003
+    },
+    {
+      "input": "NONE:0.4",
+      "pc": 30980,
+      "tstates": 1400001
+    }
+  ]
+}

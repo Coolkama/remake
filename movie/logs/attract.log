@@ -1,0 +1,11 @@
+Stopped at $F028: 420000002 T-states
+{
+  "output": "/workspace/scratch/edfdf3eee60e/remake/movie/snapshots/movie_attract_150s.z80",
+  "steps": [
+    {
+      "input": "NONE:120",
+      "pc": 61480,
+      "tstates": 420000002
+    }
+  ]
+}
