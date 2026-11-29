@@ -1,6 +1,6 @@
 # Movie reverse-engineering findings
 
-Checkpoint 08 · 29 November 2026
+Checkpoint 09 · 29 November 2026
 
 Continuation of checkpoint 01 (840b6fb) and checkpoint 02 (6f25ba9).
 Checkpoint 02 completed static graphics, room-content and dialogue extraction.
@@ -703,6 +703,72 @@ No new Z80 gameplay was executed.
 Next: compare initial room records against all 255 previously extracted
 oracle results, expand complete gameplay fixtures, recover HUD and colour
 attributes, and port verified components into C#.
+
+
+## Checkpoint 09: masked vertical reflection and whole-world renderability
+
+The checkpoint 08 loader and renderer initially produced 249 of 255
+fresh-state room images, spanning all 38 templates. The six failures were
+room IDs $41, $50, $51, $60, $86 and $EB, each containing one or more objects
+with renderer flag bit 2 set (vertical reflection). Their seven affected
+sprite IDs are $B1, $F1, $D9, $D2, $FD, $D3 and $F8.
+
+[verify_vertical.py](scripts/verify_vertical.py) tests the original renderer
+at $F29B with its I-register flags (bit 0 horizontal, bit 1 vertical),
+three backgrounds and all four flag combinations. Tests use original
+instruction bytes, sprite bytes and the bit reversal table in a sparse
+64K fixture, with aligned/unclipped destination bounds. The fixture SHA-256
+is f39866932ce877731e174935348d8c7a81eebcfe532db3fb3ea201b94c91d716.
+The committed verifier also accepts the original-entry full RAM image.
+The local sparse-fixture execution used SkoolKit 10.2 and Python 3.13.
+
+For masked formats 0, 1 and 2 the vertical flag reverses row order inside
+each bitmap/mask piece, preserving the order of the pieces themselves.
+Two composite character sprites ($02 and $1D) distinguish this from
+reversing the entire image. All 108 draws of the nine masked test sprites
+match the original routine exactly. The six unreflected/horizontally
+reflected tests of unmasked sprite $E9 also match. The six vertically
+reflected unmasked tests differ by 100 destination bytes each and are
+explicitly diagnostic; the revised renderer rejects that unsupported
+combination rather than silently drawing a guessed image.
+
+[vertical_validation.json](analysis/vertical_validation.json) records
+114 supported comparisons with zero differences and six unsupported
+diagnostic comparisons. This is not an exhaustive test of every sprite,
+sub-byte shift, clipping, or mixed renderer flag combination.
+
+The exact revised JavaScript renderer and committed room loader were
+then executed on the original-entry memory image for every room ID
+$01..$FF, without the player or persistent actors. Results:
+
+- 255/255 fresh room scenes generated without an exception.
+- All 38 room templates represented.
+- All 255 generated upper-display bitmaps are nonempty.
+- No depth-order cycle fallback was encountered in this sweep.
+- All three original gameplay snapshots from checkpoint 07 still have
+  zero room bitmap differences outside the fixed HUD exclusion
+  (38 indicator pixels differ in each complete 168-row crop).
+
+This is a renderability smoke test, not an original-screen comparison
+for the other rooms. The detailed per-room report is
+[render_sweep.json](analysis/render_sweep.json).
+
+Reproduce with:
+
+    python movie/scripts/verify_vertical.py
+    node movie/scripts/render_sweep.js
+    node movie/scripts/verify_independent_loader.js
+
+The original-routine verifier was actually run locally on the sparse
+fixture; the full-image invocation remains to be run. The JavaScript
+loader and revised renderer were actually executed against the complete
+remote entry image in the JavaScript environment; the standalone Node
+CLI wrapper was not separately run. Direct repository downloads remain
+blocked by DNS restrictions. Existing room-image evidence is retained.
+
+Next: record-by-record verification across all rooms using the original
+loader, obtain more gameplay checkpoints, finish the HUD/colour and
+unsupported drawing cases, and translate the verified components to C#.
 
 ## Next implementation work
 

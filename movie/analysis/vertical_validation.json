@@ -1,0 +1,131 @@
+{
+  "scope": "Aligned, unclipped draws on three backgrounds, all four reflection flags; type 3 vertical cases diagnostic only.",
+  "supported_comparisons": 114,
+  "supported_mismatches": 0,
+  "unsupported_type3_vertical_comparisons": 6,
+  "results": [
+    {
+      "sprite": "B1",
+      "kind": 2,
+      "pieces": [
+        21
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "F1",
+      "kind": 2,
+      "pieces": [
+        17
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "D9",
+      "kind": 2,
+      "pieces": [
+        37
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "D2",
+      "kind": 2,
+      "pieces": [
+        26
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "FD",
+      "kind": 2,
+      "pieces": [
+        14
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "D3",
+      "kind": 1,
+      "pieces": [
+        26
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "F8",
+      "kind": 2,
+      "pieces": [
+        40
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "02",
+      "kind": 0,
+      "pieces": [
+        27,
+        13
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "1D",
+      "kind": 0,
+      "pieces": [
+        26,
+        14
+      ],
+      "comparisons": 12,
+      "mismatches": []
+    },
+    {
+      "sprite": "E9",
+      "kind": 3,
+      "pieces": [
+        57
+      ],
+      "comparisons": 12,
+      "mismatches": [
+        {
+          "background": 0,
+          "flip": 2,
+          "different_bytes": 100
+        },
+        {
+          "background": 0,
+          "flip": 3,
+          "different_bytes": 100
+        },
+        {
+          "background": 85,
+          "flip": 2,
+          "different_bytes": 100
+        },
+        {
+          "background": 85,
+          "flip": 3,
+          "different_bytes": 100
+        },
+        {
+          "background": 255,
+          "flip": 2,
+          "different_bytes": 100
+        },
+        {
+          "background": 255,
+          "flip": 3,
+          "different_bytes": 100
+        }
+      ]
+    }
+  ]
+}

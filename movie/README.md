@@ -1,4 +1,4 @@
-# Movie: reverse-engineering checkpoint 08
+# Movie: reverse-engineering checkpoint 09
 
 The ZX Spectrum game is running in a reference simulator. A playable new-game
 snapshot, labelled disassembly, decoded sprites, room contents, conversation
@@ -149,6 +149,21 @@ objects and 1,476 doorway records. Rooms 96 and 97 are reconstructed from
 packed data and explicit player poses; three gameplay bitmap comparisons
 match every pixel outside the existing HUD exclusion. Fresh-state loading
 only; no gameplay simulation or all-room record-by-record equivalence yet.
+
+## Whole-world rendering smoke test (checkpoint 09)
+
+```text
+python movie/scripts/verify_vertical.py
+node movie/scripts/render_sweep.js
+```
+
+[Reflection validation](analysis/vertical_validation.json) ·
+[Per-room sweep](analysis/render_sweep.json).
+The masked vertical-reflection rule is verified against original Z80 draws;
+all 255 non-placeholder IDs now generate nonempty fresh room scenes across
+38 templates. This is renderability, not original-screen equivalence for
+all 255 IDs. Three gameplay-display regressions remain exact outside the
+HUD exclusion. Unmasked vertical reflection remains explicitly unsupported.
 
 ## Verification performed
 

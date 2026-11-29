@@ -1,0 +1,2071 @@
+{
+  "scope": "Fresh-state renderability sweep without player or persistent actors; not visual-equivalence proof for all rooms. Three original gameplay snapshots separately checked.",
+  "rooms_attempted": 255,
+  "rooms_rendered": 255,
+  "templates_rendered": 38,
+  "nonempty_renders": 255,
+  "depth_cycle_fallback_rooms": 0,
+  "failures": [],
+  "regressions": [
+    {
+      "snapshot": "movie/snapshots/movie_new_game_ready.z80",
+      "room": "96",
+      "room_different_pixels": 0,
+      "all_different_pixels": 38
+    },
+    {
+      "snapshot": "movie/snapshots/movie_move_test.z80",
+      "room": "96",
+      "room_different_pixels": 0,
+      "all_different_pixels": 38
+    },
+    {
+      "snapshot": "movie/snapshots/replay_frame_2500.z80",
+      "room": "97",
+      "room_different_pixels": 0,
+      "all_different_pixels": 38
+    }
+  ],
+  "cases": [
+    {
+      "room": 1,
+      "template": 31,
+      "objects": 3,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2769
+    },
+    {
+      "room": 2,
+      "template": 26,
+      "objects": 0,
+      "walls": 10,
+      "cycles": 0,
+      "lit_pixels": 2900
+    },
+    {
+      "room": 3,
+      "template": 24,
+      "objects": 2,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4894
+    },
+    {
+      "room": 4,
+      "template": 25,
+      "objects": 3,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 3961
+    },
+    {
+      "room": 5,
+      "template": 24,
+      "objects": 3,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 5027
+    },
+    {
+      "room": 6,
+      "template": 24,
+      "objects": 1,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4638
+    },
+    {
+      "room": 7,
+      "template": 27,
+      "objects": 4,
+      "walls": 19,
+      "cycles": 0,
+      "lit_pixels": 5240
+    },
+    {
+      "room": 8,
+      "template": 17,
+      "objects": 8,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4485
+    },
+    {
+      "room": 9,
+      "template": 31,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3243
+    },
+    {
+      "room": 10,
+      "template": 35,
+      "objects": 7,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4190
+    },
+    {
+      "room": 11,
+      "template": 0,
+      "objects": 7,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 4345
+    },
+    {
+      "room": 12,
+      "template": 34,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2171
+    },
+    {
+      "room": 13,
+      "template": 17,
+      "objects": 5,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4467
+    },
+    {
+      "room": 14,
+      "template": 35,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4164
+    },
+    {
+      "room": 15,
+      "template": 18,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4141
+    },
+    {
+      "room": 16,
+      "template": 1,
+      "objects": 8,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3068
+    },
+    {
+      "room": 17,
+      "template": 3,
+      "objects": 9,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3712
+    },
+    {
+      "room": 18,
+      "template": 7,
+      "objects": 2,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4281
+    },
+    {
+      "room": 19,
+      "template": 31,
+      "objects": 3,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2769
+    },
+    {
+      "room": 20,
+      "template": 14,
+      "objects": 9,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2842
+    },
+    {
+      "room": 21,
+      "template": 0,
+      "objects": 3,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 3900
+    },
+    {
+      "room": 22,
+      "template": 31,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3166
+    },
+    {
+      "room": 23,
+      "template": 16,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 1997
+    },
+    {
+      "room": 24,
+      "template": 3,
+      "objects": 9,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3712
+    },
+    {
+      "room": 25,
+      "template": 33,
+      "objects": 9,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4259
+    },
+    {
+      "room": 26,
+      "template": 2,
+      "objects": 12,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4986
+    },
+    {
+      "room": 27,
+      "template": 11,
+      "objects": 11,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2931
+    },
+    {
+      "room": 28,
+      "template": 13,
+      "objects": 6,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4057
+    },
+    {
+      "room": 29,
+      "template": 1,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2852
+    },
+    {
+      "room": 30,
+      "template": 37,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4396
+    },
+    {
+      "room": 31,
+      "template": 18,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4141
+    },
+    {
+      "room": 32,
+      "template": 32,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2754
+    },
+    {
+      "room": 33,
+      "template": 9,
+      "objects": 3,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 3668
+    },
+    {
+      "room": 34,
+      "template": 8,
+      "objects": 5,
+      "walls": 19,
+      "cycles": 0,
+      "lit_pixels": 7684
+    },
+    {
+      "room": 35,
+      "template": 12,
+      "objects": 9,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 3244
+    },
+    {
+      "room": 36,
+      "template": 23,
+      "objects": 14,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3982
+    },
+    {
+      "room": 37,
+      "template": 1,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3249
+    },
+    {
+      "room": 38,
+      "template": 28,
+      "objects": 8,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2280
+    },
+    {
+      "room": 39,
+      "template": 14,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2004
+    },
+    {
+      "room": 40,
+      "template": 33,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3863
+    },
+    {
+      "room": 41,
+      "template": 34,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2171
+    },
+    {
+      "room": 42,
+      "template": 32,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2754
+    },
+    {
+      "room": 43,
+      "template": 10,
+      "objects": 6,
+      "walls": 19,
+      "cycles": 0,
+      "lit_pixels": 4954
+    },
+    {
+      "room": 44,
+      "template": 16,
+      "objects": 7,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2218
+    },
+    {
+      "room": 45,
+      "template": 34,
+      "objects": 12,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2419
+    },
+    {
+      "room": 46,
+      "template": 11,
+      "objects": 11,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2096
+    },
+    {
+      "room": 47,
+      "template": 18,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4141
+    },
+    {
+      "room": 48,
+      "template": 29,
+      "objects": 8,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3031
+    },
+    {
+      "room": 49,
+      "template": 31,
+      "objects": 4,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2781
+    },
+    {
+      "room": 50,
+      "template": 36,
+      "objects": 10,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 2448
+    },
+    {
+      "room": 51,
+      "template": 4,
+      "objects": 10,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 4253
+    },
+    {
+      "room": 52,
+      "template": 28,
+      "objects": 11,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2798
+    },
+    {
+      "room": 53,
+      "template": 1,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2852
+    },
+    {
+      "room": 54,
+      "template": 17,
+      "objects": 3,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3969
+    },
+    {
+      "room": 55,
+      "template": 16,
+      "objects": 11,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2788
+    },
+    {
+      "room": 56,
+      "template": 5,
+      "objects": 8,
+      "walls": 18,
+      "cycles": 0,
+      "lit_pixels": 3104
+    },
+    {
+      "room": 57,
+      "template": 11,
+      "objects": 18,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3318
+    },
+    {
+      "room": 58,
+      "template": 2,
+      "objects": 12,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5181
+    },
+    {
+      "room": 59,
+      "template": 7,
+      "objects": 2,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4281
+    },
+    {
+      "room": 60,
+      "template": 29,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3025
+    },
+    {
+      "room": 61,
+      "template": 9,
+      "objects": 3,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 3668
+    },
+    {
+      "room": 62,
+      "template": 14,
+      "objects": 10,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2920
+    },
+    {
+      "room": 63,
+      "template": 18,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4141
+    },
+    {
+      "room": 64,
+      "template": 33,
+      "objects": 8,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4110
+    },
+    {
+      "room": 65,
+      "template": 23,
+      "objects": 13,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3990
+    },
+    {
+      "room": 66,
+      "template": 37,
+      "objects": 7,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4629
+    },
+    {
+      "room": 67,
+      "template": 35,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4164
+    },
+    {
+      "room": 68,
+      "template": 36,
+      "objects": 8,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 1605
+    },
+    {
+      "room": 69,
+      "template": 12,
+      "objects": 11,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 2850
+    },
+    {
+      "room": 70,
+      "template": 11,
+      "objects": 7,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 1977
+    },
+    {
+      "room": 71,
+      "template": 13,
+      "objects": 13,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4771
+    },
+    {
+      "room": 72,
+      "template": 11,
+      "objects": 9,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2399
+    },
+    {
+      "room": 73,
+      "template": 15,
+      "objects": 19,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 5771
+    },
+    {
+      "room": 74,
+      "template": 11,
+      "objects": 13,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2476
+    },
+    {
+      "room": 75,
+      "template": 7,
+      "objects": 1,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4793
+    },
+    {
+      "room": 76,
+      "template": 13,
+      "objects": 11,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4793
+    },
+    {
+      "room": 77,
+      "template": 4,
+      "objects": 13,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 4828
+    },
+    {
+      "room": 78,
+      "template": 28,
+      "objects": 7,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 1920
+    },
+    {
+      "room": 79,
+      "template": 31,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3243
+    },
+    {
+      "room": 80,
+      "template": 16,
+      "objects": 16,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3298
+    },
+    {
+      "room": 81,
+      "template": 3,
+      "objects": 13,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4479
+    },
+    {
+      "room": 82,
+      "template": 0,
+      "objects": 3,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 3900
+    },
+    {
+      "room": 83,
+      "template": 13,
+      "objects": 11,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4493
+    },
+    {
+      "room": 84,
+      "template": 3,
+      "objects": 13,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4368
+    },
+    {
+      "room": 85,
+      "template": 16,
+      "objects": 12,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2732
+    },
+    {
+      "room": 86,
+      "template": 2,
+      "objects": 17,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5185
+    },
+    {
+      "room": 87,
+      "template": 12,
+      "objects": 12,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 3116
+    },
+    {
+      "room": 88,
+      "template": 3,
+      "objects": 11,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3998
+    },
+    {
+      "room": 89,
+      "template": 29,
+      "objects": 12,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3714
+    },
+    {
+      "room": 90,
+      "template": 9,
+      "objects": 12,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5247
+    },
+    {
+      "room": 91,
+      "template": 30,
+      "objects": 5,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 5353
+    },
+    {
+      "room": 92,
+      "template": 1,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3326
+    },
+    {
+      "room": 93,
+      "template": 2,
+      "objects": 14,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5801
+    },
+    {
+      "room": 94,
+      "template": 4,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 4020
+    },
+    {
+      "room": 95,
+      "template": 3,
+      "objects": 11,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4019
+    },
+    {
+      "room": 96,
+      "template": 9,
+      "objects": 15,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4675
+    },
+    {
+      "room": 97,
+      "template": 29,
+      "objects": 7,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3082
+    },
+    {
+      "room": 98,
+      "template": 16,
+      "objects": 8,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2021
+    },
+    {
+      "room": 99,
+      "template": 32,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2754
+    },
+    {
+      "room": 100,
+      "template": 13,
+      "objects": 15,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5085
+    },
+    {
+      "room": 101,
+      "template": 23,
+      "objects": 18,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4871
+    },
+    {
+      "room": 102,
+      "template": 17,
+      "objects": 3,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3969
+    },
+    {
+      "room": 103,
+      "template": 16,
+      "objects": 11,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2454
+    },
+    {
+      "room": 104,
+      "template": 28,
+      "objects": 10,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2249
+    },
+    {
+      "room": 105,
+      "template": 33,
+      "objects": 8,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4502
+    },
+    {
+      "room": 106,
+      "template": 4,
+      "objects": 17,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 5408
+    },
+    {
+      "room": 107,
+      "template": 6,
+      "objects": 3,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 3961
+    },
+    {
+      "room": 108,
+      "template": 4,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 4020
+    },
+    {
+      "room": 109,
+      "template": 17,
+      "objects": 3,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3969
+    },
+    {
+      "room": 110,
+      "template": 18,
+      "objects": 7,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4088
+    },
+    {
+      "room": 111,
+      "template": 13,
+      "objects": 14,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5252
+    },
+    {
+      "room": 112,
+      "template": 31,
+      "objects": 3,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2769
+    },
+    {
+      "room": 113,
+      "template": 13,
+      "objects": 9,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4781
+    },
+    {
+      "room": 114,
+      "template": 37,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4396
+    },
+    {
+      "room": 115,
+      "template": 10,
+      "objects": 4,
+      "walls": 19,
+      "cycles": 0,
+      "lit_pixels": 4962
+    },
+    {
+      "room": 116,
+      "template": 31,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2910
+    },
+    {
+      "room": 117,
+      "template": 33,
+      "objects": 8,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4335
+    },
+    {
+      "room": 118,
+      "template": 32,
+      "objects": 7,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2766
+    },
+    {
+      "room": 119,
+      "template": 29,
+      "objects": 8,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3454
+    },
+    {
+      "room": 120,
+      "template": 0,
+      "objects": 3,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 3900
+    },
+    {
+      "room": 121,
+      "template": 31,
+      "objects": 8,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3564
+    },
+    {
+      "room": 122,
+      "template": 9,
+      "objects": 9,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5220
+    },
+    {
+      "room": 123,
+      "template": 30,
+      "objects": 4,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4972
+    },
+    {
+      "room": 124,
+      "template": 5,
+      "objects": 11,
+      "walls": 18,
+      "cycles": 0,
+      "lit_pixels": 3506
+    },
+    {
+      "room": 125,
+      "template": 32,
+      "objects": 8,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3041
+    },
+    {
+      "room": 126,
+      "template": 35,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4164
+    },
+    {
+      "room": 127,
+      "template": 31,
+      "objects": 3,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2769
+    },
+    {
+      "room": 128,
+      "template": 15,
+      "objects": 11,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4170
+    },
+    {
+      "room": 129,
+      "template": 12,
+      "objects": 19,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 4343
+    },
+    {
+      "room": 130,
+      "template": 17,
+      "objects": 3,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3969
+    },
+    {
+      "room": 131,
+      "template": 7,
+      "objects": 0,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4640
+    },
+    {
+      "room": 132,
+      "template": 29,
+      "objects": 11,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3901
+    },
+    {
+      "room": 133,
+      "template": 32,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2754
+    },
+    {
+      "room": 134,
+      "template": 13,
+      "objects": 15,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4682
+    },
+    {
+      "room": 135,
+      "template": 28,
+      "objects": 8,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2296
+    },
+    {
+      "room": 136,
+      "template": 16,
+      "objects": 13,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2951
+    },
+    {
+      "room": 137,
+      "template": 2,
+      "objects": 23,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 6200
+    },
+    {
+      "room": 138,
+      "template": 17,
+      "objects": 3,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3969
+    },
+    {
+      "room": 139,
+      "template": 7,
+      "objects": 2,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4582
+    },
+    {
+      "room": 140,
+      "template": 36,
+      "objects": 10,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 2353
+    },
+    {
+      "room": 141,
+      "template": 29,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3354
+    },
+    {
+      "room": 142,
+      "template": 14,
+      "objects": 9,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2733
+    },
+    {
+      "room": 143,
+      "template": 33,
+      "objects": 12,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4216
+    },
+    {
+      "room": 144,
+      "template": 13,
+      "objects": 10,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5200
+    },
+    {
+      "room": 145,
+      "template": 32,
+      "objects": 7,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2947
+    },
+    {
+      "room": 146,
+      "template": 36,
+      "objects": 7,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 1802
+    },
+    {
+      "room": 147,
+      "template": 6,
+      "objects": 3,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 3961
+    },
+    {
+      "room": 148,
+      "template": 14,
+      "objects": 14,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3206
+    },
+    {
+      "room": 149,
+      "template": 18,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4141
+    },
+    {
+      "room": 150,
+      "template": 0,
+      "objects": 20,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 6910
+    },
+    {
+      "room": 151,
+      "template": 1,
+      "objects": 12,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3843
+    },
+    {
+      "room": 152,
+      "template": 2,
+      "objects": 22,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 6135
+    },
+    {
+      "room": 153,
+      "template": 4,
+      "objects": 19,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 5077
+    },
+    {
+      "room": 154,
+      "template": 5,
+      "objects": 8,
+      "walls": 18,
+      "cycles": 0,
+      "lit_pixels": 3061
+    },
+    {
+      "room": 155,
+      "template": 6,
+      "objects": 5,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 3843
+    },
+    {
+      "room": 156,
+      "template": 23,
+      "objects": 15,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4330
+    },
+    {
+      "room": 157,
+      "template": 13,
+      "objects": 14,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5101
+    },
+    {
+      "room": 158,
+      "template": 3,
+      "objects": 11,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3958
+    },
+    {
+      "room": 159,
+      "template": 11,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 1744
+    },
+    {
+      "room": 160,
+      "template": 36,
+      "objects": 7,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 1855
+    },
+    {
+      "room": 161,
+      "template": 2,
+      "objects": 10,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4730
+    },
+    {
+      "room": 162,
+      "template": 37,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4396
+    },
+    {
+      "room": 163,
+      "template": 30,
+      "objects": 7,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4935
+    },
+    {
+      "room": 164,
+      "template": 2,
+      "objects": 14,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5052
+    },
+    {
+      "room": 165,
+      "template": 12,
+      "objects": 12,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 3364
+    },
+    {
+      "room": 166,
+      "template": 11,
+      "objects": 8,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2540
+    },
+    {
+      "room": 167,
+      "template": 5,
+      "objects": 10,
+      "walls": 18,
+      "cycles": 0,
+      "lit_pixels": 3093
+    },
+    {
+      "room": 168,
+      "template": 37,
+      "objects": 7,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4587
+    },
+    {
+      "room": 169,
+      "template": 35,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4164
+    },
+    {
+      "room": 170,
+      "template": 1,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2852
+    },
+    {
+      "room": 171,
+      "template": 7,
+      "objects": 3,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4600
+    },
+    {
+      "room": 172,
+      "template": 18,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4141
+    },
+    {
+      "room": 173,
+      "template": 31,
+      "objects": 4,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2943
+    },
+    {
+      "room": 174,
+      "template": 29,
+      "objects": 8,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3127
+    },
+    {
+      "room": 175,
+      "template": 15,
+      "objects": 9,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3871
+    },
+    {
+      "room": 176,
+      "template": 33,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3863
+    },
+    {
+      "room": 177,
+      "template": 5,
+      "objects": 10,
+      "walls": 18,
+      "cycles": 0,
+      "lit_pixels": 3374
+    },
+    {
+      "room": 178,
+      "template": 17,
+      "objects": 5,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4093
+    },
+    {
+      "room": 179,
+      "template": 8,
+      "objects": 8,
+      "walls": 19,
+      "cycles": 0,
+      "lit_pixels": 7996
+    },
+    {
+      "room": 180,
+      "template": 5,
+      "objects": 7,
+      "walls": 18,
+      "cycles": 0,
+      "lit_pixels": 3020
+    },
+    {
+      "room": 181,
+      "template": 32,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3262
+    },
+    {
+      "room": 182,
+      "template": 15,
+      "objects": 12,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4369
+    },
+    {
+      "room": 183,
+      "template": 1,
+      "objects": 7,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2864
+    },
+    {
+      "room": 184,
+      "template": 34,
+      "objects": 12,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2679
+    },
+    {
+      "room": 185,
+      "template": 23,
+      "objects": 19,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 5031
+    },
+    {
+      "room": 186,
+      "template": 32,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3213
+    },
+    {
+      "room": 187,
+      "template": 7,
+      "objects": 2,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 4281
+    },
+    {
+      "room": 188,
+      "template": 29,
+      "objects": 7,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3036
+    },
+    {
+      "room": 189,
+      "template": 13,
+      "objects": 9,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 4672
+    },
+    {
+      "room": 190,
+      "template": 28,
+      "objects": 13,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2666
+    },
+    {
+      "room": 191,
+      "template": 29,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3007
+    },
+    {
+      "room": 192,
+      "template": 31,
+      "objects": 3,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2769
+    },
+    {
+      "room": 193,
+      "template": 16,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 1997
+    },
+    {
+      "room": 194,
+      "template": 2,
+      "objects": 14,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5294
+    },
+    {
+      "room": 195,
+      "template": 31,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3219
+    },
+    {
+      "room": 196,
+      "template": 36,
+      "objects": 6,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 1581
+    },
+    {
+      "room": 197,
+      "template": 2,
+      "objects": 15,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5667
+    },
+    {
+      "room": 198,
+      "template": 23,
+      "objects": 16,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4455
+    },
+    {
+      "room": 199,
+      "template": 12,
+      "objects": 13,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 3171
+    },
+    {
+      "room": 200,
+      "template": 28,
+      "objects": 14,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2792
+    },
+    {
+      "room": 201,
+      "template": 15,
+      "objects": 13,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4394
+    },
+    {
+      "room": 202,
+      "template": 28,
+      "objects": 11,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2912
+    },
+    {
+      "room": 203,
+      "template": 7,
+      "objects": 4,
+      "walls": 16,
+      "cycles": 0,
+      "lit_pixels": 5040
+    },
+    {
+      "room": 204,
+      "template": 15,
+      "objects": 9,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3871
+    },
+    {
+      "room": 205,
+      "template": 12,
+      "objects": 12,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 3059
+    },
+    {
+      "room": 206,
+      "template": 34,
+      "objects": 10,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2376
+    },
+    {
+      "room": 207,
+      "template": 28,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 1798
+    },
+    {
+      "room": 208,
+      "template": 15,
+      "objects": 10,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4104
+    },
+    {
+      "room": 209,
+      "template": 3,
+      "objects": 10,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3945
+    },
+    {
+      "room": 210,
+      "template": 0,
+      "objects": 6,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 4361
+    },
+    {
+      "room": 211,
+      "template": 3,
+      "objects": 9,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3712
+    },
+    {
+      "room": 212,
+      "template": 14,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2004
+    },
+    {
+      "room": 213,
+      "template": 31,
+      "objects": 8,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3656
+    },
+    {
+      "room": 214,
+      "template": 18,
+      "objects": 7,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4125
+    },
+    {
+      "room": 215,
+      "template": 16,
+      "objects": 9,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2192
+    },
+    {
+      "room": 216,
+      "template": 12,
+      "objects": 12,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 4395
+    },
+    {
+      "room": 217,
+      "template": 2,
+      "objects": 23,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 6771
+    },
+    {
+      "room": 218,
+      "template": 5,
+      "objects": 10,
+      "walls": 18,
+      "cycles": 0,
+      "lit_pixels": 3445
+    },
+    {
+      "room": 219,
+      "template": 6,
+      "objects": 4,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4023
+    },
+    {
+      "room": 220,
+      "template": 9,
+      "objects": 3,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 3668
+    },
+    {
+      "room": 221,
+      "template": 0,
+      "objects": 10,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 5266
+    },
+    {
+      "room": 222,
+      "template": 2,
+      "objects": 15,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5275
+    },
+    {
+      "room": 223,
+      "template": 32,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2754
+    },
+    {
+      "room": 224,
+      "template": 18,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4141
+    },
+    {
+      "room": 225,
+      "template": 15,
+      "objects": 9,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3871
+    },
+    {
+      "room": 226,
+      "template": 32,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2754
+    },
+    {
+      "room": 227,
+      "template": 15,
+      "objects": 9,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 3871
+    },
+    {
+      "room": 228,
+      "template": 3,
+      "objects": 9,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3712
+    },
+    {
+      "room": 229,
+      "template": 28,
+      "objects": 11,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 2487
+    },
+    {
+      "room": 230,
+      "template": 33,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3863
+    },
+    {
+      "room": 231,
+      "template": 28,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 1798
+    },
+    {
+      "room": 232,
+      "template": 0,
+      "objects": 9,
+      "walls": 28,
+      "cycles": 0,
+      "lit_pixels": 5654
+    },
+    {
+      "room": 233,
+      "template": 1,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2852
+    },
+    {
+      "room": 234,
+      "template": 32,
+      "objects": 7,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2979
+    },
+    {
+      "room": 235,
+      "template": 8,
+      "objects": 11,
+      "walls": 19,
+      "cycles": 0,
+      "lit_pixels": 7506
+    },
+    {
+      "room": 236,
+      "template": 1,
+      "objects": 9,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 3054
+    },
+    {
+      "room": 237,
+      "template": 19,
+      "objects": 20,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 5500
+    },
+    {
+      "room": 238,
+      "template": 17,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4738
+    },
+    {
+      "room": 239,
+      "template": 15,
+      "objects": 12,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4815
+    },
+    {
+      "room": 240,
+      "template": 37,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4396
+    },
+    {
+      "room": 241,
+      "template": 33,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3863
+    },
+    {
+      "room": 242,
+      "template": 37,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4396
+    },
+    {
+      "room": 243,
+      "template": 35,
+      "objects": 7,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4126
+    },
+    {
+      "room": 244,
+      "template": 18,
+      "objects": 6,
+      "walls": 14,
+      "cycles": 0,
+      "lit_pixels": 4141
+    },
+    {
+      "room": 245,
+      "template": 1,
+      "objects": 6,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2852
+    },
+    {
+      "room": 246,
+      "template": 5,
+      "objects": 9,
+      "walls": 18,
+      "cycles": 0,
+      "lit_pixels": 2962
+    },
+    {
+      "room": 247,
+      "template": 2,
+      "objects": 18,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5724
+    },
+    {
+      "room": 248,
+      "template": 1,
+      "objects": 7,
+      "walls": 20,
+      "cycles": 0,
+      "lit_pixels": 2958
+    },
+    {
+      "room": 249,
+      "template": 2,
+      "objects": 11,
+      "walls": 26,
+      "cycles": 0,
+      "lit_pixels": 5517
+    },
+    {
+      "room": 250,
+      "template": 33,
+      "objects": 6,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 3863
+    },
+    {
+      "room": 251,
+      "template": 37,
+      "objects": 6,
+      "walls": 22,
+      "cycles": 0,
+      "lit_pixels": 4396
+    },
+    {
+      "room": 252,
+      "template": 22,
+      "objects": 18,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 5442
+    },
+    {
+      "room": 253,
+      "template": 20,
+      "objects": 29,
+      "walls": 10,
+      "cycles": 0,
+      "lit_pixels": 4688
+    },
+    {
+      "room": 254,
+      "template": 21,
+      "objects": 21,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 4116
+    },
+    {
+      "room": 255,
+      "template": 14,
+      "objects": 8,
+      "walls": 24,
+      "cycles": 0,
+      "lit_pixels": 2395
+    }
+  ]
+}
