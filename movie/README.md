@@ -1,4 +1,4 @@
-# Movie: reverse-engineering checkpoint 05
+# Movie: reverse-engineering checkpoint 06
 
 The ZX Spectrum game is running in a reference simulator. A playable new-game
 snapshot, labelled disassembly, decoded sprites, room contents, conversation
@@ -104,6 +104,23 @@ python movie/scripts/run_keys.py movie/snapshots/movie_new_game_ready.z80 movie/
 Durations are simulated CPU seconds, not game ticks. The helper supports
 `CS` (Caps Shift), `SS` (Symbol Shift), `ENTER`, `SPACE`, alphanumeric keys,
 combinations such as `CS+0`, and `NONE`.
+
+## Independent room rendering (checkpoint 06)
+
+The JavaScript renderer reconstructs room $96 from the playable snapshot's
+runtime records and sprite bytes, without executing Z80 code. Run from the
+repository root with Node.js (no npm dependencies):
+
+```text
+node movie/scripts/render_room.js
+```
+
+[Independent rendering](analysis/render_room_96/rendered.png) ·
+[Original crop](analysis/render_room_96/reference.png) ·
+[Difference](analysis/render_room_96/difference.png) ·
+[Validation](analysis/render_room_96/validation.json). All 42,624 compared
+non-indicator pixels match, and 38 HUD indicator pixels differ. The scope is
+one loaded room's monochrome bitmap, not a complete renderer or game.
 
 ## Verification performed
 

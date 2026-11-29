@@ -1,6 +1,6 @@
 # Movie reverse-engineering findings
 
-Checkpoint 05 · 29 November 2026
+Checkpoint 06 · 29 November 2026
 
 Continuation of checkpoint 01 (840b6fb) and checkpoint 02 (6f25ba9).
 Checkpoint 02 completed static graphics, room-content and dialogue extraction.
@@ -484,6 +484,82 @@ Reproduce via `python movie/scripts/mechanics.py` on the original complete
 memory image, or inspect [mechanics_validation.json](analysis/mechanics_validation.json).
 The test script and result were saved in GitHub; local tests used a sparse
 fixture because direct cloning is unavailable.
+
+
+## Checkpoint 06: independent full-room bitmap composition
+
+A dependency-free JavaScript renderer, [render_room.js](scripts/render_room.js),
+reconstructs the loaded new-game room $96 directly from the saved runtime
+snapshot (no Z80 execution, original screen pixels are read only for comparison).
+This prototype is an analysis tool for the future C# renderer, not an Android
+build or a replacement for the original room loader.
+
+The compositor:
+
+- Walks the active 16- or 32-byte records from $8100 and skips blank sprite IDs.
+- Independently projects all 21 visible records using the recovered $F000
+  algorithm and the runtime room offsets; compares X, width, Y, height and
+  graphics pointer against the stored projection fields.
+- Draws 28 wall segments from the four runtime wall masks/origins at $8430,
+  $8435, $8438 and $843B (with the mask byte two bytes after each origin),
+  the wall flags at $F1B5 and runtime wall graphics pointer operands.
+  Each segment steps 16 horizontally and +/-8 vertically.
+- Reuses the four recovered bitmap/mask formats, horizontal reflection and
+  original bit-reversed masks. Native screen top-down placement for stored
+  bottom-up Y is 192 - projected_y - sprite_height.
+- Applies the recovered ternary depth relation and follows predecessor links
+  to construct a full-frame draw order. The tested room has no dependency
+  cycles. The full-scene sort/dirty-rectangle algorithm is not established as
+  equivalent for other states.
+- Composites pixels using (background AND mask) OR bitmap. No part of the
+  original screen image is copied into the reconstruction.
+
+| Measure | Result |
+| --- | ---: |
+| Visible objects | 21 |
+| Independently calculated projections matching saved records | 21/21 |
+| Wall segments | 28 |
+| Upper display bitmap (256 x 168) | 43,008 pixels |
+| Different pixels in upper display | 38 |
+| Extra rendered pixels | 0 |
+| Missing pixels | 38 |
+| Difference bounding box (inclusive, top-down) | x=2..15, y=156..163 |
+| Room bitmap comparison excluding interface rectangle | 42,624 pixels |
+| Different pixels outside interface rectangle | 0 |
+
+The 38 differences form the movement indicator shown at the bottom-left of
+the original screenshot. The report explicitly excludes the 24 x 16 rectangle
+(x=0..23, y=152..167); the lower 24-row HUD is also outside the test. Both the
+unmasked comparison and the difference bounds are retained, rather than
+presenting a cropped comparison as a whole-screen match.
+
+Evidence: [independent render](analysis/render_room_96/rendered.png),
+[original bitmap crop](analysis/render_room_96/reference.png),
+[difference bitmap](analysis/render_room_96/difference.png) and
+[validation](analysis/render_room_96/validation.json). All PNGs are 256 x 168
+1-bit monochrome images.
+
+To reproduce from the repository root with Node.js:
+
+    node movie/scripts/render_room.js
+
+The functions were executed directly against the complete GitHub runtime
+snapshot in a JavaScript isolate. The Node CLI wrapper has not independently
+been executed locally; direct cloning/download is unavailable. No npm
+packages are required. The snapshot's Git blob hash is recorded in the
+validation JSON.
+
+Limitations: runtime object records, wall masks and wall graphics are inputs
+from the saved loaded game. The room loader itself has not been independently
+reimplemented here. Only room $96 in this saved state has been checked.
+Vertical sprite reflection, general clipping, depth-cycle equivalence,
+dirty rectangles, the Spectrum colour attributes, HUD, and multi-room
+movement/animation rendering still need verification. Do not report this
+as full rendering equivalence.
+
+Next: expand independent screenshot comparisons to different rooms and
+animation states, handle unsupported flags and ordering cycles, then
+implement and test the C# equivalent.
 
 ## Next implementation work
 

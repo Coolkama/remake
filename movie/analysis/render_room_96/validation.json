@@ -1,0 +1,117 @@
+{
+  "room": "96",
+  "width": 256,
+  "height": 168,
+  "visible_objects": 21,
+  "wall_segments": 28,
+  "projection_mismatches": [],
+  "depth_cycle_fallbacks": 0,
+  "draw_order": [
+    {
+      "record": "8300",
+      "sprite": "FA"
+    },
+    {
+      "record": "8350",
+      "sprite": "DA"
+    },
+    {
+      "record": "8200",
+      "sprite": "1"
+    },
+    {
+      "record": "8250",
+      "sprite": "C9"
+    },
+    {
+      "record": "8340",
+      "sprite": "C4"
+    },
+    {
+      "record": "8390",
+      "sprite": "B2"
+    },
+    {
+      "record": "83A0",
+      "sprite": "D2"
+    },
+    {
+      "record": "82E0",
+      "sprite": "DE"
+    },
+    {
+      "record": "8330",
+      "sprite": "B3"
+    },
+    {
+      "record": "8380",
+      "sprite": "BE"
+    },
+    {
+      "record": "8240",
+      "sprite": "E4"
+    },
+    {
+      "record": "8290",
+      "sprite": "CB"
+    },
+    {
+      "record": "82D0",
+      "sprite": "D0"
+    },
+    {
+      "record": "8220",
+      "sprite": "E2"
+    },
+    {
+      "record": "8310",
+      "sprite": "FA"
+    },
+    {
+      "record": "8230",
+      "sprite": "E3"
+    },
+    {
+      "record": "8270",
+      "sprite": "CB"
+    },
+    {
+      "record": "8370",
+      "sprite": "DA"
+    },
+    {
+      "record": "8360",
+      "sprite": "DA"
+    },
+    {
+      "record": "8320",
+      "sprite": "B3"
+    },
+    {
+      "record": "82B0",
+      "sprite": "F0"
+    }
+  ],
+  "compared_pixels": 43008,
+  "all_different_pixels": 38,
+  "false_positive_pixels": 0,
+  "false_negative_pixels": 38,
+  "difference_bounds": [
+    2,
+    156,
+    15,
+    163
+  ],
+  "hud_exclusion": {
+    "x": 0,
+    "y": 152,
+    "width": 24,
+    "height": 16
+  },
+  "excluded_pixels": 384,
+  "room_compared_pixels": 42624,
+  "room_different_pixels": 0,
+  "scope": "Independent full-frame monochrome bitmap composition from loaded runtime records and sprite bytes; original bitmap read only for comparison. Not room-loader, dirty-rectangle, colour, full HUD, vertical reflection, or general scene-sort equivalence.",
+  "source_snapshot": "movie/snapshots/movie_new_game_ready.z80",
+  "source_blob_sha": "20a523fc0e09e71cb44fdcd841cb6ba0c84fc5fd"
+}
