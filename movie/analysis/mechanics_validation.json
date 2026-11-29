@@ -1,0 +1,276 @@
+{
+  "scope": "Isolated routine checks; not complete movement, occlusion, or animation state machine.",
+  "comparisons": {
+    "collision_interval": 6845,
+    "projection": 3000,
+    "depth_pair": 6000,
+    "sequence_lookup": 15,
+    "idle_selection": 1280,
+    "animation_advance": 768
+  },
+  "depth_trit_cases": {
+    "0": 233,
+    "1": 321,
+    "2": 267,
+    "3": 154,
+    "4": 228,
+    "5": 180,
+    "6": 248,
+    "7": 294,
+    "8": 256,
+    "9": 196,
+    "10": 245,
+    "11": 187,
+    "12": 129,
+    "13": 170,
+    "14": 107,
+    "15": 172,
+    "16": 238,
+    "17": 182,
+    "18": 247,
+    "19": 336,
+    "20": 250,
+    "21": 181,
+    "22": 210,
+    "23": 173,
+    "24": 237,
+    "25": 325,
+    "26": 234
+  },
+  "depth_table_hex": "2318f60101020101292909c9010202010100813d8726006f2918ed",
+  "sprite_ids": [
+    0,
+    1,
+    2,
+    10,
+    29,
+    67,
+    88,
+    106,
+    166,
+    168,
+    177,
+    199,
+    218,
+    226,
+    229
+  ],
+  "sequences": [
+    {
+      "index": 0,
+      "address": "E003",
+      "bytes_hex": "82030405",
+      "frame_offsets": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "index": 1,
+      "address": "E007",
+      "bytes_hex": "86070809",
+      "frame_offsets": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "index": 2,
+      "address": "E00B",
+      "bytes_hex": "9c1d1e1e1e1d1c",
+      "frame_offsets": [
+        28,
+        29,
+        30,
+        30,
+        30,
+        29,
+        28
+      ]
+    },
+    {
+      "index": 3,
+      "address": "E012",
+      "bytes_hex": "9c1d1e1e1e1d1c1b",
+      "frame_offsets": [
+        28,
+        29,
+        30,
+        30,
+        30,
+        29,
+        28,
+        27
+      ]
+    },
+    {
+      "index": 4,
+      "address": "E01A",
+      "bytes_hex": "93141516181818191a1b",
+      "frame_offsets": [
+        19,
+        20,
+        21,
+        22,
+        24,
+        24,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "index": 5,
+      "address": "E024",
+      "bytes_hex": "93140c0d0d0c1a1a1b",
+      "frame_offsets": [
+        19,
+        20,
+        12,
+        13,
+        13,
+        12,
+        26,
+        26,
+        27
+      ]
+    },
+    {
+      "index": 6,
+      "address": "E02D",
+      "bytes_hex": "8e0f101711111117100f0e0e1b1b",
+      "frame_offsets": [
+        14,
+        15,
+        16,
+        23,
+        17,
+        17,
+        17,
+        23,
+        16,
+        15,
+        14,
+        14,
+        27,
+        27
+      ]
+    },
+    {
+      "index": 7,
+      "address": "E03B",
+      "bytes_hex": "d95a5b5c",
+      "frame_offsets": [
+        89,
+        90,
+        91,
+        92
+      ]
+    },
+    {
+      "index": 8,
+      "address": "E03F",
+      "bytes_hex": "dd5e5f60",
+      "frame_offsets": [
+        93,
+        94,
+        95,
+        96
+      ]
+    },
+    {
+      "index": 9,
+      "address": "E043",
+      "bytes_hex": "f2737474747372",
+      "frame_offsets": [
+        114,
+        115,
+        116,
+        116,
+        116,
+        115,
+        114
+      ]
+    },
+    {
+      "index": 10,
+      "address": "E04A",
+      "bytes_hex": "f27374747473726e",
+      "frame_offsets": [
+        114,
+        115,
+        116,
+        116,
+        116,
+        115,
+        114,
+        110
+      ]
+    },
+    {
+      "index": 11,
+      "address": "E052",
+      "bytes_hex": "e86f707171676568",
+      "frame_offsets": [
+        104,
+        111,
+        112,
+        113,
+        113,
+        103,
+        101,
+        104
+      ]
+    },
+    {
+      "index": 12,
+      "address": "E05A",
+      "bytes_hex": "e4656666666712686e",
+      "frame_offsets": [
+        100,
+        101,
+        102,
+        102,
+        102,
+        103,
+        18,
+        104,
+        110
+      ]
+    },
+    {
+      "index": 13,
+      "address": "E063",
+      "bytes_hex": "e96a6b6c6c6c6c6b6a6d6d6e6e",
+      "frame_offsets": [
+        105,
+        106,
+        107,
+        108,
+        108,
+        108,
+        108,
+        107,
+        106,
+        109,
+        109,
+        110,
+        110
+      ]
+    },
+    {
+      "index": 14,
+      "address": "E070",
+      "bytes_hex": "80",
+      "frame_offsets": [
+        0
+      ]
+    }
+  ],
+  "mismatches": 0
+}

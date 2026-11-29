@@ -1,4 +1,4 @@
-# Movie: reverse-engineering checkpoint 04
+# Movie: reverse-engineering checkpoint 05
 
 The ZX Spectrum game is running in a reference simulator. A playable new-game
 snapshot, labelled disassembly, decoded sprites, room contents, conversation
@@ -70,6 +70,7 @@ python movie/scripts/verify_checkpoint.py
 python movie/scripts/verify_extraction.py
 python movie/scripts/connectivity.py
 python movie/scripts/arrival.py
+python movie/scripts/mechanics.py
 ```
 
 The verify_extraction.py command rebuilds the checkpoint 02 extracts in a temporary directory
@@ -105,6 +106,11 @@ Durations are simulated CPU seconds, not game ticks. The helper supports
 combinations such as `CS+0`, and `NONE`.
 
 ## Verification performed
+
+- Checkpoint 05: 17,908 isolated original-routine comparisons passed for the
+  collision interval, projection, pairwise depth relation, and animation
+  lookup/idle/frame helpers. Full movement and rendering remain incomplete.
+  [Validation report](analysis/mechanics_validation.json).
 
 - Checkpoint 04: all 19,161 synthetic exit metadata cases and all 19,161
   corresponding arrival positions match the original Z80 routines. All

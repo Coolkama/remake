@@ -6,7 +6,7 @@ Recreating **Movie (Imagine, 1986)** for Android, using the English ZX Spectrum
 1. A complete Android game with the original graphics and behaviour.
 2. Updated graphics using the same recovered game rules and content.
 
-**Current stage: verified data extraction, structural connectivity and room arrival positioning.
+**Current stage: verified data extraction, connectivity, room arrival and selected mechanics primitives.
 No Android APK has been built yet.**
 
 The first checkpoint contains original game images, playable snapshots,
@@ -27,6 +27,10 @@ Checkpoint 04 verifies 19,161 exit-metadata and 19,161 arrival-position
 cases across all 538 directed structural links. Normal traversal and collision
 remain unverified.
 
+Checkpoint 05 validates 17,908 isolated collision, projection, depth and animation
+primitive comparisons; full game-loop behaviour remains under investigation.
+
+- [Mechanics validation](movie/analysis/mechanics_validation.json)
 - [Arrival inventory](movie/analysis/arrival.csv)
 - [Arrival validation](movie/analysis/arrival_validation.json)
 - [World connectivity inventory](movie/analysis/connectivity.csv)

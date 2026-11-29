@@ -1,6 +1,6 @@
 # Movie reverse-engineering findings
 
-Checkpoint 04 · 29 November 2026
+Checkpoint 05 · 29 November 2026
 
 Continuation of checkpoint 01 (840b6fb) and checkpoint 02 (6f25ba9).
 Checkpoint 02 completed static graphics, room-content and dialogue extraction.
@@ -395,6 +395,95 @@ in the handover environment. The synthetic calls set up actor positions
 and copy the handoff data into the destination template state rather than
 running the complete game loop or room loader.
 
+
+
+## Checkpoint 05: collision interval, projection, depth and animation primitives
+
+This checkpoint covers three areas but does not finish their complete game-loop
+implementations. All comparisons below used SkoolKit 10.2 with exact original
+routine and relevant data bytes retrieved from the checkpoint 04 memory image,
+in a sparse fixture (SHA-256 d8faa2fb81044f68fb300982e1c77e5cd21b4f275897b7ffcab649c95efaec94).
+The fixture is not a complete playable snapshot. Python 3.13.5 was used.
+
+| Test | Comparisons |
+| --- | ---: |
+| One-axis collision interval at $E48B | 6,845 |
+| Object projection at $F000 | 3,000 |
+| Pairwise depth relation at $F668–$F6AE | 6,000 |
+| Animation sequence lookup at $E260 | 15 |
+| Idle sprite selection at $E193 | 1,280 |
+| Frame advance at $E120 | 768 |
+| Total | 17,908 |
+
+All passed. The report preserves the random seed (1986 in the script), selected
+sprite IDs, 27 depth-relation case counts and 15 marked animation entries.
+The full-image regression remains to be run; the committed script and report
+match the locally tested files by their Git blob hashes.
+
+### Collision primitive
+
+$E48B subtracts the unsigned coordinates addressed by DE and HL, takes the
+absolute distance, and subtracts the forward extent of the earlier coordinate.
+On equal coordinates the HL extent is selected. Carry indicates that distance
+is strictly less than that extent. The accumulator result wraps to a byte.
+This is a one-axis helper, not a complete 3D collision predicate. $E2ED onward
+also tests centred horizontal and vertical extents, collision responses and
+special object/doorway cases. Full motion, collision response and normal
+door traversal remain open.
+
+### Isometric projection and depth
+
+For the tested active records with dirty/forced-update state, $F000 chooses a
+sprite-specific offset from the $695F or $6997 list (flag bit 1 selects the
+list). Start the group at 254, increment on $FF separators, stop on the
+matching ID or use zero at the list terminator, and add two if the ID is below
+$A4. All additions wrap as in the Z80 code.
+
+- X = x - ex + y - ey + room_x_offset - 128 - group, modulo 256;
+  replace zero with one.
+- Y = arithmetic-shift-right-by-one of (y - ey - x - ex) as a signed byte,
+  plus z and room_y_offset, modulo 256. The Y coordinate uses the original
+  internal bottom-up convention rather than native top-down screen pixels.
+- The sprite header supplies byte width minus one in its low three bits;
+  multiply the resulting byte width by eight. The next byte is height.
+- At $F747, if projected X plus width carries, the previous X and width
+  are restored. The synthetic tests initialise these previous values to zero.
+  The pointer recorded at offsets $0C/$0D addresses the height byte.
+
+The 3,000 comparisons use 15 representative sprite IDs, four record flag
+combinations and seeded coordinate/extent/offset samples. This is not an
+exhaustive test of all record states, runtime graphics or clipping.
+
+At $F668 the original renderer computes three ternary relations for two
+objects, A (DE) and B (HL). For each axis use relation 0 if A_min >= B_max,
+else 2 if B_min >= A_max, else 1. Horizontal bounds are centre +/- extent;
+vertical bounds start at z and extend upward. The code folds the relations
+into c = 9*x_relation + 3*y_relation + z_relation. Its lookup uses the
+27 bytes beginning at $F6BE (the instruction adds $FF00 + c to $F7BE);
+only value 1 passes the subsequent DEC A / JR NZ test. The bytes include
+overlapping instruction/data usage; do not substitute a guessed ordering.
+All 27 relation keys were reached in the 6,000 synthetic in-range tests.
+The complete scene-list construction, ordering cycles, clipping, dirty
+rectangles and composed screenshot equivalence remain outstanding.
+
+### Animation primitives
+
+$E260 finds the indexed high-bit marker beginning at $E003. There are 15
+marked entries before $E071, including the single-byte terminal marker $80.
+The report records raw bytes and low-seven-bit frame offsets; these are not
+yet a complete action-to-sequence catalogue. $E120 increments the frame
+pointer, selects sprite = frame byte + object offset $1C, sets the redraw bit
+and sets/clears reflection bit 1 according to bit 5. The tested frame bytes
+have their high bit clear, as in the normal advance path. $E193 clears the
+animation state at offset $17 and chooses the idle sprite from base + 1 or
+base + $58 using the object's flag byte (tested for every flag value and five
+base offsets). Full action dispatch, timing, movement deltas, end-of-sequence
+handling and character-specific animation mapping remain open.
+
+Reproduce via `python movie/scripts/mechanics.py` on the original complete
+memory image, or inspect [mechanics_validation.json](analysis/mechanics_validation.json).
+The test script and result were saved in GitHub; local tests used a sparse
+fixture because direct cloning is unavailable.
 
 ## Next implementation work
 
