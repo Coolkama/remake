@@ -1,0 +1,90 @@
+{
+  "scope": "Fresh packed-room construction; all room IDs aggregate-count checked; 3 original gameplay display comparisons with supplied actor poses, not gameplay simulation.",
+  "totals": {
+    "rooms": 255,
+    "objects": 763,
+    "doors": 1476,
+    "distinct_templates": 38,
+    "actor_slots": 92
+  },
+  "examples": [
+    {
+      "name": "movie_new_game_ready",
+      "room": 150,
+      "pose": [
+        202,
+        1,
+        72,
+        3,
+        154,
+        3,
+        32,
+        36
+      ],
+      "records": 20,
+      "record_first_eight_mismatches_ignoring_dirty": [],
+      "dirty_flag_differences": 1,
+      "wall_geometry_mismatches": 0,
+      "doorway_patch_mismatches": 0,
+      "wall_pointer_and_offset_mismatches": 0,
+      "visible_objects": 21,
+      "wall_segments": 28,
+      "depth_cycle_fallbacks": 0,
+      "all_different_pixels": 38,
+      "room_different_pixels": 0,
+      "reference_blob": "20a523fc0e09e71cb44fdcd841cb6ba0c84fc5fd"
+    },
+    {
+      "name": "movie_move_test",
+      "room": 150,
+      "pose": [
+        202,
+        1,
+        70,
+        3,
+        154,
+        3,
+        32,
+        36
+      ],
+      "records": 20,
+      "record_first_eight_mismatches_ignoring_dirty": [],
+      "dirty_flag_differences": 0,
+      "wall_geometry_mismatches": 0,
+      "doorway_patch_mismatches": 0,
+      "wall_pointer_and_offset_mismatches": 0,
+      "visible_objects": 21,
+      "wall_segments": 28,
+      "depth_cycle_fallbacks": 0,
+      "all_different_pixels": 38,
+      "room_different_pixels": 0,
+      "reference_blob": "42819c80c1f79842721efa42cb559c2062083351"
+    },
+    {
+      "name": "replay_frame_2500",
+      "room": 151,
+      "pose": [
+        168,
+        10,
+        84,
+        3,
+        101,
+        3,
+        32,
+        36
+      ],
+      "records": 12,
+      "record_first_eight_mismatches_ignoring_dirty": [],
+      "dirty_flag_differences": 0,
+      "wall_geometry_mismatches": 0,
+      "doorway_patch_mismatches": 0,
+      "wall_pointer_and_offset_mismatches": 0,
+      "visible_objects": 13,
+      "wall_segments": 20,
+      "depth_cycle_fallbacks": 0,
+      "all_different_pixels": 38,
+      "room_different_pixels": 0,
+      "reference_blob": "1f57f2c3a7a70e0576cbd9865d9b84fccb5007e1"
+    }
+  ]
+}

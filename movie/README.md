@@ -1,4 +1,4 @@
-# Movie: reverse-engineering checkpoint 07
+# Movie: reverse-engineering checkpoint 08
 
 The ZX Spectrum game is running in a reference simulator. A playable new-game
 snapshot, labelled disassembly, decoded sprites, room contents, conversation
@@ -136,6 +136,19 @@ pixels per snapshot when rendering the displayed state. Seven other saved
 states are diagnostics only. Logical and displayed projection are kept
 separate; the full HUD, dirty-rectangle rendering and arbitrary animation
 states remain unverified.
+
+## Independent packed-room loader (checkpoint 08)
+
+```text
+node movie/scripts/verify_independent_loader.js
+```
+
+[Loader source](scripts/load_room.js) · [Validation](analysis/independent_loader/validation.json).
+All 255 non-placeholder IDs expand to the previous aggregate totals of 763
+objects and 1,476 doorway records. Rooms 96 and 97 are reconstructed from
+packed data and explicit player poses; three gameplay bitmap comparisons
+match every pixel outside the existing HUD exclusion. Fresh-state loading
+only; no gameplay simulation or all-room record-by-record equivalence yet.
 
 ## Verification performed
 
