@@ -14,7 +14,7 @@ c $6EA8 Find indexed length-prefixed record
 D $6EA8 Input A=index, HL=table. Walk record lengths. Return HL=first payload byte, B=length-1.
 c $6EB6 Decode object descriptor fields
 @ $6EB6 label=DecodeObjectDimensions
-D $6EB6 Reads a two-byte descriptor indexed through 7D00. Full field semantics remain incomplete.
+D $6EB6 Packed descriptor at 7D00+2*ID: low five bits are X extent, next five Y, upper six Z. Room loading can override these.
 c $6EDA Code block (provisional classification)
 c $6F15 Code block (provisional classification)
 c $6F89 Code block (provisional classification)
@@ -22,7 +22,7 @@ c $6F9D Code block (provisional classification)
 c $6FCB Code block (provisional classification)
 c $6FEF Initialise packed room state
 @ $6FEF label=InitialiseRoomState
-D $6FEF Traverses records from 5B00 until a zero length; modifies runtime placement data.
+D $6FEF Converts initial mutable placements to explicit Z/X/Y bytes. Python reconstruction matches all 3679 room-table bytes.
 c $703E Code block (provisional classification)
 c $7060 Code block (provisional classification)
 c $7084 Code block (provisional classification)
@@ -45,7 +45,9 @@ c $72EF Code block (provisional classification)
 c $72F2 Code block (provisional classification)
 c $72F5 Code block (provisional classification)
 b $72F8 Unidentified data
-c $731D Code block (provisional classification)
+c $731D Tokenise and dispatch entered speech
+@ $731D label=ParseConversation
+D $731D Uses the input at B9AD and word descriptors at 9581. Room-specific handlers precede general keyword dispatch.
 b $73B0 Unidentified data
 c $73B6 Code block (provisional classification)
 c $73DA Code block (provisional classification)
@@ -55,18 +57,34 @@ c $73F6 Code block (provisional classification)
 c $7434 Code block (provisional classification)
 c $74C5 Code block (provisional classification)
 b $74D2 Unidentified data
-c $75E3 Code block (provisional classification)
-b $7630 Unidentified data
-c $77EE Code block (provisional classification)
+c $75E3 Match encoded words against keyword IDs
+@ $75E3 label=MatchConversationKeywords
+D $75E3 Exact word length and content, ignoring bit 7. Python checks all 128 entries and rejects each with an appended X.
+b $7630 Conversation keyword and handler tables
+@ $7630 label=ConversationDispatchTables
+D $7630 Includes overlapping three-byte keyword/handler tables and six-byte conditional entries. See analysis/dialogue.json.
+b $76B8 Static compressed conversation replies
+@ $76B8 label=CompressedReplies
+D $76B8 57 streams ending before 77DB. Word tokens and spacing controls expand into the nine-column speech buffer.
+c $77EE Find an indexed compressed reply
+@ $77EE label=LookupReply
+D $77EE A selects a stream at 76B8; tokens with both high bits set terminate each stream. All 57 addresses verified.
 b $77FE Unidentified data
-c $7825 Code block (provisional classification)
+c $7825 Find a dictionary word by index
+@ $7825 label=LookupDictionaryWord
+D $7825 Normal entry uses HL=7A0D and A=word ID; each word starts with bit 7 set. All 128 addresses verified.
 b $7827 Unidentified data
 c $782A Code block (provisional classification)
 c $7834 Code block (provisional classification)
 c $786C Code block (provisional classification)
-c $7875 Code block (provisional classification)
+c $7875 Check room-specific progression conditions
+@ $7875 label=CheckProgressionConditions
+D $7875 Uses 18 room/condition pairs at 72F8. Condition 6 can set 9CDB to FF and copy the ending text. Full playthrough not verified.
 c $792B Code block (provisional classification)
 b $7939 Unidentified data
+b $7A0E Encoded conversation dictionary
+@ $7A0E label=ConversationDictionary
+D $7A0E 128 indexed entries, ending at the FF marker at 7C1A. First character of each word has bit 7 set.
 b $7F00 Packed room-layout templates
 @ $7F00 label=RoomTemplates
 D $7F00 38 length-prefixed templates. Terminator at 7FB5; geometry is only partly decoded.
@@ -86,7 +104,7 @@ b $A01C Special room-transition triples
 D $A01C 46 triples: current room, proposed adjacent room, replacement room. Terminator at A0A6.
 b $D000 Graphics address lookup window
 @ $D000 label=GraphicsPointerWindow
-D $D000 F07B indexes this window by twice an 8-bit ID. Sprite formats and valid runtime entries remain incomplete.
+D $D000 F07B indexes by twice an 8-bit ID. 208 entry-image slots decode in four formats; 48 are rejected. Runtime graphics may change.
 c $E000 Original-tape game entry
 @ $E000 label=GameEntry
 D $E000 Reference snapshot stops here after the tape loader has unpacked the game.
@@ -181,7 +199,7 @@ c $EC55 Code block (provisional classification)
 c $EC69 Code block (provisional classification)
 b $EC8A Encoded title text
 @ $EC8A label=IntroText
-D $EC8A Nine-byte lines; 03=space and 04..1D=A..Z. Dialogue elsewhere has not yet been decoded.
+D $EC8A Nine-byte lines; 03=space and 04..1D=A..Z. The separate conversation dictionary and reply bank are exported in dialogue.json.
 c $ED4D Poll and dispatch player controls
 @ $ED4D label=PollControls
 D $ED4D First opcode is changed to RET during the title sequence, then restored to CALL.
@@ -206,11 +224,14 @@ c $F07B Look up graphics address
 D $F07B Uses A from the alternate AF pair as an 8-bit index into the pointer window at D000; returns BC.
 c $F088 Redraw changed screen regions
 @ $F088 label=RedrawChangedObjects
-D $F088 Walks records from 8100 and consumes their dirty flag. Rendering helpers and masks still need decoding.
+D $F088 Walks records from 8100 and consumes their dirty flag. Sprite masks are decoded; full-scene occlusion remains unfinished.
 b $F23D Unidentified data
 c $F247 Code block (provisional classification)
 b $F272 Unidentified data
 c $F27C Code block (provisional classification)
+c $F29B Decode and composite a sprite into the redraw buffer
+@ $F29B label=DrawSpriteToBuffer
+D $F29B Four header formats, shared masks and composite strips. 1248 aligned draws match Python across all 208 entry-image sprites, three backgrounds and horizontal reflection.
 b $F42E Unidentified data
 c $F43C Code block (provisional classification)
 c $F4C2 Code block (provisional classification)

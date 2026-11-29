@@ -263,36 +263,12 @@ WARNING: No label for address ($9DEE):
   7249 LD BC,$9DEE
 WARNING: No label for address ($72DA):
   72CD LD HL,$72DA
-WARNING: No label for address ($731D):
-  72EC JP $731D
-WARNING: No label for address ($77EE):
-  72EF JP $77EE
-WARNING: No label for address ($7825):
-  72F2 JP $7825
-WARNING: No label for address ($7875):
-  72F5 JP $7875
 WARNING: No label for address ($B9AC):
   7327 LD HL,$B9AC
-WARNING: No label for address ($7339):
-  7336 JR NZ,$7339
-WARNING: No label for address ($732A):
-  7339 DJNZ $732A
 WARNING: No label for address ($B9AC):
   7341 LD HL,$B9AC
-WARNING: No label for address ($7370):
-  734A JR NZ,$7370
-WARNING: No label for address ($7347):
-  734D JR Z,$7347
-WARNING: No label for address ($7370):
-  7363 JR NZ,$7370
-WARNING: No label for address ($7360):
-  7369 JR NZ,$7360
-WARNING: No label for address ($7347):
-  736E JR $7347
 WARNING: No label for address ($73C6):
   7382 JR C,$73C6
-WARNING: No label for address ($7380):
-  7384 DJNZ $7380
 WARNING: No label for address ($73DA):
   7391 JR Z,$73DA
 WARNING: No label for address ($786C):
@@ -315,38 +291,22 @@ WARNING: No label for address ($73F6):
   73C6 CALL $73F6
 WARNING: No label for address ($73F1):
   73D8 JR $73F1
-WARNING: No label for address ($75E3):
-  73E0 CALL $75E3
-WARNING: No label for address ($75E6):
-  740B CALL $75E6
 WARNING: No label for address ($7484):
   743C JR Z,$7484
 WARNING: No label for address ($76A8):
   7440 LD HL,$76A8
-WARNING: No label for address ($75E6):
-  7446 CALL $75E6
 WARNING: No label for address ($7484):
   7449 JR NZ,$7484
-WARNING: No label for address ($7630):
-  744B LD HL,$7630
-WARNING: No label for address ($75E3):
-  7452 CALL $75E3
 WARNING: No label for address ($7478):
   7455 JR NZ,$7478
-WARNING: No label for address ($75E3):
-  745E CALL $75E3
 WARNING: No label for address ($7469):
   7461 JR NZ,$7469
 WARNING: No label for address ($73F6):
   7463 CALL $73F6
-WARNING: No label for address ($75E3):
-  7472 CALL $75E3
 WARNING: No label for address ($7480):
   7475 JR Z,$7480
 WARNING: No label for address ($7478):
   7482 JR $7478
-WARNING: No label for address ($75E3):
-  748B CALL $75E3
 WARNING: No label for address ($7478):
   748E JR NZ,$7478
 WARNING: No label for address ($74B1):
@@ -361,34 +321,12 @@ WARNING: No label for address ($74CF):
   74C3 JR $74CF
 WARNING: No label for address ($73D5):
   74CF JP $73D5
-WARNING: No label for address ($7825):
-  75F2 CALL $7825
-WARNING: No label for address ($761D):
-  760A JR NZ,$761D
-WARNING: No label for address ($7606):
-  7611 JR Z,$7606
-WARNING: No label for address ($761D):
-  7615 JR NZ,$761D
-WARNING: No label for address ($762D):
-  761B JR $762D
-WARNING: No label for address ($75ED):
-  761F DJNZ $75ED
-WARNING: No label for address ($75EB):
-  762B JR NZ,$75EB
-WARNING: No label for address ($76B8):
-  77EE LD HL,$76B8
-WARNING: No label for address ($77F4):
-  77F9 JR NZ,$77F4
-WARNING: No label for address ($77F4):
-  77FB DJNZ $77F4
 WARNING: No label for address ($782A):
   7825 JR $782A
 WARNING: No label for address ($782C):
   782F JR Z,$782C
 WARNING: No label for address ($782C):
   7831 DJNZ $782C
-WARNING: No label for address ($75E3):
-  7840 CALL $75E3
 WARNING: No label for address ($8220):
   7844 LD IX,$8220
 WARNING: No label for address ($7866):
@@ -401,52 +339,20 @@ WARNING: No label for address ($7834):
   786C CALL $7834
 WARNING: No label for address ($73EC):
   7872 JP $73EC
-WARNING: No label for address ($788A):
-  7879 JR NZ,$788A
 WARNING: No label for address ($82F8):
   7886 LD ($82F8),A
 WARNING: No label for address ($72F8):
   788E LD HL,$72F8
-WARNING: No label for address ($78A8):
-  7894 JR Z,$78A8
-WARNING: No label for address ($7891):
-  7898 JR NZ,$7891
-WARNING: No label for address ($789A):
-  78AA JR NZ,$789A
-WARNING: No label for address ($78E1):
-  78BE JR NZ,$78E1
-WARNING: No label for address ($78F9):
-  78C2 CALL $78F9
-WARNING: No label for address ($789A):
-  78C5 JR C,$789A
 WARNING: Address $ED4D replaced with PollControls in unsubbed LD operation:
   78C7 LD HL,$ED4D
 WARNING: No label for address ($7939):
   78CC LD HL,$7939
-WARNING: No label for address ($789A):
-  78DF JR $789A
 WARNING: No label for address ($792B):
   78E2 LD HL,$792B
-WARNING: No label for address ($790D):
-  78E7 JR Z,$790D
-WARNING: No label for address ($7925):
-  78EA JR Z,$7925
-WARNING: No label for address ($78F9):
-  78F0 JR Z,$78F9
-WARNING: No label for address ($78F9):
-  78F5 JR Z,$78F9
 WARNING: No label for address ($F7B7):
   7904 JP Z,$F7B7
-WARNING: No label for address ($7901):
-  7909 DJNZ $7901
 WARNING: No label for address ($8220):
   790D LD HL,$8220
-WARNING: No label for address ($7922):
-  7918 JR Z,$7922
-WARNING: No label for address ($7910):
-  7923 JR $7910
-WARNING: No label for address ($789A):
-  7936 JP $789A
 WARNING: No label for address ($E096):
   E07C LD ($E096),A
 WARNING: No label for address ($8140):
@@ -1155,8 +1061,6 @@ WARNING: No label for address ($F245):
   F1D6 LD ($F245),HL
 WARNING: No label for address ($F245):
   F220 LD BC,$F245
-WARNING: No label for address ($F29B):
-  F223 CALL $F29B
 WARNING: No label for address ($F25F):
   F228 CALL $F25F
 WARNING: No label for address ($F632):
@@ -1177,72 +1081,20 @@ WARNING: No label for address ($F296):
   F290 JR Z,$F296
 WARNING: No label for address ($F23D):
   F2A6 LD DE,$F23D
-WARNING: No label for address ($F2B1):
-  F2AC JR Z,$F2B1
-WARNING: No label for address ($F2B4):
-  F2AF JR NC,$F2B4
-WARNING: No label for address ($F2CA):
-  F2C1 JR C,$F2CA
-WARNING: No label for address ($F2C9):
-  F2C4 JR Z,$F2C9
-WARNING: No label for address ($F2CA):
-  F2C7 JR C,$F2CA
-WARNING: No label for address ($F2DF):
-  F2DC JR NC,$F2DF
-WARNING: No label for address ($F2EA):
-  F2E7 JR C,$F2EA
-WARNING: No label for address ($F2FE):
-  F2FF DJNZ $F2FE
-WARNING: No label for address ($F330):
-  F327 JR NC,$F330
-WARNING: No label for address ($F33B):
-  F337 JR NC,$F33B
-WARNING: No label for address ($F347):
-  F342 JP P,$F347
 WARNING: No label for address ($F4C2):
   F373 JP Z,$F4C2
 WARNING: No label for address ($F523):
   F376 LD DE,$F523
-WARNING: No label for address ($F3E5):
-  F37E JP Z,$F3E5
-WARNING: No label for address ($F3F1):
-  F382 JP Z,$F3F1
 WARNING: No label for address ($F527):
   F385 CALL $F527
-WARNING: No label for address ($F3B6):
-  F396 JR C,$F3B6
-WARNING: No label for address ($F3A9):
-  F398 JR Z,$F3A9
-WARNING: No label for address ($F39D):
-  F3A5 DJNZ $F39D
-WARNING: No label for address ($F3D2):
-  F3A7 JR $F3D2
-WARNING: No label for address ($F3AF):
-  F3B2 DJNZ $F3AF
-WARNING: No label for address ($F3D2):
-  F3B4 JR $F3D2
-WARNING: No label for address ($F3D5):
-  F3B6 JR Z,$F3D5
-WARNING: No label for address ($F3C2):
-  F3D0 DJNZ $F3C2
 WARNING: No label for address ($F523):
   F3D2 JP $F523
-WARNING: No label for address ($F3D9):
-  F3E1 DJNZ $F3D9
-WARNING: No label for address ($F3D2):
-  F3E3 JR $F3D2
-WARNING: No label for address ($F3FF):
-  F3EF JR $F3FF
-WARNING: No label for address ($F3FA):
-  F3FC JR NZ,$F3FA
 WARNING: No label for address ($F529):
   F3FF CALL $F529
 WARNING: No label for address ($F510):
   F402 JP M,$F510
 WARNING: No label for address ($F43C):
   F40B JR NZ,$F43C
-WARNING: No label for address ($F424):
-  F41B JR C,$F424
 WARNING: No label for address ($F567):
   F421 JP $F567
 WARNING: No label for address ($F582):
@@ -1269,8 +1121,6 @@ WARNING: No label for address ($F5E6):
   F4BF JP $F5E6
 WARNING: No label for address ($F509):
   F4C2 LD DE,$F509
-WARNING: No label for address ($F3FE):
-  F506 JP $F3FE
 WARNING: No label for address ($F4E8):
   F521 JR NZ,$F4E8
 WARNING: No label for address ($F53E):
@@ -1758,32 +1608,17 @@ WARNING: Could not convert address $7084 to label
 WARNING: Could not convert address $7084 to label
 WARNING: Could not convert address $E9EF to label
 WARNING: Could not convert address $EA3C to label
-WARNING: Could not convert address $72EC to label
-WARNING: Could not convert address $731D to label
-WARNING: Could not convert address $731D to label
-WARNING: Could not convert address $731D to label
 WARNING: Could not convert address $74C5 to label
 WARNING: Could not convert address $7434 to label
-WARNING: Could not convert address $731D to label
 WARNING: Could not convert address $786C to label
 WARNING: Could not convert address $73B6 to label
 WARNING: Could not convert address $73B6 to label
 WARNING: Could not convert address $7434 to label
 WARNING: Could not convert address $73B6 to label
 WARNING: Could not convert address $7434 to label
-WARNING: Could not convert address $73DA to label
-WARNING: Could not convert address $7434 to label
-WARNING: Could not convert address $7834 to label
 WARNING: Could not convert address $73F6 to label
 WARNING: Could not convert address $7434 to label
-WARNING: Could not convert address $72EF to label
-WARNING: Could not convert address $72F2 to label
-WARNING: Could not convert address $75E3 to label
-WARNING: Could not convert address $7825 to label
-WARNING: Could not convert address $731D to label
 WARNING: Could not convert address $786C to label
-WARNING: Could not convert address $731D to label
-WARNING: Could not convert address $72F5 to label
 WARNING: Could not convert address $792B to label
 WARNING: Could not convert address $6D01 to label
 WARNING: Could not convert address $7084 to label
@@ -1920,15 +1755,7 @@ WARNING: Could not convert address $6F89 to label
 WARNING: Could not convert address $F629 to label
 WARNING: Could not convert address $F629 to label
 WARNING: Could not convert address $F4C2 to label
-WARNING: Could not convert address $F27C to label
-WARNING: Could not convert address $F27C to label
 WARNING: Could not convert address $F509 to label
-WARNING: Could not convert address $F27C to label
-WARNING: Could not convert address $F27C to label
-WARNING: Could not convert address $F27C to label
-WARNING: Could not convert address $F27C to label
-WARNING: Could not convert address $F27C to label
-WARNING: Could not convert address $F27C to label
 WARNING: Could not convert address $F567 to label
 WARNING: Could not convert address $F43C to label
 WARNING: Could not convert address $F5E6 to label
@@ -1946,7 +1773,6 @@ WARNING: Could not convert address $E0A5 to label
 WARNING: Could not convert address $E0A5 to label
 WARNING: Could not convert address $E1D6 to label
 WARNING: Could not convert address $EC55 to label
-WARNING: Could not convert address $7875 to label
 WARNING: Could not convert address $EB49 to label
 WARNING: Could not convert address $FD0F to label
 WARNING: Could not convert address $F7F0 to label
@@ -2073,4 +1899,4 @@ WARNING: Address $E418 replaced with 58392 in unsubbed LD operation:
 WARNING: Address $F076 replaced with 61558 in unsubbed LD operation:
   64607 FC5F   LD HL,$F076
 Wrote /workspace/scratch/edfdf3eee60e/remake/movie/disassembly/movie_reassembled.bin: start=23296, end=65536, size=42240
-{"baseline": "movie_original_entry.z80", "range": "5B00-FFFF", "bytes_round_tripped": 42240, "byte_exact": true, "combined_observed_pc_starts_including_rom": 5434, "combined_observed_pc_starts_in_game_ram": 5381, "labelled_blocks": 29, "warning": "Observed PCs do not establish full code, branch or game coverage."}
+{"baseline": "movie_original_entry.z80", "range": "5B00-FFFF", "bytes_round_tripped": 42240, "byte_exact": true, "combined_observed_pc_starts_including_rom": 5434, "combined_observed_pc_starts_in_game_ram": 5381, "labelled_blocks": 38, "warning": "Observed PCs do not establish full code, branch or game coverage."}

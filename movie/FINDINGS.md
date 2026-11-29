@@ -1,6 +1,11 @@
 # Movie reverse-engineering findings
 
-Checkpoint 01 · 28 November 2026
+Checkpoint 02 · 29 November 2026
+
+Continuation of checkpoint 01 (`840b6fb`). The current checkpoint completes
+the pending graphics and room-content extraction and recovers the static
+conversation data. It is not a completed game port or a complete behavioural
+specification.
 
 ## What is established
 
@@ -38,7 +43,7 @@ recovered original source symbols.
 | Address | Interpretation | Evidence and limit |
 | --- | --- | --- |
 | `$5B00–$695E` | 256 indexed, length-prefixed room records | Walked exactly to the zero terminator at `$695F`. Record `$00` is a one-byte placeholder. This is not 256 verified playable rooms. |
-| `$6B00` | Build the current room | Reads current room ID, room record, template and placement data. Some payload formats remain undecoded. |
+| `$6B00` | Build the current room | Packed positions, extents, templates, doorway records and loader overrides now have verified extracts. Actor behaviour remains incomplete. |
 | `$6EA8` | Find indexed length-prefixed record | Walks length bytes; used for rooms and templates. |
 | `$7F00–$7FB4` | 38 room-layout templates | Every template selector in the initial room table points within these 38 entries. |
 | `$8140` | Start of active object walk | Objects use 16- or 32-byte records, selected by flag bit 3. |
@@ -47,7 +52,7 @@ recovered original source symbols.
 | `$821E` | Transition flags among other state | Its high four bits select candidate movement to a neighbouring room. |
 | `$9E00–$9EA1` | Space and A–Z speech font | 27 glyphs, 6 stored bytes per glyph, six significant high bits per row. |
 | `$A01C–$A0A5` | 46 special transition triples | Current room, proposed adjacent ID, replacement ID. Terminator at `$A0A6`. Does not specify whether a door is open or usable. |
-| `$D000` | Graphics-address lookup window | `$F07B` indexes by twice an 8-bit ID. Exported raw pointers are not a completed sprite catalogue. |
+| `$D000` | Graphics-address lookup window | `$F07B` indexes by twice an 8-bit ID. 208 entry-image slots decode into four formats; 48 slots are rejected. Runtime changes are tracked separately. |
 | `$E000` | Game entry | Jump to initialisation at `$E562`. |
 | `$E07A` | Object update walk | Visits active records; individual behaviour handlers still require naming. |
 | `$E54E` | Random-number routine | Exact arithmetic checked for all 256 starting seeds. |
@@ -57,7 +62,7 @@ recovered original source symbols.
 | `$EABB` | Title/options sequence | Temporarily disables control polling by replacing a CALL opcode with RET. |
 | `$EC8A–$ECDA` | Intro text | Nine-byte lines using the recovered custom character encoding. |
 | `$ED4D` / `$EF13` | Input dispatch / device read | Keyboard and joystick modes; the keyboard branch was checked directly. |
-| `$F000` / `$F088` | Projection / redraw routines | Identified by record access and screen updates; occlusion and sprite decoding are unfinished. |
+| `$F000` / `$F088` | Projection / redraw routines | Identified by record access and screen updates; sprite pixels and masks are decoded, while complete scene occlusion remains unfinished. |
 | `$EFE6` / `$FCD8` | Beeper routines | FE-port writes identified. Sound catalogue and native playback are unfinished. |
 
 The contemporary research brief quotes a published count of 199 rooms. The
@@ -99,8 +104,117 @@ space. The renderer appends a seventh blank row to each six-row glyph.
 
 The title's decoded options prompt uses letter **O**, while the archived manual
 says digit **0**. The supplied new-game snapshot avoids that startup ambiguity.
-The full conversation dictionary, matching rules and replies have not yet been
-recovered.
+The static conversation dictionary, exact-word matcher and stored reply bank
+are now recovered. Dynamic replies and the full state-dependent action flow
+remain unfinished.
+
+## Graphics extraction
+
+[`sprites.json`](analysis/sprites.json) contains **208 decodable lookup entries**,
+including a blank entry and shared/reused data. It is not a claim of 208 unique
+characters, objects or animation sequences. **48 slots** fail the observed
+format/range checks and remain explicitly recorded, rather than exported as
+valid images.
+
+The low three header bits encode byte width minus one. The next byte is total
+height. The top two header bits select these layouts:
+
+| Header kind | Layout | Decoded entries |
+| --- | --- | ---: |
+| 0 | Composite vertical strips: strip height, bitmap pointer and mask pointer | 100 |
+| 1 | Bitmap after a shared mask pointer | 16 |
+| 2 | Bitmap followed by its mask | 87 |
+| 3 | Unmasked one- or two-byte-wide graphic | 5 |
+
+For composite sprites, the strip count is `((header >> 4) & 3) + 1 + ((header >> 3) & 1)`.
+Stored mask bytes are reversed through the table at `$8000`; bitmap bytes are
+already in drawing order. Composition is `(background AND mask) OR bitmap`.
+The PNG alpha channel preserves black opaque pixels as well as white pixels.
+
+The independent decoder matches the original renderer at `$F29B` for all 208
+entries over backgrounds `$00`, `$55` and `$FF`, both normally and horizontally
+reflected: **1,248 comparisons with no differences**. PNGs are also checked on
+black and white backgrounds. Character/scenery contact sheets were visually
+inspected. Sub-byte shifts, clipping, vertical renderer flags, animation
+selection and full-scene depth ordering are outside these checks. In particular,
+the vertical flag must not be assumed to mean a simple whole-PNG reversal for
+composite sprites.
+
+The room loader modifies sprite `$E5` to combine doorway and wall imagery. All
+255 inspected room IDs produce **five distinct entry/room-loaded variants**.
+They are exported in [`assets/room_variants`](assets/room_variants), referenced
+by room in `world.json`, and checked against the renderer in another 30 cases.
+Other runtime animation/data changes are not yet catalogued.
+
+## Room contents and loader rules
+
+[`world.json`](analysis/world.json) decodes each non-placeholder record from
+`$5B00` after reproducing initialisation at `$6FEF`. Initialisation agrees on
+all **3,679 room-table bytes**. Placements use either a compact index through
+`$B846` or explicit coordinates: an odd first byte stores `2*z + 1`, followed
+by X and Y. Object-stream byte `$FF` links to another stream with a pointer
+and length. Orientation codes are packed four to a byte.
+
+The descriptor at `$7D00 + 2*object_kind` stores five bits of X extent, five
+of Y extent and six of Z extent. Orientation codes 1 and 2 swap X/Y extents.
+The loader then applies additional rules, so stored coordinates and final
+runtime coordinates must remain separate:
+
+- Kinds `$E1` and `$A8` are raised to Z=`$44` by `$6DEB`.
+- Mutable actor slots below kind `$A6` receive extents `(3, 3, 36)` when active.
+  Removed actor slots with Z below `$20` receive a zero Z extent and blank ID.
+- Actor facing/graphics can depend on the Z80 R register; their captured raw
+  records are inspection fixtures, not a prescribed random seed policy.
+
+Each template doorway expands into three 16-byte records. Independent Python
+construction matches all **1,476 doorway records byte-for-byte**. All **763
+object placements** match the loader on X/Y/Z and all three extents. Both room
+projection offsets match for all 255 inspected IDs; IDs `$FC–$FF` add two to
+the vertical offset.
+
+These are **isolated loader calls**, using synthetic room selections. They do
+not demonstrate normal travel to every ID. There are 77 three-byte records
+with no object payload; some still have template doors. Neither this count nor
+the 255 loadable IDs resolves the published **199-room** claim. Door traversal,
+open boundaries, blockers and special links still need combined reachability
+analysis.
+
+## Conversation data
+
+[`dialogue.json`](analysis/dialogue.json) includes the complete **128-entry
+dictionary** at `$7A0E–$7C19` and **57 stored reply streams** at `$76B8–$77DA`.
+Words include `FOLLOW`, `SHIFRA`, `PASSWORD` and `WHISKY`. Each word begins with
+bit 7 set; `$FF` at `$7C1A` ends the dictionary. Duplicate entries and unusual
+spacing are preserved rather than normalised.
+
+The matcher at `$75E3/$75E6` compares exact encoded word content and length,
+ignoring bit 7. All 128 lookups and matches pass; appending `X` to each word
+causes rejection. This directly tests the matching routine, bypassing the
+interactive input path. Static inspection shows the tokeniser replaces full
+stops, commas, question marks and exclamation marks with spaces, retaining
+apostrophes.
+
+Reply streams mix dictionary indices, spacing controls and terminal
+punctuation. All 57 reply pointers and complete 64-byte destination-buffer
+windows match original execution at `$77EE` and `$EA53`. The output records
+preserve the nine-column layout. Reply 21 skips over an existing terminator at
+character 27; extraction preserves that behaviour rather than adding a space.
+
+Keyword/handler tables, nested keyword conditions, room-specific tables and
+the **18 room/progression pairs** at `$72F8` are exported with raw bytes and
+addresses. Earlier room branches can bypass later reply-table entries, so a
+table entry alone is not proof that a particular line is spoken in that room.
+The text copied by the apparent final condition is ` PLAY IT  AGAIN,   SAM.`;
+reaching that branch in an ordinary fresh game remains unverified. Dynamic
+replies, NPC decisions, action effects and puzzle solutions are not complete.
+
+## Checkpoint 02 reproduction
+
+Run the commands in [README.md](README.md). `verify_extraction.py` creates an
+isolated temporary copy containing only scripts and the original-entry snapshot,
+rebuilds the new extracts, and checks every generated JSON/PNG against the
+repository. Results are retained in `analysis/extraction_reproduction_validation.json`.
+The original input and snapshot hashes remain covered by `verify_checkpoint.py`.
 
 ## Disassembly and execution coverage
 
@@ -131,7 +245,12 @@ also cannot validate every room, branch, random arrangement or failure case.
   screenshots.
 - Labelled `.ctl`, `.skool` and `.asm` files, reassembled bytes and local HTML
   disassembly.
-- JSON/CSV room index, 38 raw templates and 46 transition remaps.
+- JSON/CSV room index, 38 raw templates and 46 transition remaps, plus decoded
+  placements, geometry, doorway and runtime records for 255 table IDs.
+- 208 source-sized sprite PNGs, four contact sheets, five runtime doorway
+  variants and their bitmap/mask/piece metadata.
+- Conversation dictionary, stored replies, dispatch tables and progression
+  records, with original-routine comparison reports.
 - Original-size PNG glyphs for space and A–Z, an atlas and raw font metadata.
 - Encoded/decoded title lines and the raw graphics pointer window.
 - Source hashes, execution maps, comparison evidence and reproducible Python
@@ -139,13 +258,12 @@ also cannot validate every room, branch, random arrangement or failure case.
 
 ## Next implementation work
 
-1. Decode room payloads into persistent objects, geometry, doors and placement
-   records. Reconcile reachable rooms with the reference map and room count.
-2. Follow the graphics lookup through runtime sprite selection, masks and
-   drawing routines. Export scenery and all character animation frames with
-   stable IDs and anchors.
-3. Decode conversation vocabulary and progression rules; identify the recording
-   item and verify the original ending trigger.
+1. Combine decoded templates, doorway/boundary checks and transition remaps to
+   establish reachable rooms and reconcile the reference map/count.
+2. Recover runtime animation selection, anchors, clipping, sub-byte shifts and
+   full scene occlusion. Verify composed rooms against reference screenshots.
+3. Complete state-dependent dialogue/actions and progression; identify the
+   recording item in the game flow and verify the ending through normal play.
 4. Reconstruct collision, actor behaviour, inventory, combat and sound, using
    controlled reference scenarios for each system.
 5. Introduce a shared C# simulation and original-graphics renderer, then an

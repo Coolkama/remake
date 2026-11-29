@@ -1,0 +1,23 @@
+{
+  "decoded_lookup_entries": 208,
+  "format_counts": {
+    "0": 100,
+    "1": 16,
+    "2": 87,
+    "3": 5
+  },
+  "rejected_lookup_slots": 48,
+  "original_renderer_comparisons": 1248,
+  "pngs_verified": 208,
+  "backgrounds": [
+    0,
+    85,
+    255
+  ],
+  "horizontal_orientations": [
+    0,
+    1
+  ],
+  "scope": "Aligned, unclipped draws. Vertical flags, shifts and full-scene occlusion are not validated.",
+  "mismatches": 0
+}

@@ -1,0 +1,1129 @@
+{
+  "source_snapshot": "movie_original_entry.z80",
+  "commands": [
+    "extract_sprites.py",
+    "verify_sprites.py",
+    "extract_world.py",
+    "extract_dialogue.py"
+  ],
+  "generated_files_compared": 223,
+  "byte_exact": true,
+  "source_snapshots_modified": false,
+  "files": [
+    {
+      "path": "analysis/dialogue.json",
+      "bytes": 60644,
+      "sha256": "1682cddb03081f3615b50f21a39346933b70a7a0a7201f685361f4bb21686c6a"
+    },
+    {
+      "path": "analysis/dialogue_validation.json",
+      "bytes": 312,
+      "sha256": "6196d81ba25039be405c7930766c8276902b0aee5bbe9c2b8d1644ccf5b9d44e"
+    },
+    {
+      "path": "analysis/sprite_validation.json",
+      "bytes": 431,
+      "sha256": "4027893bdb50f9cd90d9eccfa3b7902ce5086cbd39c69fc821c9bed1eb3d828e"
+    },
+    {
+      "path": "analysis/sprites.json",
+      "bytes": 500012,
+      "sha256": "a874856fff465b6ff119d1b3541127dc5fa6207571af297c03fe68d609a1084f"
+    },
+    {
+      "path": "analysis/world.json",
+      "bytes": 2017561,
+      "sha256": "5aad99565c7cbf2a85d27dddb2b85ade433415c0b794f78681d1dec1be5c33bd"
+    },
+    {
+      "path": "analysis/world_validation.json",
+      "bytes": 379,
+      "sha256": "59367bd5c81dc1d5bc889afb8707c8af22375b49868373689c3fce9861b723ff"
+    },
+    {
+      "path": "assets/room_variants/sprite_E5_1c54a06bcc5a.png",
+      "bytes": 302,
+      "sha256": "0331f651bdf4da7fbb4ee360b6af4c4c7bf836c75eba83f207ce480d03e2ebed"
+    },
+    {
+      "path": "assets/room_variants/sprite_E5_1f9394f76ad1.png",
+      "bytes": 346,
+      "sha256": "95aa876e6fb747f4b6f17056808ea627f5a4d2f0412eda911186d781560a1a53"
+    },
+    {
+      "path": "assets/room_variants/sprite_E5_362bfde742c1.png",
+      "bytes": 221,
+      "sha256": "370dd04cda6985a68c047abe29d9ea0daf112a5f5b668ef8fbb49530364bd19c"
+    },
+    {
+      "path": "assets/room_variants/sprite_E5_377445cd4c30.png",
+      "bytes": 219,
+      "sha256": "7a889b26b5dac4df50bb6f0d96717992f0a2871c352f11a849ae8daf7b6d6999"
+    },
+    {
+      "path": "assets/room_variants/sprite_E5_fa22e62e7b50.png",
+      "bytes": 248,
+      "sha256": "f7f13f3dd2372c5c53c9bb9b857db8f80858d5a9578403414216124776382821"
+    },
+    {
+      "path": "assets/sprites/contact_sheet_01.png",
+      "bytes": 31011,
+      "sha256": "ca5c0e73f9e3f175778602e78af4d905b288637d6bedd9d55f193ffecd6ab1dd"
+    },
+    {
+      "path": "assets/sprites/contact_sheet_02.png",
+      "bytes": 35214,
+      "sha256": "bd17be6f00743f64e826a70f42de86762993120337f8dda8286fa3782042e838"
+    },
+    {
+      "path": "assets/sprites/contact_sheet_03.png",
+      "bytes": 38754,
+      "sha256": "a0e074f04df35cf06c311a6fbef0317c415f535dc713ca37321dd36d83282b7e"
+    },
+    {
+      "path": "assets/sprites/contact_sheet_04.png",
+      "bytes": 15762,
+      "sha256": "1d1f7f1e64f708718b4578848af139c2c0a28d3f0bed08dbe093aaf8cafbe474"
+    },
+    {
+      "path": "assets/sprites/sprite_00.png",
+      "bytes": 68,
+      "sha256": "c767c02c7a6eb0769bcdac8e7c2b43bed5cfc9b2a1653f90fe52ce958f2fe10c"
+    },
+    {
+      "path": "assets/sprites/sprite_01.png",
+      "bytes": 262,
+      "sha256": "e23f5b2ed8d75e52003680f633a310502aa010a072b66f20b9987e65254f92ba"
+    },
+    {
+      "path": "assets/sprites/sprite_02.png",
+      "bytes": 290,
+      "sha256": "3f20706897d337ea37bfdcac7dce7b53be9db532940a0467cdfc1d78cf063cba"
+    },
+    {
+      "path": "assets/sprites/sprite_03.png",
+      "bytes": 276,
+      "sha256": "7a06cb8fd3efc88b6bc98bc82e17a39ee022f9d0ba2d4b235d2594d5b510ff7e"
+    },
+    {
+      "path": "assets/sprites/sprite_04.png",
+      "bytes": 268,
+      "sha256": "e70009d6a58ce481b4ba2bb8158681fa2387f17bde9d75424e7980c3eb39d8b5"
+    },
+    {
+      "path": "assets/sprites/sprite_05.png",
+      "bytes": 281,
+      "sha256": "2e1e90c29b6c379f2d55767009b8e28d86e9836dbca412870e3443a2af7d5c62"
+    },
+    {
+      "path": "assets/sprites/sprite_06.png",
+      "bytes": 262,
+      "sha256": "fdfaeb81dcfebc10a6a67c9c080916a23214f1d0039ef86bb73f9e5945317cc1"
+    },
+    {
+      "path": "assets/sprites/sprite_07.png",
+      "bytes": 270,
+      "sha256": "1a83bdd03c9c1a25d5c61713b8c8bba642c5228fe94408a43b9c0ef76fcaffe5"
+    },
+    {
+      "path": "assets/sprites/sprite_08.png",
+      "bytes": 276,
+      "sha256": "3aa5ba346c0ec0887532fa11679621d3989564c8d7caf0f3c8268b2990586ba9"
+    },
+    {
+      "path": "assets/sprites/sprite_09.png",
+      "bytes": 277,
+      "sha256": "e7c981a4997aad7a2d2151250d8b0f78f2e57bafd151c5e8cd3ec95b379ddabd"
+    },
+    {
+      "path": "assets/sprites/sprite_0A.png",
+      "bytes": 261,
+      "sha256": "809daf87c8abd3a065580b3a74914d4cf89493cd7d903035d0892bc0bdd76e8c"
+    },
+    {
+      "path": "assets/sprites/sprite_0B.png",
+      "bytes": 225,
+      "sha256": "cfac757a801ed5afbb42695818976681d6f8109df316009a0971d448ae96b884"
+    },
+    {
+      "path": "assets/sprites/sprite_0C.png",
+      "bytes": 289,
+      "sha256": "f41a542c655b4c6290815d945b7ac46db350d8413eadba59863fbc60f0b5dd02"
+    },
+    {
+      "path": "assets/sprites/sprite_0D.png",
+      "bytes": 312,
+      "sha256": "7f73e6f6b66926d53d13ec1719c0f74f0e95b534cb99dd1041538c9c02c56585"
+    },
+    {
+      "path": "assets/sprites/sprite_0E.png",
+      "bytes": 275,
+      "sha256": "cf0ff7059fc4eb374896072a272bbd4a8cf672dbd04cc2b41387642ac7d681b6"
+    },
+    {
+      "path": "assets/sprites/sprite_0F.png",
+      "bytes": 267,
+      "sha256": "c2fdef2a176bd5c49b3542438f89a5a6047a62e3cc57fa2e6d05f2f1000b2d31"
+    },
+    {
+      "path": "assets/sprites/sprite_10.png",
+      "bytes": 267,
+      "sha256": "c2fdef2a176bd5c49b3542438f89a5a6047a62e3cc57fa2e6d05f2f1000b2d31"
+    },
+    {
+      "path": "assets/sprites/sprite_11.png",
+      "bytes": 304,
+      "sha256": "be975ba05edf09547c8f3c3ea7915966a0cb8eabdd78e0b30f830bbf126b7915"
+    },
+    {
+      "path": "assets/sprites/sprite_12.png",
+      "bytes": 321,
+      "sha256": "21b5074f74ac886abcc70667de4179eba26b8e68d3bd8cace456685804f6abdb"
+    },
+    {
+      "path": "assets/sprites/sprite_13.png",
+      "bytes": 269,
+      "sha256": "35e6b782a4828ad8c08bc6f4b39cf3796b559d937ae7604be587d255f75334e6"
+    },
+    {
+      "path": "assets/sprites/sprite_14.png",
+      "bytes": 271,
+      "sha256": "e61508a280c309d2e48c1403df5ece759e2b6bae8ef2886802cf51a1ad75e4f8"
+    },
+    {
+      "path": "assets/sprites/sprite_15.png",
+      "bytes": 286,
+      "sha256": "91c3885a2c656d0c825e4d6d85ce9fa209044168e7beb1bc170c9ab7f7d66b8a"
+    },
+    {
+      "path": "assets/sprites/sprite_16.png",
+      "bytes": 341,
+      "sha256": "cb55aebfb2f938a248313877a9cdb30d5969c4f596c26ce3ae97c9f6233c32e5"
+    },
+    {
+      "path": "assets/sprites/sprite_17.png",
+      "bytes": 304,
+      "sha256": "be975ba05edf09547c8f3c3ea7915966a0cb8eabdd78e0b30f830bbf126b7915"
+    },
+    {
+      "path": "assets/sprites/sprite_18.png",
+      "bytes": 286,
+      "sha256": "995a5fe5cf048cd77469a5a66b21228e02c2c791cc6e6f4e14cc2eeb0a3691c9"
+    },
+    {
+      "path": "assets/sprites/sprite_19.png",
+      "bytes": 263,
+      "sha256": "c5bbf22bd479f116b061233e4cfce82a5347eca4a854b3c4045cb2e139e12955"
+    },
+    {
+      "path": "assets/sprites/sprite_1A.png",
+      "bytes": 268,
+      "sha256": "8df38545557554d880a82a6ce61a80bc2a655d70c7aa17d5e13b79a80b9aca6d"
+    },
+    {
+      "path": "assets/sprites/sprite_1B.png",
+      "bytes": 273,
+      "sha256": "f208903cfea06525fb233efc065f2734e1581093b41ea75d8d1478aceb5b7c19"
+    },
+    {
+      "path": "assets/sprites/sprite_1C.png",
+      "bytes": 267,
+      "sha256": "96cda58038cd4f8c63bfb3cacaa1978b3cb06081dbda2f61aa317c93a6a2f69d"
+    },
+    {
+      "path": "assets/sprites/sprite_1D.png",
+      "bytes": 326,
+      "sha256": "f51e6bd2da824d8ea42eab650d148c626e0bc51066345020c618bb6d9626578b"
+    },
+    {
+      "path": "assets/sprites/sprite_1E.png",
+      "bytes": 328,
+      "sha256": "81b613441e542a4bb167850570af574fb7288eb3d882702e6bced619cc287b9f"
+    },
+    {
+      "path": "assets/sprites/sprite_1F.png",
+      "bytes": 262,
+      "sha256": "d2bcc37c4c8da2dfc052ea5bbc826dfded1212f23224d692770feff01d83ee93"
+    },
+    {
+      "path": "assets/sprites/sprite_20.png",
+      "bytes": 242,
+      "sha256": "6ad431628f6b3da35e5502ceeb05bbc4cc19ecd981eb0e667c189de3f4246d4d"
+    },
+    {
+      "path": "assets/sprites/sprite_21.png",
+      "bytes": 279,
+      "sha256": "a4e3b9044679302f4103c143399019cc80ae9b3cb34309a67aa268b570bb063e"
+    },
+    {
+      "path": "assets/sprites/sprite_22.png",
+      "bytes": 253,
+      "sha256": "52c74eeec268771539308fbd230a0abcbbe4f7d759a79a86fe0f4625e61dba6e"
+    },
+    {
+      "path": "assets/sprites/sprite_23.png",
+      "bytes": 259,
+      "sha256": "5c80d7f67bb662796275d4eea80acae8e1a491a8dcf65c9c95bb0c741b29181c"
+    },
+    {
+      "path": "assets/sprites/sprite_24.png",
+      "bytes": 290,
+      "sha256": "fe8249b93f9c0ba6085b02dc13fbf5086a7128ff55152079eefbcb581dccb838"
+    },
+    {
+      "path": "assets/sprites/sprite_25.png",
+      "bytes": 254,
+      "sha256": "920e9e9b8f8d1bbdb0874b741b978a6833770b01c647d63a14247acf93d6bd7a"
+    },
+    {
+      "path": "assets/sprites/sprite_26.png",
+      "bytes": 265,
+      "sha256": "d6b248a60e1c8da2134e6a0ab918cf70a2f9a35999b8be57b3d666de36574bb3"
+    },
+    {
+      "path": "assets/sprites/sprite_27.png",
+      "bytes": 265,
+      "sha256": "19f749ced37b24ab34bd9cacfe93289dd1c96cb2f91f877041958e9d7961a481"
+    },
+    {
+      "path": "assets/sprites/sprite_28.png",
+      "bytes": 285,
+      "sha256": "e76429f9eea56bb3b575e5403656ad13dc1398fac75126904faa3f6dc6427ed8"
+    },
+    {
+      "path": "assets/sprites/sprite_29.png",
+      "bytes": 238,
+      "sha256": "283885964659042995741f12c1a3ed1cf2ec48ad6e5e6d4b809e637f53f0af5d"
+    },
+    {
+      "path": "assets/sprites/sprite_2A.png",
+      "bytes": 210,
+      "sha256": "994c9a02f8cdf135aef8fc90e0d191fceac470bc0595d47c45d42ef7fad6b113"
+    },
+    {
+      "path": "assets/sprites/sprite_2B.png",
+      "bytes": 260,
+      "sha256": "7d5b0e92872e9f6191efb3a88ac941e63c85fc0adf336e0d92dfe2d1e5b9b5e7"
+    },
+    {
+      "path": "assets/sprites/sprite_2C.png",
+      "bytes": 278,
+      "sha256": "6343188ff8880c4d774932c017d1484369fbad7932effddd3894bbf9336b5147"
+    },
+    {
+      "path": "assets/sprites/sprite_2D.png",
+      "bytes": 262,
+      "sha256": "c25782e70014d3e6847e78daaba2fdf428cd746a242445eda4022617b908114a"
+    },
+    {
+      "path": "assets/sprites/sprite_2E.png",
+      "bytes": 249,
+      "sha256": "7a144fbc75550c42baec659343b03f4b41f959cdd9657597884e28cc4a27c4e4"
+    },
+    {
+      "path": "assets/sprites/sprite_2F.png",
+      "bytes": 262,
+      "sha256": "c25782e70014d3e6847e78daaba2fdf428cd746a242445eda4022617b908114a"
+    },
+    {
+      "path": "assets/sprites/sprite_30.png",
+      "bytes": 293,
+      "sha256": "15cc3605fc3b19b05bb601c46a76c915b011bb7c29bf9eb85cef69d75f5b7353"
+    },
+    {
+      "path": "assets/sprites/sprite_31.png",
+      "bytes": 298,
+      "sha256": "7962b2ac892e0b836adc301816ec72d5bc2d30999f9c6fb68121295b06e5be4e"
+    },
+    {
+      "path": "assets/sprites/sprite_32.png",
+      "bytes": 271,
+      "sha256": "e95f720fb1e21eb7523bf065dfde4a430cc01d0f792f99df2e762b671211deb8"
+    },
+    {
+      "path": "assets/sprites/sprite_33.png",
+      "bytes": 271,
+      "sha256": "e95f720fb1e21eb7523bf065dfde4a430cc01d0f792f99df2e762b671211deb8"
+    },
+    {
+      "path": "assets/sprites/sprite_36.png",
+      "bytes": 277,
+      "sha256": "f6496323f440f873ac9eed14041b880eb9f153c66f9a54afc84cf8d01bedabde"
+    },
+    {
+      "path": "assets/sprites/sprite_39.png",
+      "bytes": 271,
+      "sha256": "e95f720fb1e21eb7523bf065dfde4a430cc01d0f792f99df2e762b671211deb8"
+    },
+    {
+      "path": "assets/sprites/sprite_3A.png",
+      "bytes": 250,
+      "sha256": "bbe95b4c3b06fbb6c104dbccdd33b33c4fa0178963e0a833527e7c2b607bd52a"
+    },
+    {
+      "path": "assets/sprites/sprite_3E.png",
+      "bytes": 259,
+      "sha256": "ca85b28250d54ef9b700462e2af85254ec2294c34f6f9e9dfac5ca751ea2b133"
+    },
+    {
+      "path": "assets/sprites/sprite_43.png",
+      "bytes": 304,
+      "sha256": "4082d1ba49ae5ca9c8719b03c0a52c366d2c7a72efa5b2b6f197a757e7c119d1"
+    },
+    {
+      "path": "assets/sprites/sprite_44.png",
+      "bytes": 305,
+      "sha256": "5ac287c685dad9654c327c68e132cc5e9f0a1b6ad7da8b0ad23712d4756917e4"
+    },
+    {
+      "path": "assets/sprites/sprite_45.png",
+      "bytes": 295,
+      "sha256": "0682d658460972e86091f678f5cfd8154086905afc2439b8dfce77f62baaac5f"
+    },
+    {
+      "path": "assets/sprites/sprite_46.png",
+      "bytes": 301,
+      "sha256": "65a41cf1aa557e3b6234759a1344f175e70dd71d339d412d5e9cdad781b57c77"
+    },
+    {
+      "path": "assets/sprites/sprite_47.png",
+      "bytes": 290,
+      "sha256": "37ca9ae59c7ec0d9555a0fc0aaeb6abe123bac77b242b0d0e0be63c393899796"
+    },
+    {
+      "path": "assets/sprites/sprite_48.png",
+      "bytes": 301,
+      "sha256": "34f5fdeda2024d2921c1efeab8a51727c7c548f37c874135469b75d0861dd93b"
+    },
+    {
+      "path": "assets/sprites/sprite_49.png",
+      "bytes": 304,
+      "sha256": "4082d1ba49ae5ca9c8719b03c0a52c366d2c7a72efa5b2b6f197a757e7c119d1"
+    },
+    {
+      "path": "assets/sprites/sprite_4A.png",
+      "bytes": 305,
+      "sha256": "c6f7b5566fa5dfbbf8787c35403d45c9c0288b2fac439eaec34f72bb27eb94d0"
+    },
+    {
+      "path": "assets/sprites/sprite_4B.png",
+      "bytes": 295,
+      "sha256": "34325f9ad627369192ff37a7c1c9cdddc59335fa4bd5a13086ab5e77d798f722"
+    },
+    {
+      "path": "assets/sprites/sprite_4C.png",
+      "bytes": 304,
+      "sha256": "6580368ba6c1ba2b5f07a135bd6c3e5b69af9c9f155ba28369dbae7420678df7"
+    },
+    {
+      "path": "assets/sprites/sprite_4D.png",
+      "bytes": 304,
+      "sha256": "4082d1ba49ae5ca9c8719b03c0a52c366d2c7a72efa5b2b6f197a757e7c119d1"
+    },
+    {
+      "path": "assets/sprites/sprite_58.png",
+      "bytes": 302,
+      "sha256": "4c96bfd64d6187adaed524a681af155588b8f6b0c20fc4d0864cee155dac0c23"
+    },
+    {
+      "path": "assets/sprites/sprite_59.png",
+      "bytes": 320,
+      "sha256": "940d0442ac114e69647f5d234df0e1eda9cf20680607cebed23079420687cacf"
+    },
+    {
+      "path": "assets/sprites/sprite_5A.png",
+      "bytes": 325,
+      "sha256": "0e5b3290ad00624c25dd754c837b352b38261a8401f7273aa6f4579ccac0439e"
+    },
+    {
+      "path": "assets/sprites/sprite_5B.png",
+      "bytes": 327,
+      "sha256": "7ec2c2ded5c2e705a44c16a1ad2c027bbb5aea705efce7af69f32097ac68e365"
+    },
+    {
+      "path": "assets/sprites/sprite_5C.png",
+      "bytes": 327,
+      "sha256": "b0f96b435603f4d67fd6921831bc0ea6b8b0d9e6764be80255373909c67d631c"
+    },
+    {
+      "path": "assets/sprites/sprite_5D.png",
+      "bytes": 323,
+      "sha256": "9c21c2384a917fa10095c74c170eb8ce649daa9bfa7575dfd418ffd74506da16"
+    },
+    {
+      "path": "assets/sprites/sprite_5E.png",
+      "bytes": 323,
+      "sha256": "c6c828ff2f0e0deb10c1db111091cdf49da1646e2954c8b2cff4844e4b9a98af"
+    },
+    {
+      "path": "assets/sprites/sprite_5F.png",
+      "bytes": 323,
+      "sha256": "346e1f4349c4ae36e4d1496a9f1ad1d8180021e4b43c6eb982029e07d2a93abc"
+    },
+    {
+      "path": "assets/sprites/sprite_60.png",
+      "bytes": 326,
+      "sha256": "ba3ed208282deb4eed3c3703dc72f36071b02c74d61322cd6e1c8ef41fa42d1c"
+    },
+    {
+      "path": "assets/sprites/sprite_61.png",
+      "bytes": 304,
+      "sha256": "6580368ba6c1ba2b5f07a135bd6c3e5b69af9c9f155ba28369dbae7420678df7"
+    },
+    {
+      "path": "assets/sprites/sprite_64.png",
+      "bytes": 340,
+      "sha256": "f8ffea65c2690e220bdd121a06e3186d53a27ad69e80aa197e1fe80c3ddb80c7"
+    },
+    {
+      "path": "assets/sprites/sprite_65.png",
+      "bytes": 321,
+      "sha256": "21b5074f74ac886abcc70667de4179eba26b8e68d3bd8cace456685804f6abdb"
+    },
+    {
+      "path": "assets/sprites/sprite_66.png",
+      "bytes": 346,
+      "sha256": "3c6acd3365c5a90e58b8d0f1495870e98fd7f95eff2cfd703f774640c6c749ca"
+    },
+    {
+      "path": "assets/sprites/sprite_67.png",
+      "bytes": 321,
+      "sha256": "2c7eb5e61348b06652d0154eba29b7cf71218790ce5fa42425b024813f696203"
+    },
+    {
+      "path": "assets/sprites/sprite_68.png",
+      "bytes": 344,
+      "sha256": "879b240701af2d2163028537d113a85bf1fe4f9f909d537c6b992491aa295875"
+    },
+    {
+      "path": "assets/sprites/sprite_69.png",
+      "bytes": 340,
+      "sha256": "2a43febd71bbdcf9d29ac0cd147e05e02b0bafd118b143829e748a6a00e31a9e"
+    },
+    {
+      "path": "assets/sprites/sprite_6A.png",
+      "bytes": 313,
+      "sha256": "16b7b2b48cfcd654d46bce0c4a343b299211ff909e45eaa552b0c62d44da8f19"
+    },
+    {
+      "path": "assets/sprites/sprite_6B.png",
+      "bytes": 323,
+      "sha256": "b4fedbf7d6fd78877e5738a8cd621f37d75a045e00ddd3eb935d06c7eebcd857"
+    },
+    {
+      "path": "assets/sprites/sprite_6C.png",
+      "bytes": 344,
+      "sha256": "61168cf65692f4ce505caa00c5a11a54694afa9d51828c252694185b492e9f8a"
+    },
+    {
+      "path": "assets/sprites/sprite_6D.png",
+      "bytes": 341,
+      "sha256": "11f39548eba2e60c80caff4a8d165312aff854eaac4c68f39085d595041714d8"
+    },
+    {
+      "path": "assets/sprites/sprite_6E.png",
+      "bytes": 305,
+      "sha256": "d6d4872bd4d928b173349fab708e1fa89d35d9f97f02b0ce5f7161913a059dfb"
+    },
+    {
+      "path": "assets/sprites/sprite_6F.png",
+      "bytes": 350,
+      "sha256": "01139370c3d8a2ebabb528a44ec7b69712a5fa772141c1adb975ea7aa62bdfc5"
+    },
+    {
+      "path": "assets/sprites/sprite_70.png",
+      "bytes": 322,
+      "sha256": "448553bf48e90d0bcaa66e6767c8f9c863cfc691a103e4fb31e2a11d29b6ea6d"
+    },
+    {
+      "path": "assets/sprites/sprite_71.png",
+      "bytes": 324,
+      "sha256": "478776423ddbb62890560015060eae54a6c661d9975b23e03cfdfea3590eaacf"
+    },
+    {
+      "path": "assets/sprites/sprite_72.png",
+      "bytes": 299,
+      "sha256": "a561b28887acda59d5f2263242c6ec72c0e4a235298a83b3725a0cf73262db93"
+    },
+    {
+      "path": "assets/sprites/sprite_73.png",
+      "bytes": 326,
+      "sha256": "0bb122eedb15aa014e9bfa623d188435e1b7ca542302c111962756f56f6119a6"
+    },
+    {
+      "path": "assets/sprites/sprite_74.png",
+      "bytes": 312,
+      "sha256": "8ac1481628c0736faa7ddde821ac2ff2a4e98d1639662973d184385a7403fd5a"
+    },
+    {
+      "path": "assets/sprites/sprite_77.png",
+      "bytes": 286,
+      "sha256": "127e42fc0a48331457396819f34861fbba011c27d4be5312ff9c19e7f154566f"
+    },
+    {
+      "path": "assets/sprites/sprite_78.png",
+      "bytes": 314,
+      "sha256": "ae167f2d0a251f5bfc8c479a7c31ddf1d27b8619d455cba73282b546d3c78d7a"
+    },
+    {
+      "path": "assets/sprites/sprite_79.png",
+      "bytes": 322,
+      "sha256": "8bc13ce0b818413c32f05d1489399b81e0743a917430976c7809800172285c52"
+    },
+    {
+      "path": "assets/sprites/sprite_7A.png",
+      "bytes": 301,
+      "sha256": "0a0a690e7bf58ab47547e3ba39e7e551184fccec97910ecd611e4e684426d566"
+    },
+    {
+      "path": "assets/sprites/sprite_7B.png",
+      "bytes": 311,
+      "sha256": "84cfdcd0cd04d96f28bd749982a292dfaa2e3da14d00d57fe4018b38ce7c742b"
+    },
+    {
+      "path": "assets/sprites/sprite_7C.png",
+      "bytes": 311,
+      "sha256": "5aff221889432bb0b8c168c7888126a0448f5ba93b57e104719e62c4828e9717"
+    },
+    {
+      "path": "assets/sprites/sprite_7D.png",
+      "bytes": 318,
+      "sha256": "6dea08c6185f6ae4ad3d0a8405cb575476f1e2a2b5695fecdd436ed530b05427"
+    },
+    {
+      "path": "assets/sprites/sprite_7E.png",
+      "bytes": 313,
+      "sha256": "7fde4eaeebe0ddbf93ba36f8c230f06690c7d51f0e40136b76d89627cf762598"
+    },
+    {
+      "path": "assets/sprites/sprite_7F.png",
+      "bytes": 312,
+      "sha256": "5ca934caebb5b86f79b7dfd3e1608248057451ee8f53902befc06a96b3810583"
+    },
+    {
+      "path": "assets/sprites/sprite_83.png",
+      "bytes": 305,
+      "sha256": "013fbe22aa92387b3199fe7dd2418e8d2366482bd6a29b62aad027dbfed0e781"
+    },
+    {
+      "path": "assets/sprites/sprite_84.png",
+      "bytes": 305,
+      "sha256": "013fbe22aa92387b3199fe7dd2418e8d2366482bd6a29b62aad027dbfed0e781"
+    },
+    {
+      "path": "assets/sprites/sprite_85.png",
+      "bytes": 312,
+      "sha256": "c9f3417b4604e7f26b37f7553f0bc17ca3f1d8b00cbd2ed74a7302bba74bcd8e"
+    },
+    {
+      "path": "assets/sprites/sprite_86.png",
+      "bytes": 298,
+      "sha256": "7962b2ac892e0b836adc301816ec72d5bc2d30999f9c6fb68121295b06e5be4e"
+    },
+    {
+      "path": "assets/sprites/sprite_87.png",
+      "bytes": 294,
+      "sha256": "06a49f43308ae3ec2a969b1cd00fae1730b680f0aa33fb373ba249fdbc3d4682"
+    },
+    {
+      "path": "assets/sprites/sprite_88.png",
+      "bytes": 305,
+      "sha256": "013fbe22aa92387b3199fe7dd2418e8d2366482bd6a29b62aad027dbfed0e781"
+    },
+    {
+      "path": "assets/sprites/sprite_89.png",
+      "bytes": 294,
+      "sha256": "279aaf017e6fec27df2cdcabc792db6d8cd3d03a9aebc3d7e90d9cfa90a15619"
+    },
+    {
+      "path": "assets/sprites/sprite_8A.png",
+      "bytes": 325,
+      "sha256": "67dcc18b9d0b45c29cc33949975d98bcb6600e84d9cb87d5a606c88e40c7b267"
+    },
+    {
+      "path": "assets/sprites/sprite_8B.png",
+      "bytes": 296,
+      "sha256": "611cd60db040155e11eadb4ccb9fdde163f63722de873343fe2f424d62e31ce7"
+    },
+    {
+      "path": "assets/sprites/sprite_8C.png",
+      "bytes": 321,
+      "sha256": "8680a7f292d150a1c4ba7883bd9311f6409dce910081823088cdd49f14235808"
+    },
+    {
+      "path": "assets/sprites/sprite_8D.png",
+      "bytes": 254,
+      "sha256": "920e9e9b8f8d1bbdb0874b741b978a6833770b01c647d63a14247acf93d6bd7a"
+    },
+    {
+      "path": "assets/sprites/sprite_9A.png",
+      "bytes": 304,
+      "sha256": "6580368ba6c1ba2b5f07a135bd6c3e5b69af9c9f155ba28369dbae7420678df7"
+    },
+    {
+      "path": "assets/sprites/sprite_9B.png",
+      "bytes": 304,
+      "sha256": "6580368ba6c1ba2b5f07a135bd6c3e5b69af9c9f155ba28369dbae7420678df7"
+    },
+    {
+      "path": "assets/sprites/sprite_9C.png",
+      "bytes": 318,
+      "sha256": "998d8e343cee2aaf9d9ef43b4ec8a71ec74b1f17fc964320754e7b969ae28afd"
+    },
+    {
+      "path": "assets/sprites/sprite_9D.png",
+      "bytes": 322,
+      "sha256": "486cc6a9de5f25a95d56ec006229a7d43223755b3d6d2fa9a5f1b586d46a316b"
+    },
+    {
+      "path": "assets/sprites/sprite_9E.png",
+      "bytes": 311,
+      "sha256": "315453890e30c9e621692fadaf59b069f24490352c6cd5b9614b201c5bce8c12"
+    },
+    {
+      "path": "assets/sprites/sprite_9F.png",
+      "bytes": 310,
+      "sha256": "e7a5235423086521b5b96cf4fafd7f5d1ae267ab5248f3c6280a6293ba34eb11"
+    },
+    {
+      "path": "assets/sprites/sprite_A0.png",
+      "bytes": 306,
+      "sha256": "e843559f9900f52024584c02f1f23f1c8b80d72136bd67f8db4af53f757149bd"
+    },
+    {
+      "path": "assets/sprites/sprite_A1.png",
+      "bytes": 305,
+      "sha256": "f57103e1b88298a50793d32763f4f2f39780b750ad329dfb3311a09f8d8e03f8"
+    },
+    {
+      "path": "assets/sprites/sprite_A2.png",
+      "bytes": 309,
+      "sha256": "1a8a73c569925ad1cd433ae29ac4256a2cb2c0730031b21a57d716c6758cc29e"
+    },
+    {
+      "path": "assets/sprites/sprite_A6.png",
+      "bytes": 130,
+      "sha256": "a93b9d1bdb7dfa0cd458eacc91c8b05037ba2f180874cfef6532ba1e87b8d141"
+    },
+    {
+      "path": "assets/sprites/sprite_A7.png",
+      "bytes": 232,
+      "sha256": "6343e01e6d82117b5b7b2e84474c1fe8fd0007013f9b02f4d67e7ee7b5ebeb4c"
+    },
+    {
+      "path": "assets/sprites/sprite_A8.png",
+      "bytes": 111,
+      "sha256": "96285b25d1c421dfdfde1be7289a87e31e50bfc1cbbcda4f0372f543b1467ddb"
+    },
+    {
+      "path": "assets/sprites/sprite_A9.png",
+      "bytes": 325,
+      "sha256": "41f9fa891c10282c7a87372f3438348b40e14f40a37f40f1e8e643cfe8f17fec"
+    },
+    {
+      "path": "assets/sprites/sprite_AA.png",
+      "bytes": 259,
+      "sha256": "e3486aec3d9c864a0e99ecce5da1485094ba3736b014a4daca92734e947fd303"
+    },
+    {
+      "path": "assets/sprites/sprite_AB.png",
+      "bytes": 287,
+      "sha256": "d90ce3977efe020beb13482c929b83a6b479e4ec84f0869ce26721cf6ae4d435"
+    },
+    {
+      "path": "assets/sprites/sprite_AC.png",
+      "bytes": 325,
+      "sha256": "f7fd9846aef6997086087d8c19ce5cc9de95ccca4e5054eca8ad5d60a012a91e"
+    },
+    {
+      "path": "assets/sprites/sprite_AD.png",
+      "bytes": 93,
+      "sha256": "6d187b77153e908503f0b82e3a5525f4f5d886d8a88b071b210f1a5cdcd516de"
+    },
+    {
+      "path": "assets/sprites/sprite_AE.png",
+      "bytes": 97,
+      "sha256": "f6f8f090e3906be52f8a5a44000737c5796cbfc8cb93a796d4e9cc3cf580b576"
+    },
+    {
+      "path": "assets/sprites/sprite_AF.png",
+      "bytes": 501,
+      "sha256": "f5701a62068673a0634b4e48a7c2cb380293e693bf8b45ffad589f2b207729e4"
+    },
+    {
+      "path": "assets/sprites/sprite_B0.png",
+      "bytes": 213,
+      "sha256": "7ba2661b7b8e9fbcf95eaf1b7b1dad0af10895633a1ab1c53fda5419177aa893"
+    },
+    {
+      "path": "assets/sprites/sprite_B1.png",
+      "bytes": 198,
+      "sha256": "db42cea5d6bde32e18fea974999f3c54b153a9b8b4774a4b1459f14d97629891"
+    },
+    {
+      "path": "assets/sprites/sprite_B2.png",
+      "bytes": 192,
+      "sha256": "4227b28067a53f219bb2cb48491c58f94671dae6dc83e51928a175b392bb7e96"
+    },
+    {
+      "path": "assets/sprites/sprite_B3.png",
+      "bytes": 392,
+      "sha256": "9f1feac5789cf899588e13b8375a3c1203c2e4fd8fd3a873f9e20e9bc44f5d85"
+    },
+    {
+      "path": "assets/sprites/sprite_B4.png",
+      "bytes": 453,
+      "sha256": "c36d2e0cfa958a5c785ecae4013d6b8bc8a829209f0cfb323353dd52d658751f"
+    },
+    {
+      "path": "assets/sprites/sprite_B5.png",
+      "bytes": 234,
+      "sha256": "4e37d2c42e753aef9bd1176201af2db894ead1548420e2b196819ffdcb486192"
+    },
+    {
+      "path": "assets/sprites/sprite_B6.png",
+      "bytes": 210,
+      "sha256": "4cbf9f2a2fe163d30a0c0f89e28acf7414202aa12b8eda1111684c559d7c55fd"
+    },
+    {
+      "path": "assets/sprites/sprite_B7.png",
+      "bytes": 301,
+      "sha256": "e79a49819d749cec20f1db2c4af9ccc2f4a680fecc7e6ccdad768350fe94809d"
+    },
+    {
+      "path": "assets/sprites/sprite_B8.png",
+      "bytes": 214,
+      "sha256": "ff65b874371fcf60731f51bebc541b8e72986674b62744012dc55575b7c9b441"
+    },
+    {
+      "path": "assets/sprites/sprite_B9.png",
+      "bytes": 288,
+      "sha256": "4e2597e5c1226bf74b6f9e1f95d3b68c870f4b063b87ee2f236736ffe5c18fc0"
+    },
+    {
+      "path": "assets/sprites/sprite_BA.png",
+      "bytes": 202,
+      "sha256": "3080d7ffab782373f3d894f035334f9877c5366d48f3cea2bff41188f0ad9ab8"
+    },
+    {
+      "path": "assets/sprites/sprite_BB.png",
+      "bytes": 222,
+      "sha256": "764d3f6b33b12ad3cd7d44a10ad9318703eee84cf6d35a44baba38ddf87fc306"
+    },
+    {
+      "path": "assets/sprites/sprite_BC.png",
+      "bytes": 231,
+      "sha256": "24e762709c41b2f9a1b6a587989deaeabc26ce9e5182d1bec3964d3117d533b2"
+    },
+    {
+      "path": "assets/sprites/sprite_BD.png",
+      "bytes": 218,
+      "sha256": "bb14718b5a9cc862a74b25a9d719e712b2a380f8940f89f0d2c7fcff5cd1aa3c"
+    },
+    {
+      "path": "assets/sprites/sprite_BE.png",
+      "bytes": 313,
+      "sha256": "9abfca9c0ac43b3d162b90dee8e9370b4d176e28e57c243e81a5f07c3a7b1743"
+    },
+    {
+      "path": "assets/sprites/sprite_BF.png",
+      "bytes": 287,
+      "sha256": "ef80f8837fc15b4054116ca1bb6facd611f90bb397a1e776fd088715dd0eb533"
+    },
+    {
+      "path": "assets/sprites/sprite_C0.png",
+      "bytes": 316,
+      "sha256": "78b65bba65a2407541d531887627c38b18c06f324f37cd07e40a8ee6613d08fb"
+    },
+    {
+      "path": "assets/sprites/sprite_C2.png",
+      "bytes": 232,
+      "sha256": "887c3979a1374f27801188edc4318e52e0e2637ad2ae9f9c6ce8429b7a8838e9"
+    },
+    {
+      "path": "assets/sprites/sprite_C3.png",
+      "bytes": 258,
+      "sha256": "f61dc0a90d8d4a3c818fe2d715b2831835258e2c1f9aa4e4efaca5a5480ab2bb"
+    },
+    {
+      "path": "assets/sprites/sprite_C4.png",
+      "bytes": 315,
+      "sha256": "2ae65adc2d3b331deb2b3629b30b6c8804021ce6fdc938f193d90301181b0e69"
+    },
+    {
+      "path": "assets/sprites/sprite_C5.png",
+      "bytes": 257,
+      "sha256": "e9c0ec8d6f7874f63a3049cf2969fc374ef0a69ec0d8a59a940bbcf2e220ea2d"
+    },
+    {
+      "path": "assets/sprites/sprite_C6.png",
+      "bytes": 185,
+      "sha256": "54187986ae57a8fe02da34337d6e29c1436acdc951eb642b60380d69bc4f5c9b"
+    },
+    {
+      "path": "assets/sprites/sprite_C7.png",
+      "bytes": 199,
+      "sha256": "e76bf645011f5738f53bb3eff6be52143cc1971769472f76a74aabd103b73e0e"
+    },
+    {
+      "path": "assets/sprites/sprite_C8.png",
+      "bytes": 202,
+      "sha256": "845b3df549e07bd89360be624826c8bb100214e43543c58854492505632efbee"
+    },
+    {
+      "path": "assets/sprites/sprite_C9.png",
+      "bytes": 232,
+      "sha256": "11b96b367da1425be828889d302905bc8015fe3145d44241434194b2a6278428"
+    },
+    {
+      "path": "assets/sprites/sprite_CA.png",
+      "bytes": 226,
+      "sha256": "8434a9f354a7de886b70803187df27a65d640b624ff385df42ed1d23a8a7ce8f"
+    },
+    {
+      "path": "assets/sprites/sprite_CB.png",
+      "bytes": 267,
+      "sha256": "2d531cfd8716aa149776196f158f4eb39525010ccc488e3cbceae9b4d12da51b"
+    },
+    {
+      "path": "assets/sprites/sprite_CC.png",
+      "bytes": 257,
+      "sha256": "185491301aeeb95f80cb9c5605e33258f3c9415930d6a4b07f382fcc03cefa45"
+    },
+    {
+      "path": "assets/sprites/sprite_CD.png",
+      "bytes": 211,
+      "sha256": "96b1b6d93494b7f272653a1ea4c95980771734f9410bca3c6b86d2dabac1f250"
+    },
+    {
+      "path": "assets/sprites/sprite_CE.png",
+      "bytes": 322,
+      "sha256": "99293b28ebd630b991558d0abbaf9a5d08f966644aa7471c5008c79bc002c112"
+    },
+    {
+      "path": "assets/sprites/sprite_CF.png",
+      "bytes": 68,
+      "sha256": "c767c02c7a6eb0769bcdac8e7c2b43bed5cfc9b2a1653f90fe52ce958f2fe10c"
+    },
+    {
+      "path": "assets/sprites/sprite_D0.png",
+      "bytes": 231,
+      "sha256": "2c8cb8675bf5912d757246585120cae480f7e63a9c2c61f778034f164f7105b6"
+    },
+    {
+      "path": "assets/sprites/sprite_D1.png",
+      "bytes": 206,
+      "sha256": "df81a867eaf982ad3b038ce675d2cff485e21b0b527cfb2cda812d60046389f0"
+    },
+    {
+      "path": "assets/sprites/sprite_D2.png",
+      "bytes": 267,
+      "sha256": "b24a791da628077ffa6896e0b80008467f5a949456335e8deb06a36d5f4253e2"
+    },
+    {
+      "path": "assets/sprites/sprite_D3.png",
+      "bytes": 262,
+      "sha256": "3ba545cc30b78908bf5b67c6a63f03bc3357c4bc2863eb43fafa1758728a5f65"
+    },
+    {
+      "path": "assets/sprites/sprite_D4.png",
+      "bytes": 281,
+      "sha256": "0b78bf4c50fa359bd96af6bcbaf5c2176074110730764983170fa3d67ea7f9f3"
+    },
+    {
+      "path": "assets/sprites/sprite_D5.png",
+      "bytes": 161,
+      "sha256": "2123a3cdd475862f15c4b9e123d65c0889fbed7044bc2ca16901bcf277159ec9"
+    },
+    {
+      "path": "assets/sprites/sprite_D6.png",
+      "bytes": 205,
+      "sha256": "b59b91c1bd9929f9dc86c802c476da2d83aaa762bcfbcf248725f654482a9a3b"
+    },
+    {
+      "path": "assets/sprites/sprite_D7.png",
+      "bytes": 283,
+      "sha256": "7c5716e2177fd301b1d41845eb9423b5d0714cd473e389b33eba97cc83232c7c"
+    },
+    {
+      "path": "assets/sprites/sprite_D8.png",
+      "bytes": 226,
+      "sha256": "496f5cb565292387df908ae8bebfef048434a373046c6e9211a822089626190c"
+    },
+    {
+      "path": "assets/sprites/sprite_D9.png",
+      "bytes": 247,
+      "sha256": "4e13910c89b68d1f183377229ffba04787ee9540841f7a3d511b56ea1db3983f"
+    },
+    {
+      "path": "assets/sprites/sprite_DA.png",
+      "bytes": 402,
+      "sha256": "7121581273499792e1cfb51c2f7edf095849d3c7917247ad734b06a0e74dfd44"
+    },
+    {
+      "path": "assets/sprites/sprite_DB.png",
+      "bytes": 285,
+      "sha256": "e76429f9eea56bb3b575e5403656ad13dc1398fac75126904faa3f6dc6427ed8"
+    },
+    {
+      "path": "assets/sprites/sprite_DC.png",
+      "bytes": 214,
+      "sha256": "6ffabbcbced51e8f2adef7ab2365337f904311e12b19e5859477e6fcddfdde4b"
+    },
+    {
+      "path": "assets/sprites/sprite_DD.png",
+      "bytes": 286,
+      "sha256": "06b248b0040d808c941d1bc887db4d490027090536bac0f507307743397bd5fc"
+    },
+    {
+      "path": "assets/sprites/sprite_DE.png",
+      "bytes": 212,
+      "sha256": "c614c452c551643ca4074dcd757c0109110577f48adabce676669d8e831cb5ba"
+    },
+    {
+      "path": "assets/sprites/sprite_DF.png",
+      "bytes": 242,
+      "sha256": "a20ef7846da4e5b8de1feccb91352e21b87b547787f19b220bae29012f024933"
+    },
+    {
+      "path": "assets/sprites/sprite_E0.png",
+      "bytes": 220,
+      "sha256": "21f09e9d17af06243f96fe6abae7a49f3c7e00c162162fbe0cf18aec266049fc"
+    },
+    {
+      "path": "assets/sprites/sprite_E1.png",
+      "bytes": 232,
+      "sha256": "6343e01e6d82117b5b7b2e84474c1fe8fd0007013f9b02f4d67e7ee7b5ebeb4c"
+    },
+    {
+      "path": "assets/sprites/sprite_E2.png",
+      "bytes": 131,
+      "sha256": "c1f42adf0489b2bf63770da5c72b32c2931c3333bf2e5f64c9c0b4a60922ba97"
+    },
+    {
+      "path": "assets/sprites/sprite_E3.png",
+      "bytes": 202,
+      "sha256": "1c6c595ae07fcaae0f48ac750aa6993842faad84d489d34e8363e49d2988fc46"
+    },
+    {
+      "path": "assets/sprites/sprite_E4.png",
+      "bytes": 237,
+      "sha256": "a268bdcaa672ea5cf65532fc48d2a50471c67e12499ada0ceaff0741080e3e2d"
+    },
+    {
+      "path": "assets/sprites/sprite_E5.png",
+      "bytes": 248,
+      "sha256": "f7f13f3dd2372c5c53c9bb9b857db8f80858d5a9578403414216124776382821"
+    },
+    {
+      "path": "assets/sprites/sprite_E9.png",
+      "bytes": 228,
+      "sha256": "df449f6c9a01ff9f2906674c2b527d759b76ca065bd65dd45fcf4d9d781c16ee"
+    },
+    {
+      "path": "assets/sprites/sprite_EA.png",
+      "bytes": 181,
+      "sha256": "66319e3de6653bd19fcf003963cfd82a4ff5dad06165b80f785fece5820a598d"
+    },
+    {
+      "path": "assets/sprites/sprite_EB.png",
+      "bytes": 307,
+      "sha256": "2799a111cef08d24a3f843bb29697652132bd7e0ac09a8c0ad0435b67b6607fa"
+    },
+    {
+      "path": "assets/sprites/sprite_EC.png",
+      "bytes": 381,
+      "sha256": "daf9017a16fa274a10b1b3a11f765b1bf391aa10555ce92c0dca78677dd8f9e2"
+    },
+    {
+      "path": "assets/sprites/sprite_ED.png",
+      "bytes": 190,
+      "sha256": "a4e525423a3fec1c5321878b05dc1876a8ff670bba9c2cd68c2f4ae4760a5ed8"
+    },
+    {
+      "path": "assets/sprites/sprite_EE.png",
+      "bytes": 234,
+      "sha256": "30e22bb6e3b08a33d93845172b563c8ea19b3d6ddc56f6fb205989551eed8776"
+    },
+    {
+      "path": "assets/sprites/sprite_EF.png",
+      "bytes": 216,
+      "sha256": "da465c3587fb185cb2176e70711611c5e2092a3c86feab42fd1d6709c0d6f51e"
+    },
+    {
+      "path": "assets/sprites/sprite_F0.png",
+      "bytes": 228,
+      "sha256": "acbc2ac326509d0f653284a0b0f9aadccd52b8a7273fbf562786d4ef628e61a3"
+    },
+    {
+      "path": "assets/sprites/sprite_F1.png",
+      "bytes": 203,
+      "sha256": "4ff39b9f0e3347cb62a01705c38479128f2a8a04efa5a5d9f8c0fd1e94e6d207"
+    },
+    {
+      "path": "assets/sprites/sprite_F2.png",
+      "bytes": 190,
+      "sha256": "1df93b3791bdb93b1efd4488b1391c8e99805ea553ad92be4819777484635d95"
+    },
+    {
+      "path": "assets/sprites/sprite_F3.png",
+      "bytes": 125,
+      "sha256": "aafec2d8f8c7a30c6fe218586c1cb2749c6970e7937fba0a117c2bacb694633f"
+    },
+    {
+      "path": "assets/sprites/sprite_F4.png",
+      "bytes": 182,
+      "sha256": "e3765cf76910fb8d3db2991925442230cdfd70c36b8027d2927b9e04a602fd6a"
+    },
+    {
+      "path": "assets/sprites/sprite_F5.png",
+      "bytes": 111,
+      "sha256": "96285b25d1c421dfdfde1be7289a87e31e50bfc1cbbcda4f0372f543b1467ddb"
+    },
+    {
+      "path": "assets/sprites/sprite_F6.png",
+      "bytes": 119,
+      "sha256": "be6005904307da599dbc0f21fa8ae17e90e6e169737892b3afaf8f753ac093a3"
+    },
+    {
+      "path": "assets/sprites/sprite_F7.png",
+      "bytes": 212,
+      "sha256": "8a7e56b4d0d192d4e79358b71e97c3c084dc5840724b9b6c6e3e57eb79274f0a"
+    },
+    {
+      "path": "assets/sprites/sprite_F8.png",
+      "bytes": 325,
+      "sha256": "41f9fa891c10282c7a87372f3438348b40e14f40a37f40f1e8e643cfe8f17fec"
+    },
+    {
+      "path": "assets/sprites/sprite_F9.png",
+      "bytes": 343,
+      "sha256": "afc8a563cd74e6fd98cf6120b36f1806aebf3507083db0dc65e76837b00558ba"
+    },
+    {
+      "path": "assets/sprites/sprite_FA.png",
+      "bytes": 483,
+      "sha256": "a9b81f4ad0dbbee87d1889cbf60431b1be644bd13e69622814f855cda6b84645"
+    },
+    {
+      "path": "assets/sprites/sprite_FB.png",
+      "bytes": 273,
+      "sha256": "8a943bc7ced3473cdabada202ffec94d1599dece80665d0db52ec129581d7553"
+    },
+    {
+      "path": "assets/sprites/sprite_FC.png",
+      "bytes": 520,
+      "sha256": "1931ed82f5ef28fb6dceb4a0a9141a9542ae6b23ffd2b4479430e8f8400ea6f1"
+    },
+    {
+      "path": "assets/sprites/sprite_FD.png",
+      "bytes": 133,
+      "sha256": "ae3423e7ce8afb3071c9f2ba88850db00507a9ab1dea5ce44daba42dfbd391fd"
+    },
+    {
+      "path": "assets/sprites/sprite_FE.png",
+      "bytes": 318,
+      "sha256": "6dea08c6185f6ae4ad3d0a8405cb575476f1e2a2b5695fecdd436ed530b05427"
+    }
+  ]
+}

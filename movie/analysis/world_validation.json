@@ -1,0 +1,12 @@
+{
+  "room_initialisation_bytes_compared": 3679,
+  "room_initialisation_byte_exact": true,
+  "room_loader_calls": 255,
+  "object_placements_compared": 763,
+  "object_position_and_dimension_bytes_compared": 4578,
+  "door_records_byte_exact": 1476,
+  "projection_offsets_compared": 510,
+  "runtime_graphics_variants": 5,
+  "runtime_variant_renderer_checks": 30,
+  "mismatches": 0
+}

@@ -1,0 +1,11 @@
+{
+  "dictionary_entries": 128,
+  "original_dictionary_lookup_checks": 128,
+  "original_keyword_match_checks": 256,
+  "static_replies": 57,
+  "original_reply_lookup_checks": 57,
+  "original_reply_buffer_checks": 57,
+  "reply_buffer_bytes_per_check": 64,
+  "progression_records_extracted": 18,
+  "mismatches": 0
+}

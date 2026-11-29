@@ -1,8 +1,8 @@
-# Movie: reverse-engineering checkpoint 01
+# Movie: reverse-engineering checkpoint 02
 
 The ZX Spectrum game is running in a reference simulator. A playable new-game
-snapshot, disassembly, initial data extracts and reproducible scripts are saved
-here. **There is no Android build yet.**
+snapshot, labelled disassembly, decoded sprites, room contents, conversation
+data and reproducible scripts are saved here. **There is no Android build yet.**
 
 The project target remains a complete Android recreation with the original
 graphics, followed by an updated graphics pack. The English Spectrum 48K release
@@ -29,6 +29,14 @@ is the current reference.
   [room templates](analysis/room_templates.json),
   [transition mappings](analysis/transition_remaps.json), and
   [font atlas](assets/font_atlas.png).
+- **Checkpoint 02 extracts:** [sprite catalogue](analysis/sprites.json),
+  [decoded world and runtime records](analysis/world.json), and
+  [dictionary, replies and conversation dispatch](analysis/dialogue.json).
+- **Sprite previews:** [page 1](assets/sprites/contact_sheet_01.png),
+  [page 2](assets/sprites/contact_sheet_02.png),
+  [page 3](assets/sprites/contact_sheet_03.png),
+  [page 4](assets/sprites/contact_sheet_04.png). Individual PNGs retain their
+  original dimensions and use transparent masks; the sheets enlarge them 2×.
 
 The smaller intermediate snapshots are retained as research checkpoints. Files
 named `loaded`, `menu`, `options`, `native_start` or `playable` are intermediate
@@ -48,10 +56,22 @@ Activate `.venv` using the normal command for your operating system, then:
 ```text
 python -m pip install -r requirements.txt
 python movie/scripts/extract_data.py
+python movie/scripts/extract_sprites.py
+python movie/scripts/verify_sprites.py
+python movie/scripts/extract_world.py
+python movie/scripts/extract_dialogue.py
 python movie/scripts/build_disassembly.py
 python movie/scripts/verify_algorithms.py
 python movie/scripts/verify_checkpoint.py
+python movie/scripts/verify_extraction.py
 ```
+
+The final command rebuilds the checkpoint 02 extracts in a temporary directory
+and compares every generated data file and PNG with the checked-in outputs.
+The verified rebuild reproduced all **223** generated files byte-for-byte.
+Python dependencies are pinned to the tested versions for image reproducibility.
+It does not rerun the original tape loader or overwrite the reference snapshots.
+Run these checks without Python's `-O` option, as assertions enforce the comparisons.
 
 The saved snapshots are sufficient for those commands. To execute the original
 tape loader and replay again, first run:
@@ -73,6 +93,16 @@ combinations such as `CS+0`, and `NONE`.
 
 ## Verification performed
 
+- All 208 decoded sprite entries match the original renderer on three
+  backgrounds, normally and horizontally reflected: **1,248 comparisons**.
+  All 208 saved PNGs also match their decoded pixels and transparency.
+- Room initialisation matches **3,679 bytes**. Isolated loading of all 255
+  non-placeholder IDs agrees on **763 object positions and dimensions**, all
+  **1,476 complete doorway records**, and **510 projection offsets**. This
+  establishes decoding, not ordinary gameplay reachability.
+- Five room-dependent doorway graphics pass a further **30** renderer checks.
+- All **128 dictionary lookups**, **256 exact/nonmatching keyword checks**,
+  **57 reply lookups** and **57 complete reply-buffer comparisons** pass.
 - The full recorded input stream was replayed without an input-read mismatch.
   This is not evidence that every branch or room was exercised.
 - The disassembly reassembled to the exact **42,240 bytes** at `$5B00–$FFFF`.

@@ -1130,8 +1130,8 @@ FindLengthPrefixedRecord_0:
 
 ; Decode object descriptor fields
 ;
-; Reads a two-byte descriptor indexed through 7D00. Full field semantics remain
-; incomplete.
+; Packed descriptor at 7D00+2*ID: low five bits are X extent, next five Y,
+; upper six Z. Room loading can override these.
 DecodeObjectDimensions:
   LD (IX+$01),A
 ; This entry point is used by the routine at F941.
@@ -1327,8 +1327,8 @@ DecodeObjectDimensions_0:
 
 ; Initialise packed room state
 ;
-; Traverses records from 5B00 until a zero length; modifies runtime placement
-; data.
+; Converts initial mutable placements to explicit Z/X/Y bytes. Python
+; reconstruction matches all 3679 room-table bytes.
 InitialiseRoomState:
   LD A,$C9
   LD ($6D45),A
@@ -1808,22 +1808,22 @@ ReadTextKey_4:
 ; Code block (provisional classification)
 ;
 ; Used by the routine at 7084.
-  JP $731D
+  JP ParseConversation
 
 ; Code block (provisional classification)
 ;
 ; Used by the routine at E9EF.
-  JP $77EE
+  JP LookupReply
 
 ; Code block (provisional classification)
 ;
 ; Used by the routine at EA3C.
-  JP $7825
+  JP LookupDictionaryWord
 
 ; Code block (provisional classification)
 ;
 ; Used by the routine at GameLoop.
-  JP $7875
+  JP CheckProgressionConditions
 
 ; Unidentified data
   DEFB $C5,$20,$CD,$12,$D1,$43,$C2,$54
@@ -1832,14 +1832,17 @@ ReadTextKey_4:
   DEFB $F9,$20,$2C,$20,$B8,$36,$4D,$36
   DEFB $9D,$11,$96,$60,$00
 
-; Code block (provisional classification)
+; Tokenise and dispatch entered speech
 ;
-; Used by the routine at 72EC.
+; Uses the input at B9AD and word descriptors at 9581. Room-specific handlers
+; precede general keyword dispatch.
+ParseConversation:
   LD HL,$0000
   LD C,$03
   LD ($9634),HL
   LD B,$1B
   LD HL,$B9AC
+ParseConversation_0:
   INC HL
   LD A,(HL)
   EXX
@@ -1847,19 +1850,21 @@ ReadTextKey_4:
   LD BC,$0004
   CPIR
   EXX
-  JR NZ,$7339
+  JR NZ,ParseConversation_1
   LD (HL),C
-  DJNZ $732A
+ParseConversation_1:
+  DJNZ ParseConversation_0
   LD I,A
   LD IY,$9581
   LD HL,$B9AC
   LD A,C
   LD B,$00
+ParseConversation_2:
   INC HL
   BIT 7,(HL)
-  JR NZ,$7370
+  JR NZ,ParseConversation_4
   CP (HL)
-  JR Z,$7347
+  JR Z,ParseConversation_2
   INC IY
   INC B
   LD (IY+$00),L
@@ -1867,14 +1872,16 @@ ReadTextKey_4:
   LD (IY+$00),H
   INC IY
   LD (IY+$00),$01
+ParseConversation_3:
   INC HL
   BIT 7,(HL)
-  JR NZ,$7370
+  JR NZ,ParseConversation_4
   INC (IY+$00)
   CP (HL)
-  JR NZ,$7360
+  JR NZ,ParseConversation_3
   DEC (IY+$00)
-  JR $7347
+  JR ParseConversation_2
+ParseConversation_4:
   LD A,B
   AND A
   RET Z
@@ -1885,10 +1892,11 @@ ReadTextKey_4:
   LD B,(HL)
   LD DE,$0003
   LD A,$09
+ParseConversation_5:
   ADD HL,DE
   CP (HL)
   JR C,$73C6
-  DJNZ $7380
+  DJNZ ParseConversation_5
   LD HL,$77E4
   LD BC,$0002
   LD A,(CurrentRoomId)
@@ -1913,7 +1921,7 @@ ReadTextKey_4:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at 731D.
+; Used by the routine at ParseConversation.
   LD HL,$B9AD
   BIT 7,(HL)
   JR NZ,$7434
@@ -1924,14 +1932,14 @@ ReadTextKey_4:
   INC HL
   CP (HL)
   JR NZ,$73B9
-; This entry point is used by the routine at 731D.
+; This entry point is used by the routine at ParseConversation.
   CALL $73F6
   CALL NextRandomNibble
   CP $0F
   JP NC,$75CB
   CALL NextRandomNibble
   INC A
-; This entry point is used by the routines at 731D and 74C5.
+; This entry point is used by the routines at ParseConversation and 74C5.
   LD B,$06
 ; This entry point is used by the routine at 7434.
   LD C,A
@@ -1939,11 +1947,11 @@ ReadTextKey_4:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at 731D.
+; Used by the routine at ParseConversation.
   LD HL,$0CFB
   LD E,$01
   LD B,E
-  CALL $75E3
+  CALL MatchConversationKeywords
   RET Z
   LD A,$06
   LD HL,$821F
@@ -1976,7 +1984,7 @@ ReadTextKey_4:
   LD B,$07
   LD C,$01
   LD E,C
-  CALL $75E6
+  CALL MatchConversationKeywords_0
   LD A,$03
   LD ($7826),A
   RET Z
@@ -2005,17 +2013,17 @@ ReadTextKey_4:
   LD HL,$76A8
   LD C,$01
   LD E,C
-  CALL $75E6
+  CALL MatchConversationKeywords_0
   JR NZ,$7484
-  LD HL,$7630
+  LD HL,ConversationDispatchTables
   LD E,$03
   LD B,$08
-  CALL $75E3
+  CALL MatchConversationKeywords
   JR NZ,$7478
   LD HL,$7651
   LD E,$06
   LD B,$06
-  CALL $75E3
+  CALL MatchConversationKeywords
   JR NZ,$7469
   CALL $73F6
   JP $75CB
@@ -2027,7 +2035,7 @@ ReadTextKey_4:
   LD L,A
   PUSH HL
   LD E,$03
-  CALL $75E3
+  CALL MatchConversationKeywords
   JR Z,$7480
   POP DE
   LD A,(HL)
@@ -2042,7 +2050,7 @@ ReadTextKey_4:
   LD B,$07
   LD E,$03
   LD HL,$763C
-  CALL $75E3
+  CALL MatchConversationKeywords
   JR NZ,$7478
   CALL NextRandomNibble
   CP $0D
@@ -2116,46 +2124,53 @@ ReadTextKey_4:
   DEFB $30,$87,$E6,$07,$C6,$26,$C3,$D5
   DEFB $73
 
-; Code block (provisional classification)
+; Match encoded words against keyword IDs
 ;
-; Used by the routines at 73DA, 7434 and 7834.
+; Exact word length and content, ignoring bit 7. Python checks all 128 entries
+; and rejects each with an appended X.
+MatchConversationKeywords:
   LD C,(IY+$00)
 ; This entry point is used by the routines at 73F6 and 7434.
+MatchConversationKeywords_0:
   PUSH IY
   LD D,$00
   LD A,B
+MatchConversationKeywords_1:
   PUSH HL
   EX AF,AF'
+MatchConversationKeywords_2:
   LD A,(HL)
   EXX
   LD HL,$7A0D
-  CALL $7825
+  CALL LookupDictionaryWord
   LD D,(IY+$02)
   LD E,(IY+$01)
   LD A,(IY+$03)
   LD ($7538),DE
   LD ($753F),A
   LD B,A
+MatchConversationKeywords_3:
   LD A,(DE)
   XOR (HL)
   AND $7F
-  JR NZ,$761D
+  JR NZ,MatchConversationKeywords_4
   INC DE
   DEC B
   INC HL
   BIT 7,(HL)
-  JR Z,$7606
+  JR Z,MatchConversationKeywords_3
   LD A,B
   OR A
-  JR NZ,$761D
+  JR NZ,MatchConversationKeywords_4
   EXX
   INC HL
   POP BC
   INC A
-  JR $762D
+  JR MatchConversationKeywords_5
+MatchConversationKeywords_4:
   EXX
   ADD HL,DE
-  DJNZ $75ED
+  DJNZ MatchConversationKeywords_2
   POP HL
   EX AF,AF'
   LD B,A
@@ -2163,11 +2178,16 @@ ReadTextKey_4:
   INC IY
   INC IY
   DEC C
-  JR NZ,$75EB
+  JR NZ,MatchConversationKeywords_1
+MatchConversationKeywords_5:
   POP IY
   RET
 
-; Unidentified data
+; Conversation keyword and handler tables
+;
+; Includes overlapping three-byte keyword/handler tables and six-byte
+; conditional entries. See analysis/dialogue.json.
+ConversationDispatchTables:
   DEFB $02,$D2,$74,$18,$D2,$74,$12,$F8
   DEFB $74,$35,$E1,$74,$0B,$B4,$74,$2A
   DEFB $F8,$74,$61,$EC,$74,$3B,$E1,$74
@@ -2185,6 +2205,12 @@ ReadTextKey_4:
   DEFB $A7,$74,$1E,$E1,$74,$16,$E1,$74
   DEFB $65,$67,$68,$69,$01,$5D,$12,$45
   DEFB $20,$30,$04,$70,$0A,$15,$2A,$07
+
+; Static compressed conversation replies
+;
+; 57 streams ending before 77DB. Word tokens and spacing controls expand into
+; the nine-column speech buffer.
+CompressedReplies:
   DEFB $81,$08,$82,$63,$46,$82,$0E,$E2
   DEFB $62,$74,$82,$2D,$E2,$75,$01,$82
   DEFB $21,$E2,$45,$75,$01,$76,$E1,$07
@@ -2225,19 +2251,22 @@ ReadTextKey_4:
   DEFB $0C,$16,$03,$03,$89,$67,$E5,$F6
   DEFB $BC,$25,$66,$3E,$7E,$21
 
-; Code block (provisional classification)
+; Find an indexed compressed reply
 ;
-; Used by the routine at 72EF.
-  LD HL,$76B8
+; A selects a stream at 76B8; tokens with both high bits set terminate each
+; stream. All 57 addresses verified.
+LookupReply:
+  LD HL,CompressedReplies
   OR A
   RET Z
   LD B,A
+LookupReply_0:
   LD A,(HL)
   INC HL
   OR $3F
   INC A
-  JR NZ,$77F4
-  DJNZ $77F4
+  JR NZ,LookupReply_0
+  DJNZ LookupReply_0
   RET
 
 ; Unidentified data
@@ -2247,9 +2276,11 @@ ReadTextKey_4:
   DEFB $09,$84,$05,$FF,$00,$01,$02,$03
   DEFB $04,$05,$06,$1E,$1F,$20,$21
 
-; Code block (provisional classification)
+; Find a dictionary word by index
 ;
-; Used by the routines at 72F2 and 75E3.
+; Normal entry uses HL=7A0D and A=word ID; each word starts with bit 7 set. All
+; 128 addresses verified.
+LookupDictionaryWord:
   JR $782A
 
 ; Unidentified data
@@ -2257,7 +2288,7 @@ ReadTextKey_4:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at 7825.
+; Used by the routine at LookupDictionaryWord.
   LD B,A
   INC B
   INC HL
@@ -2268,7 +2299,7 @@ ReadTextKey_4:
 
 ; Code block (provisional classification)
 ;
-; Used by the routines at 731D and 786C.
+; Used by the routines at ParseConversation and 786C.
   LD DE,$0004
   ADD HL,DE
   LD A,(HL)
@@ -2276,7 +2307,7 @@ ReadTextKey_4:
   LD (HL),A
   LD B,$01
   LD E,B
-  CALL $75E3
+  CALL MatchConversationKeywords
   RET Z
   LD IX,$8220
   LD D,$00
@@ -2299,18 +2330,20 @@ ReadTextKey_4:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at 731D.
+; Used by the routine at ParseConversation.
   CALL $7834
   RET NZ
   LD C,$FF
   JP $73EC
 
-; Code block (provisional classification)
+; Check room-specific progression conditions
 ;
-; Used by the routine at 72F5.
+; Uses 18 room/condition pairs at 72F8. Condition 6 can set 9CDB to FF and copy
+; the ending text. Full playthrough not verified.
+CheckProgressionConditions:
   LD A,($9CDB)
   INC A
-  JR NZ,$788A
+  JR NZ,CheckProgressionConditions_0
   LD A,$00
   DEC A
   LD ($787C),A
@@ -2318,17 +2351,20 @@ ReadTextKey_4:
   LD A,$05
   LD ($82F8),A
   RET
+CheckProgressionConditions_0:
   LD A,(CurrentRoomId)
   LD B,A
   LD HL,$72F8
+CheckProgressionConditions_1:
   LD A,(HL)
   CP B
   INC HL
-  JR Z,$78A8
+  JR Z,CheckProgressionConditions_3
   INC HL
   OR A
-  JR NZ,$7891
+  JR NZ,CheckProgressionConditions_1
 ; This entry point is used by the routine at 792B.
+CheckProgressionConditions_2:
   XOR A
   LD ($94FE),A
   LD HL,$81DE
@@ -2336,8 +2372,9 @@ ReadTextKey_4:
   LD L,$FE
   SET 1,(HL)
   RET
+CheckProgressionConditions_3:
   BIT 7,(HL)
-  JR NZ,$789A
+  JR NZ,CheckProgressionConditions_2
   LD A,(HL)
   AND $0F
   ADD A,$32
@@ -2350,10 +2387,10 @@ ReadTextKey_4:
   RRCA
   RET Z
   CP $06
-  JR NZ,$78E1
+  JR NZ,CheckProgressionConditions_4
   LD C,$F6
-  CALL $78F9
-  JR C,$789A
+  CALL CheckProgressionConditions_5
+  JR C,CheckProgressionConditions_2
   LD HL,PollControls
   LD (HL),$C9
   LD HL,$7939
@@ -2364,45 +2401,52 @@ ReadTextKey_4:
   LD ($82F7),A
   DEC A
   LD ($9CDB),A
-  JR $789A
+  JR CheckProgressionConditions_2
+CheckProgressionConditions_4:
   PUSH HL
   LD HL,$792B
   PUSH HL
   DEC A
-  JR Z,$790D
+  JR Z,CheckProgressionConditions_7
   DEC A
-  JR Z,$7925
+  JR Z,CheckProgressionConditions_10
   LD BC,$03D5
   DEC A
-  JR Z,$78F9
+  JR Z,CheckProgressionConditions_5
   LD C,$F4
   DEC A
-  JR Z,$78F9
+  JR Z,CheckProgressionConditions_5
   LD C,$FD
+CheckProgressionConditions_5:
   LD A,C
   LD IX,$8160
   LD DE,$0020
+CheckProgressionConditions_6:
   CP (IX+$01)
   JP Z,$F7B7
   ADD IX,DE
-  DJNZ $7901
+  DJNZ CheckProgressionConditions_6
   SCF
   RET
+CheckProgressionConditions_7:
   LD HL,$8220
+CheckProgressionConditions_8:
   LD A,(HL)
   OR A
   RET Z
   BIT 3,A
   LD BC,$0010
-  JR Z,$7922
+  JR Z,CheckProgressionConditions_9
   LD C,$1F
   INC L
   LD A,(HL)
   DEC A
   CP $A3
   RET C
+CheckProgressionConditions_9:
   ADD HL,BC
-  JR $7910
+  JR CheckProgressionConditions_8
+CheckProgressionConditions_10:
   LD A,($94FF)
   CP $01
   RET
@@ -2415,7 +2459,7 @@ ReadTextKey_4:
   LD A,$08
   ADD A,(HL)
   LD (HL),A
-  JP $789A
+  JP CheckProgressionConditions_2
 
 ; Unidentified data
   DEFB $03,$13,$0F,$04,$1C,$03,$0C,$17
@@ -2444,165 +2488,172 @@ ReadTextKey_4:
   DEFB $60,$A7,$09,$D6,$D9,$BF,$89,$0F
   DEFB $D0,$D4,$92,$A7,$22,$28,$08,$E6
   DEFB $D8,$5E,$D9,$11,$E8,$D9,$EE,$87
-  DEFB $0F,$31,$D9,$A9,$D9,$84,$11,$07
-  DEFB $84,$86,$04,$11,$84,$05,$12,$18
-  DEFB $17,$84,$0F,$0F,$84,$0F,$12,$11
-  DEFB $08,$84,$11,$1C,$84,$15,$08,$8B
-  DEFB $04,$19,$08,$11,$22,$17,$8A,$12
-  DEFB $12,$07,$84,$17,$8F,$08,$17,$85
-  DEFB $08,$91,$04,$10,$08,$85,$08,$09
-  DEFB $12,$15,$08,$85,$08,$0F,$0C,$08
-  DEFB $19,$08,$85,$08,$17,$85,$0C,$0A
-  DEFB $90,$1C,$85,$03,$85,$12,$10,$05
-  DEFB $85,$1C,$85,$1C,$08,$8B,$0C,$10
-  DEFB $86,$04,$11,$22,$17,$85,$12,$16
-  DEFB $16,$89,$0C,$11,$07,$86,$12,$10
-  DEFB $08,$86,$12,$12,$0F,$86,$15,$04
-  DEFB $1D,$1C,$87,$04,$1C,$97,$0B,$08
-  DEFB $10,$87,$12,$87,$12,$06,$17,$12
-  DEFB $15,$87,$12,$11,$22,$17,$87,$12
-  DEFB $12,$15,$87,$15,$18,$11,$0E,$92
-  DEFB $13,$08,$11,$90,$18,$16,$17,$88
-  DEFB $19,$08,$15,$1C,$88,$1B,$13,$08
-  DEFB $06,$17,$8B,$04,$17,$08,$8C,$16
-  DEFB $89,$12,$15,$89,$12,$15,$08,$0C
-  DEFB $0A,$11,$08,$15,$89,$15,$08,$11
-  DEFB $06,$0B,$89,$15,$0C,$08,$11,$07
-  DEFB $8A,$0C,$19,$08,$8A,$12,$96,$08
-  DEFB $06,$12,$11,$07,$8A,$15,$08,$04
-  DEFB $17,$8A,$18,$11,$85,$04,$0A,$8B
-  DEFB $08,$0F,$0F,$12,$8B,$08,$0F,$13
-  DEFB $8B,$12,$10,$08,$8B,$12,$1A,$8C
-  DEFB $8C,$22,$10,$8B,$0C,$89,$12,$0F
-  DEFB $0F,$12,$1A,$8D,$12,$05,$96,$0B
-  DEFB $0C,$09,$15,$04,$8F,$0C,$0E,$08
-  DEFB $8E,$0C,$0F,$0F,$8E,$11,$12,$1A
-  DEFB $8F,$04,$17,$08,$15,$8F,$08,$04
-  DEFB $19,$08,$97,$0B,$0C,$11,$0E,$9C
-  DEFB $12,$18,$90,$08,$17,$90,$18,$06
-  DEFB $0B,$91,$0C,$06,$08,$92,$1E,$0E
-  DEFB $1E,$92,$09,$8A,$0C,$15,$0F,$92
-  DEFB $15,$93,$04,$15,$17,$8C,$22,$0F
-  DEFB $0F,$97,$0B,$0C,$16,$8C,$17,$22
-  DEFB $16,$93,$15,$04,$1C,$0C,$11,$0A
-  DEFB $95,$08,$04,$0F,$0F,$1C,$96,$04
-  DEFB $1C,$96,$08,$08,$96,$0B,$04,$1A
-  DEFB $96,$0C,$0F,$0F,$1C,$96,$12,$15
-  DEFB $15,$1C,$93,$04,$16,$16,$1A,$12
-  DEFB $15,$07,$90,$08,$97,$04,$0F,$0E
-  DEFB $0C,$11,$0A,$97,$08,$0F,$0F,$97
-  DEFB $0B,$04,$17,$97,$0B,$08,$97,$12
-  DEFB $97,$15,$1C,$97,$1C,$13,$08,$9A
-  DEFB $04,$1C,$9A,$04,$16,$9A,$08,$90
-  DEFB $12,$11,$08,$1C,$9A,$0B,$04,$17
-  DEFB $8C,$10,$04,$0A,$0C,$11,$08,$9A
-  DEFB $0B,$08,$15,$08,$9A,$0B,$0C,$06
-  DEFB $0B,$9A,$0B,$12,$8B,$08,$15,$08
-  DEFB $9A,$0C,$0F,$0F,$9A,$12,$15,$15
-  DEFB $1C,$9C,$12,$18,$11,$0A,$85,$08
-  DEFB $1C,$12,$11,$07,$8A,$12,$07,$92
-  DEFB $11,$8B,$08,$15,$08,$88,$0F,$0C
-  DEFB $10,$0C,$11,$04,$17,$08,$85,$0F
-  DEFB $08,$16,$16,$8C,$17,$91,$08,$08
-  DEFB $07,$95,$08,$16,$17,$90,$04,$15
-  DEFB $15,$0C,$08,$07,$96,$10,$04,$15
-  DEFB $17,$8A,$18,$1C,$84,$0B,$96,$1A
-  DEFB $08,$08,$17,$9A,$0B,$0C,$16,$0E
-  DEFB $1C,$87,$12,$0C,$11,$0A,$93,$18
-  DEFB $1D,$1D,$0F,$08,$95,$0C,$0A,$0B
-  DEFB $17,$FF,$0C,$0A,$0B,$17,$FF,$81
-  DEFB $27,$00,$00,$03,$C0,$07,$E0,$0F
-  DEFB $20,$0A,$E0,$09,$40,$15,$C0,$14
-  DEFB $90,$2C,$30,$2C,$78,$5B,$F8,$77
-  DEFB $C0,$6D,$D0,$41,$30,$19,$F0,$19
-  DEFB $C8,$11,$0A,$12,$05,$12,$05,$12
-  DEFB $04,$12,$1C,$1A,$6C,$0B,$E8,$13
-  DEFB $E8,$01,$E8,$01,$E8,$00,$E8,$00
-  DEFB $E0,$00,$E0,$00,$E0,$00,$E0,$00
-  DEFB $60,$00,$E0,$00,$E0,$01,$A0,$03
-  DEFB $20,$03,$60,$01,$E0,$00,$20,$3F
-  DEFB $FC,$DF,$FB,$EF,$F7,$F7,$F4,$57
-  DEFB $F7,$97,$FA,$AB,$F3,$2B,$E9,$35
-  DEFB $EC,$35,$DE,$DA,$DF,$EE,$E3,$B6
-  DEFB $EB,$82,$EC,$99,$EF,$9B,$93,$AB
-  DEFB $50,$4B,$A0,$4B,$A0,$4B,$20,$4B
-  DEFB $B8,$5B,$B6,$D7,$D7,$CB,$D7,$B7
-  DEFB $D7,$BF,$D7,$7F,$D7,$7F,$E7,$7F
-  DEFB $F7,$7F,$F7,$7F,$F7,$FF,$F6,$7F
-  DEFB $F7,$7F,$F7,$BF,$F5,$DF,$F4,$DF
-  DEFB $F6,$BF,$F7,$7F,$F4,$81,$27,$00
-  DEFB $00,$03,$C0,$05,$E0,$0D,$20,$0A
-  DEFB $E0,$09,$40,$1D,$C0,$14,$90,$3C
-  DEFB $30,$6A,$78,$DB,$F8,$F7,$C0,$0D
-  DEFB $D0,$01,$30,$19,$F0,$19,$C8,$11
-  DEFB $0A,$12,$05,$12,$05,$12,$04,$12
-  DEFB $1C,$1A,$6C,$0B,$E8,$13,$E8,$01
-  DEFB $E8,$01,$E0,$00,$E0,$00,$E0,$00
-  DEFB $60,$00,$60,$00,$C0,$00,$E0,$00
-  DEFB $E0,$00,$E0,$01,$60,$01,$A0,$01
-  DEFB $20,$01,$E0,$00,$60,$3F,$FC,$DF
-  DEFB $FB,$AF,$F7,$B7,$F4,$57,$F7,$97
-  DEFB $FA,$BB,$F3,$2B,$E9,$3D,$EC,$56
-  DEFB $DE,$DB,$DF,$EF,$E3,$B0,$EB,$87
-  DEFB $EC,$9B,$EF,$9B,$93,$AB,$50,$4B
-  DEFB $A0,$4B,$A0,$4B,$20,$4B,$B8,$5B
-  DEFB $B6,$D7,$D7,$CB,$D7,$B7,$D7,$BF
-  DEFB $E7,$7F,$F7,$7F,$F7,$FF,$F6,$FF
-  DEFB $F6,$7F,$F3,$7F,$F7,$7F,$F7,$7F
-  DEFB $F7,$BF,$F6,$BF,$F5,$BF,$F4,$BF
-  DEFB $F7,$7F,$F6,$81,$27,$00,$00,$03
-  DEFB $C0,$05,$E0,$0B,$20,$16,$E0,$1D
-  DEFB $40,$29,$C0,$34,$90,$54,$30,$5A
-  DEFB $78,$7B,$F8,$67,$C0,$0D,$D0,$01
-  DEFB $30,$19,$F0,$19,$C8,$12,$0C,$12
-  DEFB $04,$0A,$06,$0A,$06,$0A,$1C,$0C
-  DEFB $7C,$05,$DC,$0B,$D8,$03,$D8,$01
-  DEFB $D8,$01,$D0,$01,$D0,$00,$D0,$00
-  DEFB $D0,$01,$E0,$01,$C0,$01,$C0,$00
-  DEFB $C0,$01,$40,$01,$40,$01,$C0,$01
-  DEFB $C0,$00,$40,$3F,$FC,$DF,$FB,$AF
-  DEFB $F7,$D7,$F4,$6B,$F7,$BB,$FA,$95
-  DEFB $F3,$2D,$E9,$2A,$EC,$5A,$DE,$DE
-  DEFB $DF,$E6,$E3,$B1,$EB,$87,$EC,$9B
-  DEFB $EF,$9B,$D3,$4B,$B0,$4B,$A0,$57
-  DEFB $60,$57,$60,$57,$B8,$37,$BE,$AF
-  DEFB $BB,$D7,$DB,$CF,$DB,$BF,$DB,$BF
-  DEFB $EB,$BF,$EB,$7F,$EB,$7F,$EB,$BF
-  DEFB $F7,$BF,$FB,$BF,$FB,$7F,$FB,$BF
-  DEFB $FA,$BF,$FA,$BF,$FB,$BF,$FB,$7F
-  DEFB $FA,$41,$27,$F8,$B7,$00,$00,$03
-  DEFB $C0,$05,$E0,$0F,$20,$0A,$E0,$11
-  DEFB $40,$1D,$C0,$2C,$90,$34,$30,$2A
-  DEFB $78,$33,$F8,$77,$C0,$6D,$D0,$01
-  DEFB $30,$1B,$F8,$1B,$C8,$12,$08,$0A
-  DEFB $04,$0A,$04,$04,$04,$04,$1C,$06
-  DEFB $7C,$02,$DC,$04,$D8,$03,$D8,$03
-  DEFB $D8,$03,$D0,$01,$D0,$01,$D0,$01
-  DEFB $B0,$03,$B0,$03,$A0,$03,$A0,$01
-  DEFB $80,$00,$80,$00,$80,$01,$A0,$01
-  DEFB $A0,$00,$80,$42,$10,$63,$5C,$21
-  DEFB $10,$82,$94,$00,$00,$00,$00,$00
-  DEFB $00,$42,$10,$00,$00,$A5,$65,$E0
-  DEFB $38,$A0,$38,$A0,$38,$86,$3D,$86
-  DEFB $3D,$02,$35,$42,$48,$E3,$50,$A2
-  DEFB $30,$A1,$59,$A1,$38,$62,$78,$82
-  DEFB $58,$21,$00,$43,$29,$43,$29,$A5
-  DEFB $38,$65,$41,$64,$30,$85,$28,$24
-  DEFB $61,$84,$28,$A3,$28,$A3,$28,$A3
-  DEFB $28,$83,$28,$64,$28,$85,$28,$85
-  DEFB $28,$62,$78,$E5,$60,$A5,$50,$63
-  DEFB $40,$A3,$38,$40,$39,$40,$39,$86
-  DEFB $58,$82,$0C,$A1,$38,$A5,$3C,$82
-  DEFB $58,$63,$8C,$63,$58,$62,$58,$42
-  DEFB $48,$E3,$50,$A2,$30,$63,$84,$A4
-  DEFB $28,$63,$5C,$24,$90,$00,$00,$00
+  DEFB $0F,$31,$D9,$A9,$D9
+
+; Encoded conversation dictionary
+;
+; 128 indexed entries, ending at the FF marker at 7C1A. First character of each
+; word has bit 7 set.
+ConversationDictionary:
+  DEFB $84,$11,$07,$84,$86,$04,$11,$84
+  DEFB $05,$12,$18,$17,$84,$0F,$0F,$84
+  DEFB $0F,$12,$11,$08,$84,$11,$1C,$84
+  DEFB $15,$08,$8B,$04,$19,$08,$11,$22
+  DEFB $17,$8A,$12,$12,$07,$84,$17,$8F
+  DEFB $08,$17,$85,$08,$91,$04,$10,$08
+  DEFB $85,$08,$09,$12,$15,$08,$85,$08
+  DEFB $0F,$0C,$08,$19,$08,$85,$08,$17
+  DEFB $85,$0C,$0A,$90,$1C,$85,$03,$85
+  DEFB $12,$10,$05,$85,$1C,$85,$1C,$08
+  DEFB $8B,$0C,$10,$86,$04,$11,$22,$17
+  DEFB $85,$12,$16,$16,$89,$0C,$11,$07
+  DEFB $86,$12,$10,$08,$86,$12,$12,$0F
+  DEFB $86,$15,$04,$1D,$1C,$87,$04,$1C
+  DEFB $97,$0B,$08,$10,$87,$12,$87,$12
+  DEFB $06,$17,$12,$15,$87,$12,$11,$22
+  DEFB $17,$87,$12,$12,$15,$87,$15,$18
+  DEFB $11,$0E,$92,$13,$08,$11,$90,$18
+  DEFB $16,$17,$88,$19,$08,$15,$1C,$88
+  DEFB $1B,$13,$08,$06,$17,$8B,$04,$17
+  DEFB $08,$8C,$16,$89,$12,$15,$89,$12
+  DEFB $15,$08,$0C,$0A,$11,$08,$15,$89
+  DEFB $15,$08,$11,$06,$0B,$89,$15,$0C
+  DEFB $08,$11,$07,$8A,$0C,$19,$08,$8A
+  DEFB $12,$96,$08,$06,$12,$11,$07,$8A
+  DEFB $15,$08,$04,$17,$8A,$18,$11,$85
+  DEFB $04,$0A,$8B,$08,$0F,$0F,$12,$8B
+  DEFB $08,$0F,$13,$8B,$12,$10,$08,$8B
+  DEFB $12,$1A,$8C,$8C,$22,$10,$8B,$0C
+  DEFB $89,$12,$0F,$0F,$12,$1A,$8D,$12
+  DEFB $05,$96,$0B,$0C,$09,$15,$04,$8F
+  DEFB $0C,$0E,$08,$8E,$0C,$0F,$0F,$8E
+  DEFB $11,$12,$1A,$8F,$04,$17,$08,$15
+  DEFB $8F,$08,$04,$19,$08,$97,$0B,$0C
+  DEFB $11,$0E,$9C,$12,$18,$90,$08,$17
+  DEFB $90,$18,$06,$0B,$91,$0C,$06,$08
+  DEFB $92,$1E,$0E,$1E,$92,$09,$8A,$0C
+  DEFB $15,$0F,$92,$15,$93,$04,$15,$17
+  DEFB $8C,$22,$0F,$0F,$97,$0B,$0C,$16
+  DEFB $8C,$17,$22,$16,$93,$15,$04,$1C
+  DEFB $0C,$11,$0A,$95,$08,$04,$0F,$0F
+  DEFB $1C,$96,$04,$1C,$96,$08,$08,$96
+  DEFB $0B,$04,$1A,$96,$0C,$0F,$0F,$1C
+  DEFB $96,$12,$15,$15,$1C,$93,$04,$16
+  DEFB $16,$1A,$12,$15,$07,$90,$08,$97
+  DEFB $04,$0F,$0E,$0C,$11,$0A,$97,$08
+  DEFB $0F,$0F,$97,$0B,$04,$17,$97,$0B
+  DEFB $08,$97,$12,$97,$15,$1C,$97,$1C
+  DEFB $13,$08,$9A,$04,$1C,$9A,$04,$16
+  DEFB $9A,$08,$90,$12,$11,$08,$1C,$9A
+  DEFB $0B,$04,$17,$8C,$10,$04,$0A,$0C
+  DEFB $11,$08,$9A,$0B,$08,$15,$08,$9A
+  DEFB $0B,$0C,$06,$0B,$9A,$0B,$12,$8B
+  DEFB $08,$15,$08,$9A,$0C,$0F,$0F,$9A
+  DEFB $12,$15,$15,$1C,$9C,$12,$18,$11
+  DEFB $0A,$85,$08,$1C,$12,$11,$07,$8A
+  DEFB $12,$07,$92,$11,$8B,$08,$15,$08
+  DEFB $88,$0F,$0C,$10,$0C,$11,$04,$17
+  DEFB $08,$85,$0F,$08,$16,$16,$8C,$17
+  DEFB $91,$08,$08,$07,$95,$08,$16,$17
+  DEFB $90,$04,$15,$15,$0C,$08,$07,$96
+  DEFB $10,$04,$15,$17,$8A,$18,$1C,$84
+  DEFB $0B,$96,$1A,$08,$08,$17,$9A,$0B
+  DEFB $0C,$16,$0E,$1C,$87,$12,$0C,$11
+  DEFB $0A,$93,$18,$1D,$1D,$0F,$08,$95
+  DEFB $0C,$0A,$0B,$17,$FF,$0C,$0A,$0B
+  DEFB $17,$FF,$81,$27,$00,$00,$03,$C0
+  DEFB $07,$E0,$0F,$20,$0A,$E0,$09,$40
+  DEFB $15,$C0,$14,$90,$2C,$30,$2C,$78
+  DEFB $5B,$F8,$77,$C0,$6D,$D0,$41,$30
+  DEFB $19,$F0,$19,$C8,$11,$0A,$12,$05
+  DEFB $12,$05,$12,$04,$12,$1C,$1A,$6C
+  DEFB $0B,$E8,$13,$E8,$01,$E8,$01,$E8
+  DEFB $00,$E8,$00,$E0,$00,$E0,$00,$E0
+  DEFB $00,$E0,$00,$60,$00,$E0,$00,$E0
+  DEFB $01,$A0,$03,$20,$03,$60,$01,$E0
+  DEFB $00,$20,$3F,$FC,$DF,$FB,$EF,$F7
+  DEFB $F7,$F4,$57,$F7,$97,$FA,$AB,$F3
+  DEFB $2B,$E9,$35,$EC,$35,$DE,$DA,$DF
+  DEFB $EE,$E3,$B6,$EB,$82,$EC,$99,$EF
+  DEFB $9B,$93,$AB,$50,$4B,$A0,$4B,$A0
+  DEFB $4B,$20,$4B,$B8,$5B,$B6,$D7,$D7
+  DEFB $CB,$D7,$B7,$D7,$BF,$D7,$7F,$D7
+  DEFB $7F,$E7,$7F,$F7,$7F,$F7,$7F,$F7
+  DEFB $FF,$F6,$7F,$F7,$7F,$F7,$BF,$F5
+  DEFB $DF,$F4,$DF,$F6,$BF,$F7,$7F,$F4
+  DEFB $81,$27,$00,$00,$03,$C0,$05,$E0
+  DEFB $0D,$20,$0A,$E0,$09,$40,$1D,$C0
+  DEFB $14,$90,$3C,$30,$6A,$78,$DB,$F8
+  DEFB $F7,$C0,$0D,$D0,$01,$30,$19,$F0
+  DEFB $19,$C8,$11,$0A,$12,$05,$12,$05
+  DEFB $12,$04,$12,$1C,$1A,$6C,$0B,$E8
+  DEFB $13,$E8,$01,$E8,$01,$E0,$00,$E0
+  DEFB $00,$E0,$00,$60,$00,$60,$00,$C0
+  DEFB $00,$E0,$00,$E0,$00,$E0,$01,$60
+  DEFB $01,$A0,$01,$20,$01,$E0,$00,$60
+  DEFB $3F,$FC,$DF,$FB,$AF,$F7,$B7,$F4
+  DEFB $57,$F7,$97,$FA,$BB,$F3,$2B,$E9
+  DEFB $3D,$EC,$56,$DE,$DB,$DF,$EF,$E3
+  DEFB $B0,$EB,$87,$EC,$9B,$EF,$9B,$93
+  DEFB $AB,$50,$4B,$A0,$4B,$A0,$4B,$20
+  DEFB $4B,$B8,$5B,$B6,$D7,$D7,$CB,$D7
+  DEFB $B7,$D7,$BF,$E7,$7F,$F7,$7F,$F7
+  DEFB $FF,$F6,$FF,$F6,$7F,$F3,$7F,$F7
+  DEFB $7F,$F7,$7F,$F7,$BF,$F6,$BF,$F5
+  DEFB $BF,$F4,$BF,$F7,$7F,$F6,$81,$27
+  DEFB $00,$00,$03,$C0,$05,$E0,$0B,$20
+  DEFB $16,$E0,$1D,$40,$29,$C0,$34,$90
+  DEFB $54,$30,$5A,$78,$7B,$F8,$67,$C0
+  DEFB $0D,$D0,$01,$30,$19,$F0,$19,$C8
+  DEFB $12,$0C,$12,$04,$0A,$06,$0A,$06
+  DEFB $0A,$1C,$0C,$7C,$05,$DC,$0B,$D8
+  DEFB $03,$D8,$01,$D8,$01,$D0,$01,$D0
+  DEFB $00,$D0,$00,$D0,$01,$E0,$01,$C0
+  DEFB $01,$C0,$00,$C0,$01,$40,$01,$40
+  DEFB $01,$C0,$01,$C0,$00,$40,$3F,$FC
+  DEFB $DF,$FB,$AF,$F7,$D7,$F4,$6B,$F7
+  DEFB $BB,$FA,$95,$F3,$2D,$E9,$2A,$EC
+  DEFB $5A,$DE,$DE,$DF,$E6,$E3,$B1,$EB
+  DEFB $87,$EC,$9B,$EF,$9B,$D3,$4B,$B0
+  DEFB $4B,$A0,$57,$60,$57,$60,$57,$B8
+  DEFB $37,$BE,$AF,$BB,$D7,$DB,$CF,$DB
+  DEFB $BF,$DB,$BF,$EB,$BF,$EB,$7F,$EB
+  DEFB $7F,$EB,$BF,$F7,$BF,$FB,$BF,$FB
+  DEFB $7F,$FB,$BF,$FA,$BF,$FA,$BF,$FB
+  DEFB $BF,$FB,$7F,$FA,$41,$27,$F8,$B7
+  DEFB $00,$00,$03,$C0,$05,$E0,$0F,$20
+  DEFB $0A,$E0,$11,$40,$1D,$C0,$2C,$90
+  DEFB $34,$30,$2A,$78,$33,$F8,$77,$C0
+  DEFB $6D,$D0,$01,$30,$1B,$F8,$1B,$C8
+  DEFB $12,$08,$0A,$04,$0A,$04,$04,$04
+  DEFB $04,$1C,$06,$7C,$02,$DC,$04,$D8
+  DEFB $03,$D8,$03,$D8,$03,$D0,$01,$D0
+  DEFB $01,$D0,$01,$B0,$03,$B0,$03,$A0
+  DEFB $03,$A0,$01,$80,$00,$80,$00,$80
+  DEFB $01,$A0,$01,$A0,$00,$80,$42,$10
+  DEFB $63,$5C,$21,$10,$82,$94,$00,$00
+  DEFB $00,$00,$00,$00,$42,$10,$00,$00
+  DEFB $A5,$65,$E0,$38,$A0,$38,$A0,$38
+  DEFB $86,$3D,$86,$3D,$02,$35,$42,$48
+  DEFB $E3,$50,$A2,$30,$A1,$59,$A1,$38
+  DEFB $62,$78,$82,$58,$21,$00,$43,$29
+  DEFB $43,$29,$A5,$38,$65,$41,$64,$30
+  DEFB $85,$28,$24,$61,$84,$28,$A3,$28
+  DEFB $A3,$28,$A3,$28,$83,$28,$64,$28
+  DEFB $85,$28,$85,$28,$62,$78,$E5,$60
+  DEFB $A5,$50,$63,$40,$A3,$38,$40,$39
+  DEFB $40,$39,$86,$58,$82,$0C,$A1,$38
+  DEFB $A5,$3C,$82,$58,$63,$8C,$63,$58
+  DEFB $62,$58,$42,$48,$E3,$50,$A2,$30
+  DEFB $63,$84,$A4,$28,$63,$5C,$24,$90
   DEFB $00,$00,$00,$00,$00,$00,$00,$00
   DEFB $00,$00,$00,$00,$00,$00,$00,$00
-  DEFB $00,$00,$00,$A0,$28,$84,$2C,$63
-  DEFB $28,$43,$30,$43,$30,$21,$08,$61
-  DEFB $10,$21,$10,$41,$08,$83,$38,$82
-  DEFB $94,$82,$49,$E0,$51,$28,$88,$C5
-  DEFB $59,$42,$30,$42,$30,$00,$00
+  DEFB $00,$00,$00,$00,$00,$00,$A0,$28
+  DEFB $84,$2C,$63,$28,$43,$30,$43,$30
+  DEFB $21,$08,$61,$10,$21,$10,$41,$08
+  DEFB $83,$38,$82,$94,$82,$49,$E0,$51
+  DEFB $28,$88,$C5,$59,$42,$30,$42,$30
+  DEFB $00,$00
 
 ; Packed room-layout templates
 ;
@@ -5243,8 +5294,8 @@ RoomTransitionRemaps:
 
 ; Graphics address lookup window
 ;
-; F07B indexes this window by twice an 8-bit ID. Sprite formats and valid
-; runtime entries remain incomplete.
+; F07B indexes by twice an 8-bit ID. 208 entry-image slots decode in four
+; formats; 48 are rejected. Runtime graphics may change.
 GraphicsPointerWindow:
   DEFB $FA,$9C,$A0,$A4,$7C,$A9,$88,$A9
   DEFB $94,$A9,$A0,$A9,$AC,$A9,$B8,$A9
@@ -7703,8 +7754,8 @@ TitleAndOptions_2:
 
 ; Encoded title text
 ;
-; Nine-byte lines; 03=space and 04..1D=A..Z. Dialogue elsewhere has not yet
-; been decoded.
+; Nine-byte lines; 03=space and 04..1D=A..Z. The separate conversation
+; dictionary and reply bank are exported in dialogue.json.
 IntroText:
   DEFB $0C,$10,$04,$0A,$0C,$11,$08,$03
   DEFB $03,$13,$15,$08,$16,$08,$11,$17
@@ -8351,8 +8402,8 @@ LookupGraphicsAddress:
 
 ; Redraw changed screen regions
 ;
-; Walks records from 8100 and consumes their dirty flag. Rendering helpers and
-; masks still need decoding.
+; Walks records from 8100 and consumes their dirty flag. Sprite masks are
+; decoded; full-scene occlusion remains unfinished.
 RedrawChangedObjects:
   LD HL,$8100
 RedrawChangedObjects_0:
@@ -8640,7 +8691,7 @@ RedrawChangedObjects_21:
   DEC HL
   LD (HL),E
   LD BC,$F245
-  CALL $F29B
+  CALL DrawSpriteToBuffer
   LD E,$01
   CALL $F25F
 RedrawChangedObjects_22:
@@ -8720,7 +8771,13 @@ RedrawChangedObjects_24:
   SCF
   RRA
   LD I,A
-; This entry point is used by the routine at RedrawChangedObjects.
+
+; Decode and composite a sprite into the redraw buffer
+;
+; Four header formats, shared masks and composite strips. 1248 aligned draws
+; match Python across all 208 entry-image sprites, three backgrounds and
+; horizontal reflection.
+DrawSpriteToBuffer:
   LD ($F524),SP
   PUSH BC
   LD A,(HL)
@@ -8729,11 +8786,13 @@ RedrawChangedObjects_24:
   LD DE,$F23D
   LD A,(DE)
   CP $F8
-  JR Z,$F2B1
+  JR Z,DrawSpriteToBuffer_0
   CP (HL)
-  JR NC,$F2B4
+  JR NC,DrawSpriteToBuffer_1
+DrawSpriteToBuffer_0:
   LD A,(HL)
   AND $F8
+DrawSpriteToBuffer_1:
   LD B,A
   LD A,(DE)
   SUB B
@@ -8745,12 +8804,14 @@ RedrawChangedObjects_24:
   LD C,A
   INC DE
   LD A,(DE)
-  JR C,$F2CA
+  JR C,DrawSpriteToBuffer_3
   OR A
-  JR Z,$F2C9
+  JR Z,DrawSpriteToBuffer_2
   CP C
-  JR C,$F2CA
+  JR C,DrawSpriteToBuffer_3
+DrawSpriteToBuffer_2:
   LD A,C
+DrawSpriteToBuffer_3:
   SUB B
   AND $F8
   LD C,A
@@ -8767,8 +8828,9 @@ RedrawChangedObjects_24:
   INC E
   LD A,(DE)
   CP (HL)
-  JR NC,$F2DF
+  JR NC,DrawSpriteToBuffer_4
   LD A,(HL)
+DrawSpriteToBuffer_4:
   LD B,A
   INC HL
   LD C,(HL)
@@ -8777,8 +8839,9 @@ RedrawChangedObjects_24:
   INC L
   ADD A,(HL)
   CP C
-  JR C,$F2EA
+  JR C,DrawSpriteToBuffer_5
   LD A,C
+DrawSpriteToBuffer_5:
   LD D,A
   LD A,C
   SUB D
@@ -8793,8 +8856,9 @@ RedrawChangedObjects_24:
   SRL B
   SRL B
   XOR A
+DrawSpriteToBuffer_6:
   ADD A,E
-  DJNZ $F2FE
+  DJNZ DrawSpriteToBuffer_6
   LD E,A
   LD A,IXh
   RRCA
@@ -8825,25 +8889,28 @@ RedrawChangedObjects_24:
   RRCA
   LD E,A
   LD A,C
-  JR NC,$F330
+  JR NC,DrawSpriteToBuffer_7
   LD A,(HL)
   SUB $08
   SUB D
   LD D,A
   XOR A
   SUB C
+DrawSpriteToBuffer_7:
   RR E
   LD IYh,$00
   LD E,A
   LD A,(HL)
-  JR NC,$F33B
+  JR NC,DrawSpriteToBuffer_8
   NEG
+DrawSpriteToBuffer_8:
   SUB E
   SRA A
   SRA A
   SRA A
-  JP P,$F347
+  JP P,DrawSpriteToBuffer_9
   DEC IYh
+DrawSpriteToBuffer_9:
   LD IYl,A
   LD A,D
   RRCA
@@ -8879,9 +8946,9 @@ RedrawChangedObjects_24:
   LD DE,$F523
   LD ($F5E4),DE
   DEC A
-  JP Z,$F3E5
+  JP Z,DrawSpriteToBuffer_18
   DEC A
-  JP Z,$F3F1
+  JP Z,DrawSpriteToBuffer_19
   CALL $F527
   ADD HL,DE
   LD E,IXl
@@ -8893,11 +8960,12 @@ RedrawChangedObjects_24:
   EXX
   DEC C
   EXX
-  JR C,$F3B6
-  JR Z,$F3A9
+  JR C,DrawSpriteToBuffer_13
+  JR Z,DrawSpriteToBuffer_11
   INC HL
   LD SP,HL
   EX DE,HL
+DrawSpriteToBuffer_10:
   POP DE
   LD (HL),E
   INC L
@@ -8906,19 +8974,22 @@ RedrawChangedObjects_24:
   LD A,C
   ADD A,L
   LD L,A
-  DJNZ $F39D
-  JR $F3D2
+  DJNZ DrawSpriteToBuffer_10
+  JR DrawSpriteToBuffer_15
+DrawSpriteToBuffer_11:
   LD SP,HL
   EX DE,HL
   LD D,$00
   LD E,C
   INC E
+DrawSpriteToBuffer_12:
   POP AF
   LD (HL),A
   ADD HL,DE
-  DJNZ $F3AF
-  JR $F3D2
-  JR Z,$F3D5
+  DJNZ DrawSpriteToBuffer_12
+  JR DrawSpriteToBuffer_15
+DrawSpriteToBuffer_13:
+  JR Z,DrawSpriteToBuffer_16
   PUSH BC
   EXX
   POP BC
@@ -8928,6 +8999,7 @@ RedrawChangedObjects_24:
   LD D,$80
   EXX
   XOR A
+DrawSpriteToBuffer_14:
   EXX
   ADD A,L
   LD L,A
@@ -8942,11 +9014,14 @@ RedrawChangedObjects_24:
   INC L
   EXX
   LD A,C
-  DJNZ $F3C2
+  DJNZ DrawSpriteToBuffer_14
+DrawSpriteToBuffer_15:
   JP $F523
+DrawSpriteToBuffer_16:
   LD SP,HL
   EX DE,HL
   LD D,$80
+DrawSpriteToBuffer_17:
   POP AF
   LD E,A
   LD A,(DE)
@@ -8955,8 +9030,9 @@ RedrawChangedObjects_24:
   LD A,C
   ADD A,L
   LD L,A
-  DJNZ $F3D9
-  JR $F3D2
+  DJNZ DrawSpriteToBuffer_17
+  JR DrawSpriteToBuffer_15
+DrawSpriteToBuffer_18:
   INC HL
   LD E,(HL)
   INC HL
@@ -8967,18 +9043,22 @@ RedrawChangedObjects_24:
   LD L,A
   EX (SP),HL
   INC HL
-  JR $F3FF
+  JR DrawSpriteToBuffer_22
+DrawSpriteToBuffer_19:
   LD A,($F556)
   INC HL
   LD E,(HL)
   LD D,$00
   INC HL
   PUSH HL
+DrawSpriteToBuffer_20:
   ADD HL,DE
   DEC A
-  JR NZ,$F3FA
+  JR NZ,DrawSpriteToBuffer_20
 ; This entry point is used by the routine at F4C2.
+DrawSpriteToBuffer_21:
   EX (SP),HL
+DrawSpriteToBuffer_22:
   CALL $F529
   JP M,$F510
   ADD HL,DE
@@ -8996,11 +9076,12 @@ RedrawChangedObjects_24:
   LD B,C
   LD A,I
   RRA
-  JR C,$F424
+  JR C,DrawSpriteToBuffer_23
   POP HL
   LD SP,IY
   EXX
   JP $F567
+DrawSpriteToBuffer_23:
   EXX
   EX (SP),HL
   EXX
@@ -9015,7 +9096,7 @@ RedrawChangedObjects_24:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at F27C.
+; Used by the routine at DrawSpriteToBuffer.
   LD B,A
   EX DE,HL
   LD HL,$F42C
@@ -9085,7 +9166,7 @@ RedrawChangedObjects_24:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at F27C.
+; Used by the routine at DrawSpriteToBuffer.
   LD DE,$F509
   LD ($F5E4),DE
   LD D,(HL)
@@ -9129,14 +9210,14 @@ RedrawChangedObjects_24:
   INC HL
   LD H,(HL)
   LD L,A
-  JP $F3FE
+  JP DrawSpriteToBuffer_21
 
 ; Code block (provisional classification)
   LD H,$00
   EX DE,HL
   LD IXh,D
   LD IXl,E
-; This entry point is used by the routine at F27C.
+; This entry point is used by the routine at DrawSpriteToBuffer.
   LD HL,$0000
   INC HL
   INC HL
@@ -9149,16 +9230,16 @@ RedrawChangedObjects_24:
   LD A,$00
   DEC A
   JR NZ,$F4E8
-; This entry point is used by the routine at F27C.
+; This entry point is used by the routine at DrawSpriteToBuffer.
   LD SP,$0000
   RET
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at F27C.
+; Used by the routine at DrawSpriteToBuffer.
   INC HL
   LD E,(HL)
-; This entry point is used by the routine at F27C.
+; This entry point is used by the routine at DrawSpriteToBuffer.
   EX AF,AF'
   LD D,A
   LD A,B
@@ -9213,7 +9294,7 @@ RedrawChangedObjects_24:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at F27C.
+; Used by the routine at DrawSpriteToBuffer.
   XOR A
   EXX
   ADD A,E
@@ -9241,7 +9322,7 @@ RedrawChangedObjects_24:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at F27C.
+; Used by the routine at DrawSpriteToBuffer.
   XOR A
   EXX
   ADD A,E
@@ -9680,7 +9761,7 @@ RedrawChangedObjects_24:
 
 ; Code block (provisional classification)
 ;
-; Used by the routine at 7875.
+; Used by the routine at CheckProgressionConditions.
   JP $FE24
 
 ; Code block (provisional classification)

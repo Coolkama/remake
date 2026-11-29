@@ -5,6 +5,6 @@
   "byte_exact": true,
   "combined_observed_pc_starts_including_rom": 5434,
   "combined_observed_pc_starts_in_game_ram": 5381,
-  "labelled_blocks": 29,
+  "labelled_blocks": 38,
   "warning": "Observed PCs do not establish full code, branch or game coverage."
 }
