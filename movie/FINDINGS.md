@@ -500,8 +500,8 @@ The compositor:
 - Independently projects all 21 visible records using the recovered $F000
   algorithm and the runtime room offsets; compares X, width, Y, height and
   graphics pointer against the stored projection fields.
-- Draws 28 wall segments from the four runtime wall masks/origins at $8430,
-  $8435, $8438 and $843B (with the mask byte two bytes after each origin),
+- Draws 28 wall segments from the four runtime wall origins at $8430,
+  $8433, $8436 and $8439 (mask bytes at $8432, $8435, $8438 and $843B),
   the wall flags at $F1B5 and runtime wall graphics pointer operands.
   Each segment steps 16 horizontally and +/-8 vertically.
 - Reuses the four recovered bitmap/mask formats, horizontal reflection and
