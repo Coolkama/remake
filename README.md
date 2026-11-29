@@ -6,8 +6,8 @@ Recreating **Movie (Imagine, 1986)** for Android, using the English ZX Spectrum
 1. A complete Android game with the original graphics and behaviour.
 2. Updated graphics using the same recovered game rules and content.
 
-**Current stage: verified graphics, room-content and dialogue extraction. No
-Android APK has been built yet.**
+**Current stage: verified data extraction and structural world connectivity.
+No Android APK has been built yet.**
 
 The first checkpoint contains original game images, playable snapshots,
 labelled Z80 disassembly, extracted room records and font graphics, execution
@@ -18,6 +18,13 @@ Checkpoint 02 adds 208 decoded sprite entries, five runtime doorway variants,
 dictionary and all 57 stored replies. Extracted behaviour is compared with the
 original Z80 routines; full gameplay reconstruction remains in progress.
 
+Checkpoint 03 accounts for all 255 non-placeholder IDs in a connected graph
+with 269 reciprocal links, including 25 open-boundary links and 244 doorway
+links. Structural connectivity does not establish ordinary gameplay reachability
+or reconcile the published 199-room count.
+
+- [World connectivity inventory](movie/analysis/connectivity.csv)
+- [Connectivity validation](movie/analysis/connectivity_validation.json)
 - [Project instructions and playable snapshot](movie/README.md)
 - [Verified findings and outstanding work](movie/FINDINGS.md)
 - [Z80 assembly](movie/disassembly/movie.asm)

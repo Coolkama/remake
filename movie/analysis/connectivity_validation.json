@@ -1,0 +1,32 @@
+{
+  "scope": "Structural connectivity only; no collision, state-dependent blockers or ordinary traversal proof.",
+  "template_masks_compared": 152,
+  "boundary_coordinate_tests": 14456,
+  "threshold_and_enable_tests": 410,
+  "transition_tests": 1020,
+  "room_ids": 255,
+  "sides": 1020,
+  "allowed_directed_edges": 538,
+  "blocked_sides": 482,
+  "reciprocal_pairs": 269,
+  "nonreciprocal_edges": 0,
+  "open_directed_edges": 50,
+  "doorway_directed_edges": 488,
+  "open_reciprocal_pairs": 25,
+  "open_boundary_components": 230,
+  "open_component_size_histogram": {
+    "1": 226,
+    "3": 1,
+    "5": 1,
+    "8": 1,
+    "13": 1
+  },
+  "remaps_used": 46,
+  "start_room": "96",
+  "structurally_reachable": 255,
+  "structurally_unreachable": [],
+  "start_destinations": [
+    "97"
+  ],
+  "mismatches": 0
+}

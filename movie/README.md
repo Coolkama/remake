@@ -1,4 +1,4 @@
-# Movie: reverse-engineering checkpoint 02
+# Movie: reverse-engineering checkpoint 03
 
 The ZX Spectrum game is running in a reference simulator. A playable new-game
 snapshot, labelled disassembly, decoded sprites, room contents, conversation
@@ -32,6 +32,8 @@ is the current reference.
 - **Checkpoint 02 extracts:** [sprite catalogue](analysis/sprites.json),
   [decoded world and runtime records](analysis/world.json), and
   [dictionary, replies and conversation dispatch](analysis/dialogue.json).
+- **Checkpoint 03:** [room-side inventory](analysis/connectivity.csv) and
+  [connectivity validation](analysis/connectivity_validation.json).
 - **Sprite previews:** [page 1](assets/sprites/contact_sheet_01.png),
   [page 2](assets/sprites/contact_sheet_02.png),
   [page 3](assets/sprites/contact_sheet_03.png),
@@ -64,16 +66,24 @@ python movie/scripts/build_disassembly.py
 python movie/scripts/verify_algorithms.py
 python movie/scripts/verify_checkpoint.py
 python movie/scripts/verify_extraction.py
+python movie/scripts/connectivity.py
 ```
 
-The final command rebuilds the checkpoint 02 extracts in a temporary directory
+The verify_extraction.py command rebuilds the checkpoint 02 extracts in a temporary directory
 and compares every generated data file and PNG with the checked-in outputs.
 The verified rebuild reproduced all **223** generated files byte-for-byte.
 Python dependencies are pinned to the tested versions for image reproducibility.
 It does not rerun the original tape loader or overwrite the reference snapshots.
 Run these checks without Python's `-O` option, as assertions enforce the comparisons.
 
-The saved snapshots are sufficient for those commands. To execute the original
+The connectivity script reads the checked-in game memory image and compares
+its reconstructed rules with isolated original Z80 routines. It writes the
+1,020-row room-side inventory and validation report. The initial checkpoint 03
+execution used a sparse fixture of exact relevant bytes fetched from GitHub;
+a second extraction directly from the complete remote image reproduced both
+output blob hashes. The full-image Python invocation remains to be rerun.
+
+The saved snapshots and game memory image are sufficient for those commands. To execute the original
 tape loader and replay again, first run:
 
 ```text
@@ -92,6 +102,11 @@ Durations are simulated CPU seconds, not game ticks. The helper supports
 combinations such as `CS+0`, and `NONE`.
 
 ## Verification performed
+
+- Checkpoint 03: 152 template masks, 14,456 boundary coordinate cases, 410
+  threshold/enable cases and 1,020 destination proposals matched the isolated
+  original Z80 instructions. All 46 remaps are used by the 269 reciprocal
+  structural links. No ordinary traversal or physical collision claim is made.
 
 - All 208 decoded sprite entries match the original renderer on three
   backgrounds, normally and horizontally reflected: **1,248 comparisons**.

@@ -1,11 +1,11 @@
 # Movie reverse-engineering findings
 
-Checkpoint 02 · 29 November 2026
+Checkpoint 03 · 29 November 2026
 
-Continuation of checkpoint 01 (`840b6fb`). The current checkpoint completes
-the pending graphics and room-content extraction and recovers the static
-conversation data. It is not a completed game port or a complete behavioural
-specification.
+Continuation of checkpoint 01 (840b6fb) and checkpoint 02 (6f25ba9).
+Checkpoint 02 completed static graphics, room-content and dialogue extraction.
+Checkpoint 03 adds a verified structural connectivity inventory. This is not a
+completed game port or a complete behavioural specification.
 
 ## What is established
 
@@ -256,10 +256,89 @@ also cannot validate every room, branch, random arrangement or failure case.
 - Source hashes, execution maps, comparison evidence and reproducible Python
   scripts using SkoolKit 10.2.
 
+## Checkpoint 03: structural world connectivity
+
+The room-side inventory is in [connectivity.csv](analysis/connectivity.csv),
+with [validation results](analysis/connectivity_validation.json) and the
+[reproduction script](scripts/connectivity.py). It preserves all four sides
+of every non-placeholder record, including blocked sides and both the raw
+and remapped destination IDs. Allowed ranges are inclusive decimal coordinates
+along the other horizontal axis for a synthetic actor with extent 3.
+
+### Boundary algorithm
+
+- $6B99–$6C16 constructs the four masks at $8432, $8435, $8438 and $843B.
+  The initial mask is (1 << ((other_axis_max - 64) / 16)) - 1, using integer
+  division; each template doorway clears bits by AND with $7E rotated left
+  by twice ((door_code & 12) / 4 + 1).
+- $E4A5–$E54D tests the horizontal clamp, wall bits (8, 4, 2, 1),
+  and doorway mask. For an extent-3 actor the interior coordinate limits are
+  70 and axis_max - 6 inclusive. If a wall exists, the mask bit selected by
+  rotating $80 left by ((other_coordinate - $30) & $FF) >> 4 must be zero.
+  A walled opening requires displacement of at least 12 beyond the clamp;
+  an open boundary requires no additional 12-unit threshold. Bit 1 of the
+  actor byte at offset $1E must be set for a transition; the output high
+  nibble encodes the side. This is not a substitute for actor/object collision.
+- $E65D–$E690 maps those flags to room deltas and applies all 46 remaps.
+
+| Side | Flag | Delta | Wall bit |
+| --- | --- | ---: | ---: |
+| X low | $10 | -1 | 8 |
+| X high | $20 | +1 | 4 |
+| Y low | $40 | -16 | 2 |
+| Y high | $80 | +16 | 1 |
+
+The saved new-game player record has horizontal extents 3, 3 and flag byte
+$02 at $821E. Isolated tests use these values, deliberately position the
+actor beyond the boundary and bypass object collisions, movement and state.
+
+### Results
+
+| Measure | Count |
+| --- | ---: |
+| Template masks compared | 152 |
+| Boundary coordinate cases | 14,456 |
+| Threshold and enable cases | 410 |
+| Destination proposals compared | 1,020 |
+| Mismatches | 0 |
+| Structurally connected IDs from $96 | 255 |
+| Permitted directed edges / reciprocal pairs | 538 / 269 |
+| Blocked sides | 482 |
+| Nonreciprocal directed edges | 0 |
+| Open-boundary pairs / doorway pairs | 25 / 244 |
+| Special remaps used | 46 |
+
+The sole structural exit from the starting ID $96 is X high to $97.
+All non-placeholder IDs are connected in this graph. A breadth-first search
+is not a normal-play proof. The Pavero reference map visually includes
+continuous corridor sections. Merging the 25 reciprocal open-boundary links
+gives 230 areas (226 singleton IDs and groups of 3, 5, 8 and 13 IDs), not 199.
+The published 199-room count remains unresolved; do not delete valid records
+or assume that all 255 IDs are ordinarily traversable.
+
+### Evidence and reproduction scope
+
+The handover environment cannot clone GitHub directly. Exact room headers,
+templates, geometry, remap data and original instruction bytes were extracted
+from the GitHub checkpoint 02 image into a sparse local fixture. SkoolKit 10.2
+under Python 3.13 executed the mask construction fragment, boundary routine
+and transition routine against those bytes, with synthetic register/actor
+states. An independent JavaScript extraction from the full 42,240-byte remote
+image generated exactly the same CSV and validation JSON Git blob hashes.
+The committed script is byte-identical to the locally tested script and is
+designed to run on the full checked-in memory image; that full-image Python
+rerun and earlier regression suite are not yet executed in this environment.
+
+Next: test controlled normal movement through doorways, actor arrival
+placement ($E5F6), collision and state-dependent restrictions; compare room
+IDs against the reference map without presuming its counting convention.
+Then proceed with rendering, animation and occlusion.
+
 ## Next implementation work
 
-1. Combine decoded templates, doorway/boundary checks and transition remaps to
-   establish reachable rooms and reconcile the reference map/count.
+1. Structural connectivity is decoded; verify ordinary door traversal,
+   arrival placement, collision and state-dependent blockers, and reconcile
+   the reference map/count without treating synthetic tests as gameplay.
 2. Recover runtime animation selection, anchors, clipping, sub-byte shifts and
    full scene occlusion. Verify composed rooms against reference screenshots.
 3. Complete state-dependent dialogue/actions and progression; identify the
