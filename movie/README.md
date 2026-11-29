@@ -1,4 +1,4 @@
-# Movie: reverse-engineering checkpoint 03
+# Movie: reverse-engineering checkpoint 04
 
 The ZX Spectrum game is running in a reference simulator. A playable new-game
 snapshot, labelled disassembly, decoded sprites, room contents, conversation
@@ -32,6 +32,8 @@ is the current reference.
 - **Checkpoint 02 extracts:** [sprite catalogue](analysis/sprites.json),
   [decoded world and runtime records](analysis/world.json), and
   [dictionary, replies and conversation dispatch](analysis/dialogue.json).
+- **Checkpoint 04:** [arrival inventory](analysis/arrival.csv) and
+  [arrival validation](analysis/arrival_validation.json).
 - **Checkpoint 03:** [room-side inventory](analysis/connectivity.csv) and
   [connectivity validation](analysis/connectivity_validation.json).
 - **Sprite previews:** [page 1](assets/sprites/contact_sheet_01.png),
@@ -67,6 +69,7 @@ python movie/scripts/verify_algorithms.py
 python movie/scripts/verify_checkpoint.py
 python movie/scripts/verify_extraction.py
 python movie/scripts/connectivity.py
+python movie/scripts/arrival.py
 ```
 
 The verify_extraction.py command rebuilds the checkpoint 02 extracts in a temporary directory
@@ -102,6 +105,12 @@ Durations are simulated CPU seconds, not game ticks. The helper supports
 combinations such as `CS+0`, and `NONE`.
 
 ## Verification performed
+
+- Checkpoint 04: all 19,161 synthetic exit metadata cases and all 19,161
+  corresponding arrival positions match the original Z80 routines. All
+  538 directed links were tested. The 185 cases with lateral arrival outside
+  the destination interior are preserved, not corrected. Collision and normal
+  traversal are outside the scope of these tests.
 
 - Checkpoint 03: 152 template masks, 14,456 boundary coordinate cases, 410
   threshold/enable cases and 1,020 destination proposals matched the isolated

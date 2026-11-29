@@ -1,10 +1,11 @@
 # Movie reverse-engineering findings
 
-Checkpoint 03 · 29 November 2026
+Checkpoint 04 · 29 November 2026
 
 Continuation of checkpoint 01 (840b6fb) and checkpoint 02 (6f25ba9).
 Checkpoint 02 completed static graphics, room-content and dialogue extraction.
-Checkpoint 03 adds a verified structural connectivity inventory. This is not a
+Checkpoint 03 adds a verified structural connectivity inventory. Checkpoint 04
+verifies the exit metadata and arrival positioning algorithms. This is not a
 completed game port or a complete behavioural specification.
 
 ## What is established
@@ -334,10 +335,71 @@ placement ($E5F6), collision and state-dependent restrictions; compare room
 IDs against the reference map without presuming its counting convention.
 Then proceed with rendering, animation and occlusion.
 
+
+## Checkpoint 04: room exit metadata and arrival positioning
+
+The exit routine at $E4A5–$E54D stores two bytes at $8155/$8156 for the
+player, in addition to the transition flags at $821E. The arrival routine
+at $E5F2/$E5F6 consumes that metadata after the destination room is loaded.
+This algorithm is verified against synthetic boundary crossings, not actual
+walking through doors.
+
+- Open boundary: metadata $F9,$FF. The orthogonal coordinate is retained.
+- Walled opening: metadata $04,ordinal, where ordinal is the zero-based
+  rank of the selected free 16-unit slot in the source wall mask, scanning
+  from the least significant bit. The selected slot index is
+  ((other_coordinate - $30) & $FF) >> 4; count zero bits up to and including
+  that slot, then subtract one.
+- Arrival along the crossed axis: for a high-side exit, (64-offset) & 255;
+  for a low-side exit, (destination_axis_max+offset) & 255.
+- For a walled opening, scan the destination's opposite wall mask in the
+  same least-significant-bit-first order for the ordinal-th zero bit, with
+  zero-based bit index i. The other coordinate becomes
+  ((64+16*i) & 255) OR (source_other_coordinate & 15). SRL shifts in zeros.
+- The transition high nibble is cleared; the lower flags are retained.
+
+For example, crossing X high from $96 to $97 maps source Y=112..143 to
+destination Y=80..111, with arrival X=60. Returning X low maps
+Y=80..111 to Y=112..143 with arrival X=180.
+
+| Measure | Count |
+| --- | ---: |
+| Directed structural links | 538 |
+| Walled / open links | 488 / 50 |
+| Exit metadata comparisons | 19,161 |
+| Arrival coordinate comparisons | 19,161 |
+| Mismatches against isolated original code | 0 |
+| Arrivals laterally outside interior bounds | 185 |
+| Directed links with those edge cases | 37 |
+| Arrivals blocked by destination wall mask | 0 |
+
+Every structural pair agrees on whether the crossing is walled or open.
+The 185 edge cases are all walled crossings along the X axis, five
+coordinates at each of 37 directed links. Do not clamp them in a remake
+without studying subsequent movement/collision. See the exact source
+coordinate ranges in [arrival_validation.json](analysis/arrival_validation.json).
+
+The [arrival inventory](analysis/arrival.csv) includes source coordinate
+ranges, destination X/Y extrema and observed exit ordinals per directed
+link. [arrival.py](scripts/arrival.py) reproduces the results, using the
+template setup and boundary helpers from connectivity.py.
+
+Evidence: SkoolKit 10.2 executed the relevant exact original instruction
+and table bytes fetched from the repository, in a sparse local fixture.
+The tested Python script matches the committed Git blob byte-for-byte.
+An independently implemented JavaScript extraction from the complete
+remote 42,240-byte image generated identical CSV and JSON blob hashes.
+The full-image Python rerun, ordinary keyboard movement and collision
+tests are still outstanding because direct cloning/download is unavailable
+in the handover environment. The synthetic calls set up actor positions
+and copy the handoff data into the destination template state rather than
+running the complete game loop or room loader.
+
+
 ## Next implementation work
 
-1. Structural connectivity is decoded; verify ordinary door traversal,
-   arrival placement, collision and state-dependent blockers, and reconcile
+1. Structural connectivity and arrival placement are decoded; verify ordinary
+   door traversal, collision and state-dependent blockers, and reconcile
    the reference map/count without treating synthetic tests as gameplay.
 2. Recover runtime animation selection, anchors, clipping, sub-byte shifts and
    full scene occlusion. Verify composed rooms against reference screenshots.

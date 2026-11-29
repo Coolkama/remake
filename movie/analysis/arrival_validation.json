@@ -1,0 +1,370 @@
+{
+  "scope": "Synthetic boundary-to-arrival checks, not ordinary traversal; no collision or NPC simulation.",
+  "arrival_cases": 19161,
+  "arrival_other_axis_blocked_by_destination_wall_mask": 0,
+  "arrival_other_axis_outside_interior": 185,
+  "directed_edges": 538,
+  "exit_metadata_cases": 19161,
+  "edge_kinds": {
+    "doorway": 488,
+    "open": 50
+  },
+  "wall_type_differences": [],
+  "outside_edges": [
+    {
+      "room": "07",
+      "side": "x_high",
+      "dest": "08",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "0C",
+      "side": "x_high",
+      "dest": "0D",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "1D",
+      "side": "x_high",
+      "dest": "1E",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "33",
+      "side": "x_low",
+      "dest": "32",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "34",
+      "side": "x_low",
+      "dest": "33",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "35",
+      "side": "x_high",
+      "dest": "36",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "37",
+      "side": "x_high",
+      "dest": "38",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "39",
+      "side": "x_low",
+      "dest": "38",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "3A",
+      "side": "x_high",
+      "dest": "F0",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "41",
+      "side": "x_high",
+      "dest": "42",
+      "wall": true,
+      "source_other_ranges": "171-175",
+      "cases": 5
+    },
+    {
+      "room": "45",
+      "side": "x_low",
+      "dest": "44",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "4E",
+      "side": "x_low",
+      "dest": "4D",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "5F",
+      "side": "x_low",
+      "dest": "5E",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "65",
+      "side": "x_high",
+      "dest": "66",
+      "wall": true,
+      "source_other_ranges": "171-175",
+      "cases": 5
+    },
+    {
+      "room": "6B",
+      "side": "x_low",
+      "dest": "6A",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "71",
+      "side": "x_high",
+      "dest": "72",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "7B",
+      "side": "x_high",
+      "dest": "7C",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "7D",
+      "side": "x_low",
+      "dest": "7C",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "81",
+      "side": "x_high",
+      "dest": "82",
+      "wall": true,
+      "source_other_ranges": "171-175",
+      "cases": 5
+    },
+    {
+      "room": "89",
+      "side": "x_high",
+      "dest": "8A",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "93",
+      "side": "x_low",
+      "dest": "92",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "9B",
+      "side": "x_low",
+      "dest": "9A",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "A1",
+      "side": "x_low",
+      "dest": "A0",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "A1",
+      "side": "x_high",
+      "dest": "A2",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "B0",
+      "side": "x_high",
+      "dest": "B1",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "B3",
+      "side": "x_high",
+      "dest": "B4",
+      "wall": true,
+      "source_other_ranges": "171-175",
+      "cases": 5
+    },
+    {
+      "room": "B5",
+      "side": "x_low",
+      "dest": "B4",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "C5",
+      "side": "x_low",
+      "dest": "C4",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "D9",
+      "side": "x_high",
+      "dest": "DA",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "DB",
+      "side": "x_low",
+      "dest": "DA",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "E5",
+      "side": "x_low",
+      "dest": "8C",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "ED",
+      "side": "x_high",
+      "dest": "EE",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "EF",
+      "side": "x_high",
+      "dest": "A7",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "F1",
+      "side": "x_high",
+      "dest": "F2",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "F5",
+      "side": "x_high",
+      "dest": "F6",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    },
+    {
+      "room": "F7",
+      "side": "x_low",
+      "dest": "F6",
+      "wall": true,
+      "source_other_ranges": "139-143",
+      "cases": 5
+    },
+    {
+      "room": "FA",
+      "side": "x_high",
+      "dest": "FB",
+      "wall": true,
+      "source_other_ranges": "107-111",
+      "cases": 5
+    }
+  ],
+  "start_examples": [
+    {
+      "room": "96",
+      "side": "x_high",
+      "dest": "97",
+      "samples": [
+        [
+          112,
+          60,
+          80,
+          4,
+          0
+        ],
+        [
+          128,
+          60,
+          96,
+          4,
+          1
+        ],
+        [
+          143,
+          60,
+          111,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "room": "97",
+      "side": "x_low",
+      "dest": "96",
+      "samples": [
+        [
+          80,
+          180,
+          112,
+          4,
+          0
+        ],
+        [
+          96,
+          180,
+          128,
+          4,
+          1
+        ],
+        [
+          111,
+          180,
+          143,
+          4,
+          1
+        ]
+      ]
+    }
+  ],
+  "mismatches": 0
+}

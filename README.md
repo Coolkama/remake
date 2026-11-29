@@ -6,7 +6,7 @@ Recreating **Movie (Imagine, 1986)** for Android, using the English ZX Spectrum
 1. A complete Android game with the original graphics and behaviour.
 2. Updated graphics using the same recovered game rules and content.
 
-**Current stage: verified data extraction and structural world connectivity.
+**Current stage: verified data extraction, structural connectivity and room arrival positioning.
 No Android APK has been built yet.**
 
 The first checkpoint contains original game images, playable snapshots,
@@ -23,6 +23,12 @@ with 269 reciprocal links, including 25 open-boundary links and 244 doorway
 links. Structural connectivity does not establish ordinary gameplay reachability
 or reconcile the published 199-room count.
 
+Checkpoint 04 verifies 19,161 exit-metadata and 19,161 arrival-position
+cases across all 538 directed structural links. Normal traversal and collision
+remain unverified.
+
+- [Arrival inventory](movie/analysis/arrival.csv)
+- [Arrival validation](movie/analysis/arrival_validation.json)
 - [World connectivity inventory](movie/analysis/connectivity.csv)
 - [Connectivity validation](movie/analysis/connectivity_validation.json)
 - [Project instructions and playable snapshot](movie/README.md)
