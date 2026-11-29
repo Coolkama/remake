@@ -1,4 +1,4 @@
-# Movie: reverse-engineering checkpoint 06
+# Movie: reverse-engineering checkpoint 07
 
 The ZX Spectrum game is running in a reference simulator. A playable new-game
 snapshot, labelled disassembly, decoded sprites, room contents, conversation
@@ -121,6 +121,21 @@ node movie/scripts/render_room.js
 [Validation](analysis/render_room_96/validation.json). All 42,624 compared
 non-indicator pixels match, and 38 HUD indicator pixels differ. The scope is
 one loaded room's monochrome bitmap, not a complete renderer or game.
+
+## Rendering regression suite (checkpoint 07)
+
+```text
+node movie/scripts/render_suite.js
+```
+
+[Validation report](analysis/render_suite/validation.json) ·
+[Second room (97)](analysis/render_suite/room_97_displayed.png) ·
+[Reference](analysis/render_suite/room_97_reference.png).
+Three gameplay snapshots in two rooms match all 42,624 compared room
+pixels per snapshot when rendering the displayed state. Seven other saved
+states are diagnostics only. Logical and displayed projection are kept
+separate; the full HUD, dirty-rectangle rendering and arbitrary animation
+states remain unverified.
 
 ## Verification performed
 

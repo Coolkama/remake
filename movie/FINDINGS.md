@@ -1,6 +1,6 @@
 # Movie reverse-engineering findings
 
-Checkpoint 06 · 29 November 2026
+Checkpoint 07 · 29 November 2026
 
 Continuation of checkpoint 01 (840b6fb) and checkpoint 02 (6f25ba9).
 Checkpoint 02 completed static graphics, room-content and dialogue extraction.
@@ -560,6 +560,81 @@ as full rendering equivalence.
 Next: expand independent screenshot comparisons to different rooms and
 animation states, handle unsupported flags and ordering cycles, then
 implement and test the C# equivalent.
+
+
+## Checkpoint 07: multi-state rendering and display-state separation
+
+The independent compositor was exercised on ten existing saved snapshots.
+Three are gameplay-display fixtures. Two are stops inside the drawing code
+and five have non-room/title/attract/final displays. Do not count the latter
+seven as room-equivalence tests, even where a blank display happens to match.
+
+| Snapshot | PC | Room | Visible records | Logical differences | Displayed differences |
+| --- | --- | --- | ---: | ---: | ---: |
+| movie_new_game_ready | $E59B | $96 | 21 | 0 | 0 |
+| movie_move_test | $7904 | $96 | 21 | 0 | 0 |
+| replay_frame_2500 | $E5E7 | $97 | 13 | 195 | 0 |
+
+Differences in the table exclude the same 24x16 movement-indicator rectangle
+as checkpoint 06. The three gameplay fixtures each compare 42,624 pixels.
+All three have exactly 38 upper-display differences, all within x=2..15,
+y=156..163, and zero scene-order cycle fallbacks. Room $97 has 20 wall
+segments. The player moves from X=72 to X=70 in the two $96 states.
+
+The room $97 snapshot is stopped inside the frame delay, after object
+updates and before the next projection/redraw. Its player record at $8200
+has flags $A9 (dirty bit set), logical sprite ID $01 and position (84,101,32).
+Recomputing projection gives [81,16,106,41,$A4A1] (X,width,Y,height,height
+pointer). The stored projection at offsets $08..$0D instead contains
+[83,16,106,40,$BFC9], corresponding to sprite $0A. The previous projection
+and pointer at offsets $10..$13 and $0E..$0F agree with those stored fields.
+
+$F088 consumes the dirty bit, and $F0A5..$F0F4 forms the union of old and
+new projection bounds, then copies the projected fields and pointer to
+the previous fields. The main loop at $E59B calls projection and redraw
+before actor updates; therefore a snapshot need not have a screen matching
+its current logical sprite.
+
+The renderer now exposes three explicit modes:
+
+- logical (default): independently calculate projection from current logical
+  state and sprite ID. The original checkpoint 06 behaviour is unchanged.
+- stored: use the saved projected fields at offsets $08..$0D.
+- displayed: for 32-byte records use previous fields at $10..$13 and
+  pointer at $0E..$0F; 16-byte records use the stored fields.
+
+All modes report logical projection mismatches separately. Displayed mode
+is a comparison aid, not a complete reconstruction of historical actor
+state: current reflection, extents and ordering are still used, and blank
+logical IDs are skipped. It is not expected to recreate arbitrary mid-draw
+or mid-update snapshots. In room $97 all 195 logical-state room differences
+are confined to the player area. Stored and displayed modes both match the
+reference bitmap exactly outside the indicator. A full dirty-rectangle
+renderer and general animation timing have not been recovered.
+
+Evidence: [regression report](analysis/render_suite/validation.json),
+[room 97 logical render](analysis/render_suite/room_97_logical.png),
+[room 97 displayed render](analysis/render_suite/room_97_displayed.png),
+[original crop](analysis/render_suite/room_97_reference.png), and
+[difference](analysis/render_suite/room_97_difference.png).
+
+Reproduce with Node.js from the repository root:
+
+    node movie/scripts/render_suite.js
+
+The renderer computations were exercised directly in a JavaScript isolate
+against the complete GitHub snapshot bytes; the Node CLI regression runner
+has not itself been executed locally. The report records the measured
+results and source blob hashes. No new emulator gameplay was executed and
+no new snapshots were generated in this checkpoint. The two intermediate
+redraw samples have 226 and 77 differing room pixels, respectively; the
+non-room display samples are also retained in the report.
+
+For the native engine, preserve logical, projected and displayed state
+separately in the update sequence. Next: obtain more complete gameplay
+checkpoints across different room templates and animated actors, verify
+vertical reflection and clipping, recover HUD/attributes, and reconstruct
+room loading before translating the renderer to C#.
 
 ## Next implementation work
 

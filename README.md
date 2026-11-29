@@ -6,7 +6,7 @@ Recreating **Movie (Imagine, 1986)** for Android, using the English ZX Spectrum
 1. A complete Android game with the original graphics and behaviour.
 2. Updated graphics using the same recovered game rules and content.
 
-**Current stage: first independently rendered room, verified data extraction,
+**Current stage: independent rendering of two rooms across three saved gameplay states, verified data extraction,
 connectivity, room arrival and selected mechanics primitives.
 No Android APK has been built yet.**
 
@@ -35,6 +35,12 @@ Checkpoint 06 independently reconstructs room $96 from runtime object and
 sprite data, with zero differences across 42,624 non-indicator pixels.
 The remaining 38 upper-display differences are a movement indicator.
 
+Checkpoint 07 verifies displayed-state composition in rooms $96 and $97
+across three saved gameplay states. The room $97 fixture exposes a pending
+animation update between logical and displayed state.
+
+- [Multi-state render validation](movie/analysis/render_suite/validation.json)
+- [Second room render](movie/analysis/render_suite/room_97_displayed.png)
 - [First independent room render](movie/analysis/render_room_96/rendered.png)
 - [Room rendering validation](movie/analysis/render_room_96/validation.json)
 - [Mechanics validation](movie/analysis/mechanics_validation.json)

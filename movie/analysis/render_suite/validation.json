@@ -1,0 +1,151 @@
+{
+  "scope": "Three gameplay display comparisons; seven other saved states retained as diagnostics, not passes. The 24x16 indicator exclusion and 168-row crop are unchanged.",
+  "results": [
+    {
+      "name": "movie_new_game_ready",
+      "pc": "E59B",
+      "room": "96",
+      "classification": "gameplay",
+      "visible_objects": 21,
+      "wall_segments": 28,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 38,
+      "logical_room_different_pixels": 0,
+      "source_blob_sha": "20a523fc0e09e71cb44fdcd841cb6ba0c84fc5fd",
+      "stored_room_different_pixels": 0,
+      "displayed_room_different_pixels": 0,
+      "displayed_all_different_pixels": 38
+    },
+    {
+      "name": "movie_move_test",
+      "pc": "7904",
+      "room": "96",
+      "classification": "gameplay",
+      "visible_objects": 21,
+      "wall_segments": 28,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 38,
+      "logical_room_different_pixels": 0,
+      "source_blob_sha": "42819c80c1f79842721efa42cb559c2062083351",
+      "stored_room_different_pixels": 0,
+      "displayed_room_different_pixels": 0,
+      "displayed_all_different_pixels": 38
+    },
+    {
+      "name": "replay_frame_2500",
+      "pc": "E5E7",
+      "room": "97",
+      "classification": "gameplay",
+      "visible_objects": 13,
+      "wall_segments": 20,
+      "logical_projection_mismatches": 1,
+      "logical_all_different_pixels": 233,
+      "logical_room_different_pixels": 195,
+      "source_blob_sha": "1f57f2c3a7a70e0576cbd9865d9b84fccb5007e1",
+      "stored_room_different_pixels": 0,
+      "displayed_room_different_pixels": 0,
+      "displayed_all_different_pixels": 38,
+      "pending_projection": {
+        "address": 33280,
+        "computed": [
+          81,
+          16,
+          106,
+          41,
+          42145
+        ],
+        "stored": [
+          83,
+          16,
+          106,
+          40,
+          49097
+        ]
+      }
+    },
+    {
+      "name": "movie_native_start",
+      "pc": "F685",
+      "room": "96",
+      "classification": "intermediate_redraw",
+      "visible_objects": 6,
+      "wall_segments": 28,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 226,
+      "logical_room_different_pixels": 226,
+      "source_blob_sha": "e35a667db1de41151c00acf5d58bf45f2084e964"
+    },
+    {
+      "name": "movie_playable",
+      "pc": "F3D0",
+      "room": "96",
+      "classification": "intermediate_redraw",
+      "visible_objects": 20,
+      "wall_segments": 28,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 77,
+      "logical_room_different_pixels": 77,
+      "source_blob_sha": "02c8ee66c63d50f47e2c286a0d1b48ec31fb0969"
+    },
+    {
+      "name": "movie_new_game",
+      "pc": "E5E7",
+      "room": "96",
+      "classification": "non_room_display",
+      "visible_objects": 1,
+      "wall_segments": 0,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 0,
+      "logical_room_different_pixels": 0,
+      "source_blob_sha": "94464803a5b244c9f5ab97b0ccd63094369132f7"
+    },
+    {
+      "name": "movie_attract_150s",
+      "pc": "F028",
+      "room": "96",
+      "classification": "non_room_display",
+      "visible_objects": 1,
+      "wall_segments": 0,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 1400,
+      "logical_room_different_pixels": 1400,
+      "source_blob_sha": "44c2e66e04920f00036040334720f675edd0a72a"
+    },
+    {
+      "name": "replay_frame_250",
+      "pc": "E5E7",
+      "room": "96",
+      "classification": "non_room_display",
+      "visible_objects": 1,
+      "wall_segments": 0,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 0,
+      "logical_room_different_pixels": 0,
+      "source_blob_sha": "3bdd37b41ec41d3ed057f1d9c5ba4087f9ac168d"
+    },
+    {
+      "name": "replay_frame_1000",
+      "pc": "F59B",
+      "room": "96",
+      "classification": "non_room_display",
+      "visible_objects": 1,
+      "wall_segments": 0,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 1425,
+      "logical_room_different_pixels": 1425,
+      "source_blob_sha": "b06409a91109a0c05a731961b477e646962d6713"
+    },
+    {
+      "name": "movie_replay_end",
+      "pc": "728E",
+      "room": "96",
+      "classification": "non_room_display",
+      "visible_objects": 1,
+      "wall_segments": 0,
+      "logical_projection_mismatches": 0,
+      "logical_all_different_pixels": 1424,
+      "logical_room_different_pixels": 1424,
+      "source_blob_sha": "7f5ddd854d262af369849d2a9af84dca3678e5a7"
+    }
+  ]
+}
